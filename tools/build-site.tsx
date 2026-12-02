@@ -87,19 +87,29 @@ async function browserScript(name: string, entry: string) {
   return writeAsset(name, 'js', result.outputFiles[0]!.contents);
 }
 
-function filmUrl(value: string | undefined) {
+function publicHttpsUrl(value: string | undefined, subject: string) {
   if (!value?.trim()) return undefined;
   const url = new URL(value.trim());
   if (url.protocol !== 'https:' || url.username || url.password) {
-    throw new Error('Les vidéos de la vitrine exigent une URL HTTPS publique.');
+    throw new Error(`${subject} exige une URL HTTPS publique.`);
   }
   return url.href;
 }
 
 const films = {
-  signature: filmUrl(process.env.VITRINE_SIGNATURE_VIDEO_URL),
-  portrait: filmUrl(process.env.VITRINE_PORTRAIT_VIDEO_URL),
+  signature: publicHttpsUrl(
+    process.env.VITRINE_SIGNATURE_VIDEO_URL,
+    'Les vidéos de la vitrine',
+  ),
+  portrait: publicHttpsUrl(
+    process.env.VITRINE_PORTRAIT_VIDEO_URL,
+    'Les vidéos de la vitrine',
+  ),
 };
+const legalNoticeUrl = publicHttpsUrl(
+  process.env.VITRINE_LEGAL_NOTICE_URL,
+  'La page des mentions légales',
+);
 const [homeCss, projectCss, script, filmScript] = await Promise.all([
   stylesheet('accueil', 'vitrine'),
   stylesheet('projet', 'client-project'),
@@ -109,7 +119,14 @@ const [homeCss, projectCss, script, filmScript] = await Promise.all([
     : undefined,
 ]);
 
-const home = <Home email={email} basePath={basePath} films={films} />;
+const home = (
+  <Home
+    email={email}
+    basePath={basePath}
+    films={films}
+    legalNoticeUrl={legalNoticeUrl}
+  />
+);
 const icon = await writeAsset(
   'epicc-icone',
   'png',

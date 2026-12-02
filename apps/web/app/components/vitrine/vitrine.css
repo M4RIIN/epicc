@@ -605,8 +605,8 @@ body:has(.vitrine) {
 
 .vitrine-contact {
   position: relative;
-  margin-top: 74.2cqw;
-  padding-bottom: 13cqw;
+  margin-top: 12cqw;
+  padding-bottom: 9cqw;
   scroll-margin-top: 32px;
 }
 .vitrine-contact h2 {
@@ -681,8 +681,23 @@ body:has(.vitrine) {
   --footer-layout-width: min(100cqw, var(--vitrine-max-width));
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 24px 1.6cqw;
   min-height: calc(0.123 * var(--footer-layout-width));
+}
+.vitrine-footer-legal {
+  padding-inline-end: 3.3cqw;
+  color: var(--vitrine-paper);
+  font:
+    400 var(--vitrine-title) / 1.1875 'Abhaya Libre',
+    serif;
+  letter-spacing: 0.07em;
+  text-align: right;
+}
+a.vitrine-footer-legal:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 .vitrine-footer-content img {
   width: calc(0.1335 * var(--footer-layout-width));
@@ -887,6 +902,10 @@ body:has(.vitrine) {
   }
   .vitrine-footer-content img {
     width: 130px;
+  }
+  .vitrine-footer-legal {
+    padding-inline-end: 12px;
+    font-size: 16px;
   }
 }
 .vitrine-manifesto-definition > span {
