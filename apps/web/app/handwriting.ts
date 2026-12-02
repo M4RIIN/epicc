@@ -46,6 +46,8 @@ export function writeByHand(groups: HTMLElement[][]) {
   );
   const groupsByLeader = new Map<Element, HTMLElement[]>();
   for (const group of groups) {
+    const [leader] = group;
+    if (!leader) continue;
     let characters = 0;
     for (const paragraph of group)
       characters = wrapCharacters(paragraph, characters);
@@ -56,7 +58,7 @@ export function writeByHand(groups: HTMLElement[][]) {
       );
       paragraph.classList.add('vitrine-hand-ready');
     }
-    groupsByLeader.set(group[0]!, group);
-    observer.observe(group[0]!);
+    groupsByLeader.set(leader, group);
+    observer.observe(leader);
   }
 }
