@@ -1,3 +1,5 @@
+import { writeByHand } from './handwriting';
+
 const pointerLogo = document.querySelector<HTMLElement>('.epicc-pointer-logo');
 if (pointerLogo) {
   const hidePointerLogo = () => pointerLogo.removeAttribute('data-visible');
@@ -81,3 +83,11 @@ contact?.addEventListener('submit', (event) => {
   const body = `Nom : ${data.get('nom')}\nPrénom : ${data.get('prenom')}\n\n${data.get('demande')}`;
   window.location.href = `${contact.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
+
+const paragraphsOf = (selector: string) => [
+  ...document.querySelectorAll<HTMLElement>(selector),
+];
+writeByHand([
+  paragraphsOf('.vitrine-biography-story > p'),
+  ...paragraphsOf('.vitrine-chapters > p').map((paragraph) => [paragraph]),
+]);

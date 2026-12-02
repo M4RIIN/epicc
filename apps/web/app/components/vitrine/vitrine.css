@@ -280,7 +280,7 @@ body:has(.vitrine) {
   width: 24.8cqw;
   font-size: var(--vitrine-bio-copy);
 }
-.vitrine-biography-question span {
+.vitrine-biography-question > span {
   font-weight: 400;
 }
 .vitrine-chapters {
@@ -1077,4 +1077,25 @@ a.vitrine-footer-legal:hover {
   border: 1px solid;
   background: var(--vitrine-paper);
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vitrine-hand-ready .vitrine-hand-ink {
+    opacity: 0;
+  }
+  .vitrine-hand-writing .vitrine-hand-ink {
+    animation: vitrine-hand-ink 90ms ease-out both;
+    animation-delay: calc(var(--ink-index) * var(--ink-step));
+  }
+  .vitrine-hand-word {
+    display: inline-block;
+  }
+}
+@keyframes vitrine-hand-ink {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
