@@ -1,7 +1,6 @@
 import { Artwork } from './artwork';
-import { VitrineFilm } from './film';
 
-export function Manifesto({ film }: { film: string | undefined }) {
+export function Manifesto() {
   return (
     <section
       className="vitrine-manifesto"
@@ -9,16 +8,6 @@ export function Manifesto({ film }: { film: string | undefined }) {
       aria-labelledby="manifesto-title"
     >
       <h2 id="manifesto-title">Épicc, pourquoi ?</h2>
-      <div className="vitrine-manifesto-portrait">
-        <VitrineFilm
-          source={film}
-          file="portrait-manifeste.webp"
-          width={1219}
-          height={683}
-          alt="Chloé à vélo dans les rues de Toulouse."
-          floating
-        />
-      </div>
       <div className="vitrine-manifesto-intro">
         <p className="vitrine-manifesto-definition">
           {[

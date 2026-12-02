@@ -1,4 +1,3 @@
-import { Artwork } from './artwork';
 import { VitrineFilm } from './film';
 
 export function Opening({ film }: { film: string | undefined }) {
@@ -12,13 +11,6 @@ export function Opening({ film }: { film: string | undefined }) {
           height={1019}
           alt="Chloé signe la vitrine d’un restaurant."
           eager
-        />
-        <Artwork
-          file="LogoEpicc.png"
-          width={300}
-          height={222}
-          alt="EPICC"
-          className="vitrine-opening-logo"
         />
       </div>
       <nav className="vitrine-navigation" aria-label="Navigation principale">
@@ -40,9 +32,6 @@ export function Opening({ film }: { film: string | undefined }) {
           </div>
         </div>
       </nav>
-      <p className="vitrine-introduction">
-        Découvrez Épicc, mon univers et mes clients
-      </p>
     </section>
   );
 }
