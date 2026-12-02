@@ -33,7 +33,6 @@ body:has(.vitrine) {
   --vitrine-ink: #000;
   --vitrine-paper: #fff;
   --vitrine-heading: clamp(18px, 1.40625cqw, 27px);
-  --vitrine-bio-copy: clamp(12px, 1.041667cqw, 20px);
   --vitrine-title: clamp(28px, 3.333333cqw, 64px);
   --vitrine-copy: clamp(12px, 0.833333cqw, 16px);
   --vitrine-small: clamp(11px, 0.833333cqw, 16px);
@@ -196,7 +195,7 @@ body:has(.vitrine) {
   grid-column: 2;
   grid-row: 1;
   text-align: center;
-  font-size: clamp(16px, 1.85cqw, 35px);
+  font-size: var(--vitrine-copy);
   font-weight: 300;
   font-style: italic;
   line-height: 1.3;
@@ -213,7 +212,7 @@ body:has(.vitrine) {
   padding: 0;
   margin: 0;
   list-style: none;
-  font-size: clamp(9px, 0.62cqw, 12px);
+  font-size: var(--vitrine-copy);
   letter-spacing: -0.04em;
 }
 .vitrine-service-specialties li {
@@ -268,7 +267,7 @@ body:has(.vitrine) {
 }
 .vitrine-biography-story > p:not(.vitrine-biography-question) {
   white-space: pre-line;
-  font-size: var(--vitrine-bio-copy);
+  font-size: var(--vitrine-copy);
 }
 .vitrine-biography-story > p:nth-child(2) {
   max-width: 13.9cqw;
@@ -278,7 +277,7 @@ body:has(.vitrine) {
 }
 .vitrine-biography-question {
   width: 24.8cqw;
-  font-size: var(--vitrine-bio-copy);
+  font-size: var(--vitrine-copy);
 }
 .vitrine-biography-question > span {
   font-weight: 400;
@@ -291,7 +290,7 @@ body:has(.vitrine) {
   margin: 1.5cqw 0 0;
 }
 .vitrine-chapters p {
-  font-size: var(--vitrine-bio-copy);
+  font-size: var(--vitrine-copy);
 }
 .vitrine-childhood {
   position: relative;
@@ -747,11 +746,11 @@ a.vitrine-footer-legal:hover {
     width: min(100%, calc(var(--lettering-width) * 2.4));
   }
   .vitrine-service-description {
-    font-size: 18px;
+    font-size: var(--vitrine-copy);
   }
   .vitrine-service-specialties ul {
     width: min(86cqw, 390px);
-    font-size: 11px;
+    font-size: var(--vitrine-copy);
   }
   .vitrine-biography {
     margin: 64px 7% 0;
@@ -775,7 +774,7 @@ a.vitrine-footer-legal:hover {
   }
   .vitrine-biography-story > p:not(.vitrine-biography-question) {
     max-width: none;
-    font-size: 14px;
+    font-size: var(--vitrine-copy);
   }
   .vitrine-childhood {
     order: -1;
@@ -788,7 +787,7 @@ a.vitrine-footer-legal:hover {
     margin: 0;
   }
   .vitrine-chapters p {
-    font-size: 14px;
+    font-size: var(--vitrine-copy);
   }
   .vitrine-manifesto {
     margin: 60px 7% 0;
