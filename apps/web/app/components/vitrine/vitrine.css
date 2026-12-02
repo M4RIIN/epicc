@@ -195,7 +195,7 @@ body:has(.vitrine) {
   grid-column: 2;
   grid-row: 1;
   text-align: center;
-  font-size: var(--vitrine-copy);
+  font-size: 24px;
   font-weight: 300;
   font-style: italic;
   line-height: 1.3;
