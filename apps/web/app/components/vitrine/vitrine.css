@@ -262,6 +262,8 @@ body:has(.vitrine) {
 }
 .vitrine-biography-story {
   grid-row: span 2;
+  align-self: stretch;
+  align-content: space-between;
   display: grid;
   gap: 1.5cqw;
 }
@@ -286,7 +288,7 @@ body:has(.vitrine) {
   margin: 2.9cqw 0 0;
 }
 .vitrine-chapters p {
-  max-width: 24.8em;
+  max-width: 24.4em;
   font-size: var(--vitrine-copy);
 }
 .vitrine-childhood {
