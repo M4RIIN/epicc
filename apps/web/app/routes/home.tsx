@@ -11,10 +11,12 @@ export default function Home({
   email,
   basePath,
   films,
+  legalNoticeUrl,
 }: {
   email: string | null;
   basePath: string;
   films: { signature: string | undefined; portrait: string | undefined };
+  legalNoticeUrl: string | undefined;
 }) {
   return (
     <div className="vitrine">
@@ -30,7 +32,7 @@ export default function Home({
         <Projects basePath={basePath} />
         <Contact email={email} />
       </main>
-      <Footer />
+      <Footer legalNoticeUrl={legalNoticeUrl} />
     </div>
   );
 }
