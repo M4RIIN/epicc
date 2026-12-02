@@ -1080,10 +1080,10 @@ a.vitrine-footer-legal:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vitrine-hand-ready .vitrine-hand-ink {
+  .vitrine-hand-ready .vitrine-hand-word > span {
     opacity: 0;
   }
-  .vitrine-hand-writing .vitrine-hand-ink {
+  .vitrine-hand-writing .vitrine-hand-word > span {
     animation: vitrine-hand-ink 90ms ease-out both;
     animation-delay: calc(var(--ink-index) * var(--ink-step));
   }
