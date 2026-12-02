@@ -249,12 +249,12 @@ body:has(.vitrine) {
   position: absolute;
   z-index: 1;
   top: 2.14cqw;
-  left: 49cqw;
-  width: 53.96cqw;
+  left: 46.1cqw;
+  width: 45.3cqw;
 }
 .vitrine-biography-intro {
   display: grid;
-  grid-template-columns: 21.15cqw minmax(0, 1fr);
+  grid-template-columns: 23.5cqw minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: start;
   margin-top: 2.8cqw;
@@ -270,31 +270,28 @@ body:has(.vitrine) {
   font-size: var(--vitrine-copy);
 }
 .vitrine-biography-story > p:nth-child(2) {
-  max-width: 13.9cqw;
+  max-width: 14.3em;
 }
 .vitrine-biography-story > p:nth-child(3) {
-  max-width: 15.7cqw;
+  max-width: 16.8em;
 }
 .vitrine-biography-question {
-  width: 24.8cqw;
+  width: 25.5em;
   font-size: var(--vitrine-copy);
-}
-.vitrine-biography-question > span {
-  font-weight: 400;
 }
 .vitrine-chapters {
   display: grid;
   grid-column: 2;
-  grid-template-columns: 33.7cqw 30.6cqw;
-  gap: 2.55cqw;
-  margin: 1.5cqw 0 0;
+  grid-template-columns: 32.2cqw minmax(0, 1fr);
+  margin: 2.9cqw 0 0;
 }
 .vitrine-chapters p {
+  max-width: 24.8em;
   font-size: var(--vitrine-copy);
 }
 .vitrine-childhood {
   position: relative;
-  width: 58.18cqw;
+  width: 47.4cqw;
   aspect-ratio: 1117 / 629;
   margin: 6.4cqw 0 0;
 }
@@ -787,6 +784,7 @@ a.vitrine-footer-legal:hover {
     margin: 0;
   }
   .vitrine-chapters p {
+    max-width: none;
     font-size: var(--vitrine-copy);
   }
   .vitrine-manifesto {
