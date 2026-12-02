@@ -9,9 +9,7 @@ export function Services() {
       id="prestations"
       aria-labelledby="services-title"
     >
-      <h2 className="vitrine-sr-only" id="services-title">
-        Les expertises
-      </h2>
+      <h2 id="services-title">Les expertises</h2>
       <dl>
         {offers.map(({ slug, name, description, lettering, specialties }) => (
           <div className="vitrine-service" key={slug} data-offer={slug}>

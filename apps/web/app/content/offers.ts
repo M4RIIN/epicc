@@ -11,7 +11,7 @@ export const offers = [
     slug: 'restructuration-de-restaurants',
     name: 'Restructuration d’identité',
     lettering: { file: 'restructuration', width: 744, height: 191 },
-    specialties: ['Benchmark et audit', 'Ateliers', 'Plan de communication'],
+    specialties: ['Benchmark et audit', 'Ateliers', 'Plan de comm.'],
     description:
       'Permettre de donner un nouvel élan, tout en préservant son essence.',
   },

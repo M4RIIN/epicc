@@ -179,6 +179,7 @@ for (const javaScriptEnabled of [false, true]) {
       expect(sections).toEqual([
         '',
         'a-propos',
+        '',
         'epicc',
         'prestations',
         'projets',
