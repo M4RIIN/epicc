@@ -12,9 +12,20 @@ const types = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
 };
+
+function byteRange(request, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? '');
+  if (!match) return undefined;
+  const [, first, last] = match;
+  const start = first ? Number(first) : size - Number(last);
+  const end = first && last ? Math.min(Number(last), size - 1) : size - 1;
+  if (!(first || last) || start < 0 || start > end) return 'invalid';
+  return { start, end };
+}
 
 const server = createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -47,16 +58,28 @@ const server = createServer(async (request, response) => {
         return readFile(new URL(file, site));
       },
     );
+    const range = status === 200 ? byteRange(request, bytes.length) : undefined;
+    if (range === 'invalid') {
+      response
+        .writeHead(416, { 'Content-Range': `bytes */${bytes.length}` })
+        .end();
+      return;
+    }
+    const body = range ? bytes.subarray(range.start, range.end + 1) : bytes;
     response
-      .writeHead(status, {
+      .writeHead(range ? 206 : status, {
         'Content-Type': types[extname(file)] ?? 'application/octet-stream',
-        'Content-Length': bytes.length,
+        'Content-Length': body.length,
+        'Accept-Ranges': 'bytes',
+        ...(range && {
+          'Content-Range': `bytes ${range.start}-${range.end}/${bytes.length}`,
+        }),
         'Cache-Control': file.startsWith('assets/')
           ? 'public, max-age=31536000, immutable'
           : 'no-cache',
         'X-Content-Type-Options': 'nosniff',
       })
-      .end(request.method === 'HEAD' ? undefined : bytes);
+      .end(request.method === 'HEAD' ? undefined : body);
   } catch {
     response.writeHead(500).end();
   }

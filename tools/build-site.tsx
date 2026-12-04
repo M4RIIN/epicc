@@ -96,11 +96,18 @@ function publicHttpsUrl(value: string | undefined, subject: string) {
   return url.href;
 }
 
+const bundledSignatureVideo = await writeAsset(
+  'signature',
+  'mp4',
+  await readFile(join(publicFiles, 'videos/signature-page-accueil.mp4')),
+);
+
 const films = {
-  signature: publicHttpsUrl(
-    process.env.VITRINE_SIGNATURE_VIDEO_URL,
-    'Les vidéos de la vitrine',
-  ),
+  signature:
+    publicHttpsUrl(
+      process.env.VITRINE_SIGNATURE_VIDEO_URL,
+      'Les vidéos de la vitrine',
+    ) ?? bundledSignatureVideo,
   portrait: publicHttpsUrl(
     process.env.VITRINE_PORTRAIT_VIDEO_URL,
     'Les vidéos de la vitrine',

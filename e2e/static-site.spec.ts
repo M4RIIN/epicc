@@ -40,33 +40,37 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
   );
 });
 
-test('le mobile charge une image WebP adaptée et aucun code React', async ({
+test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans code React', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  const hero = page.locator('.vitrine-cover > img').first();
-  await expect(hero).toHaveAttribute('fetchpriority', 'high');
-  await expect(hero).toHaveAttribute('srcset', /320w.*640w/);
-  const current = await hero.evaluate(async (img: HTMLImageElement) => {
-    await img.decode();
-    return img.currentSrc;
+  const hero = page.locator('.vitrine-cover > .vitrine-film > video');
+  await expect(hero).toHaveAttribute('preload', 'none');
+  await expect(hero).toHaveAttribute('poster', /\.webp$/);
+  const poster = await page.request.get((await hero.getAttribute('poster'))!);
+  expect(poster.headers()['content-type']).toBe('image/webp');
+  expect(poster.headers()['cache-control']).toContain('immutable');
+  const source = (await hero.getAttribute('src'))!;
+  const video = await page.request.get(source, {
+    headers: { Range: 'bytes=0-99' },
   });
-  expect(current).toMatch(/-640-[a-f0-9]+\.webp$/);
-  const response = await page.request.get(current);
-  expect(response.headers()['content-type']).toBe('image/webp');
-  expect(response.headers()['cache-control']).toContain('immutable');
-  expect((await response.body()).byteLength).toBeLessThan(200_000);
+  expect(video.status()).toBe(206);
+  expect(video.headers()['content-type']).toBe('video/mp4');
+  expect(video.headers()['content-range']).toMatch(/^bytes 0-99\//);
   const font = await page.request.get('/fonts/roboto-mono.woff2');
   expect(font.headers()['content-type']).toBe('font/woff2');
   expect((await font.body()).byteLength).toBeLessThan(120_000);
   const scripts = page.locator('script[src]');
-  await expect(scripts).toHaveCount(1);
-  const scriptPath = (await scripts.getAttribute('src'))!;
-  const script = await page.request.get(scriptPath);
-  expect((await script.body()).byteLength).toBeLessThan(3072);
+  await expect(scripts).toHaveCount(2);
+  for (const path of await scripts.evaluateAll((nodes) =>
+    nodes.map((node) => node.getAttribute('src')!),
+  )) {
+    const script = await page.request.get(path);
+    expect((await script.body()).byteLength).toBeLessThan(3072);
+  }
   await page.goto('/clients/viandes-des-sommets/');
-  await expect(scripts).toHaveAttribute('src', scriptPath);
+  await expect(page.locator('script[src]')).toHaveCount(1);
 });
 
 test('le logo accompagne le pointeur sur l’accueil et sur les fiches', async ({
