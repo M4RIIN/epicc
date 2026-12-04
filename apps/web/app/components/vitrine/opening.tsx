@@ -16,7 +16,10 @@ export function Opening({ film }: { film: string | undefined }) {
       </div>
       <nav className="vitrine-navigation" aria-label="Navigation principale">
         <details className="vitrine-menu">
-          <summary>Menu</summary>
+          <summary>
+            <span className="vitrine-menu-label">Menu</span>
+            <span className="vitrine-burger" aria-hidden="true" />
+          </summary>
           <div className="vitrine-menu-panel">
             <a href="#prestations">Les expertises</a>
             <a href="#a-propos">À propos de Chloé</a>
