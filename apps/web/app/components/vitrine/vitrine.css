@@ -738,11 +738,7 @@ a.vitrine-footer-legal:hover {
     display: none;
   }
   .vitrine-menu-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    display: none;
   }
   .vitrine-burger,
   .vitrine-burger::before,

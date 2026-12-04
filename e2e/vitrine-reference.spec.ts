@@ -261,7 +261,7 @@ for (const javaScriptEnabled of [false, true]) {
       await expect(page).toHaveURL('/clients/viandes-des-sommets/');
       await page.getByRole('link', { name: 'Tous les projets' }).click();
       await expect(page).toHaveURL('/#projets');
-      await page.getByText('Menu', { exact: true }).click();
+      await page.locator('summary', { hasText: 'Menu' }).click();
       await page.getByRole('link', { name: 'Contact', exact: true }).click();
       await page.getByLabel('Nom', { exact: true }).fill('Exemple');
       await page.getByLabel('Prénom', { exact: true }).fill('Camille');
