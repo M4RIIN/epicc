@@ -716,15 +716,88 @@ a.vitrine-footer-legal:hover {
   .vitrine-cover > img:first-child {
     object-position: 62% top;
   }
-  .vitrine-navigation {
-    inset: 16px 5% auto;
-    font-size: 14px;
-    gap: 12px;
+  html {
+    scroll-padding-top: var(--vitrine-bar-height);
   }
-  .vitrine-navigation-sections {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+  .vitrine {
+    --vitrine-bar-height: 56px;
+  }
+  .vitrine-opening {
+    padding-top: var(--vitrine-bar-height);
+  }
+  .vitrine-navigation {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--vitrine-bar-height);
+    padding-inline: 5%;
+    background: var(--vitrine-paper);
+    color: var(--vitrine-ink);
+    border-bottom: 1px solid #0002;
+  }
+  .vitrine-navigation-actions {
+    display: none;
+  }
+  .vitrine-menu-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .vitrine-burger,
+  .vitrine-burger::before,
+  .vitrine-burger::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
+  }
+  .vitrine-burger {
+    position: relative;
+  }
+  .vitrine-burger::before,
+  .vitrine-burger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .vitrine-burger::before {
+    top: -7px;
+  }
+  .vitrine-burger::after {
+    top: 7px;
+  }
+  .vitrine-menu[open] .vitrine-burger {
+    background: transparent;
+  }
+  .vitrine-menu[open] .vitrine-burger::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .vitrine-menu[open] .vitrine-burger::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  .vitrine-menu summary {
+    justify-content: center;
+    width: 44px;
+  }
+  .vitrine-menu-panel {
+    position: fixed;
+    top: var(--vitrine-bar-height);
+    right: 0;
+    left: 0;
+    max-width: none;
+    width: auto;
+    padding: 16px 5% 24px;
+    border-width: 0 0 1px;
+    font-size: 20px;
+  }
+  .vitrine-menu-panel a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
   .vitrine-services {

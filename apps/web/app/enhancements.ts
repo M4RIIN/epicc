@@ -91,3 +91,11 @@ writeByHand([
   paragraphsOf('.vitrine-biography-story > p'),
   ...paragraphsOf('.vitrine-chapters > p').map((paragraph) => [paragraph]),
 ]);
+
+const menu = document.querySelector<HTMLDetailsElement>('.vitrine-menu');
+menu?.addEventListener('click', (event) => {
+  if ((event.target as Element).closest('a')) menu.open = false;
+});
+menu?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') menu.open = false;
+});
