@@ -9,6 +9,7 @@ type FilmProps = {
   alt: string;
   eager?: boolean;
   floating?: boolean;
+  controls?: boolean;
 };
 
 export function VitrineFilm({
@@ -19,6 +20,7 @@ export function VitrineFilm({
   alt,
   eager = false,
   floating,
+  controls = true,
 }: FilmProps) {
   const { image } = useVitrineImage(file, width);
   if (!source) {
@@ -53,7 +55,7 @@ export function VitrineFilm({
         muted
         playsInline
         loop
-        controls
+        controls={controls}
         preload="none"
       />
       {floating && (

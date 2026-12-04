@@ -11,6 +11,7 @@ export function Opening({ film }: { film: string | undefined }) {
           height={1019}
           alt="Chloé signe la vitrine d’un restaurant."
           eager
+          controls={false}
         />
       </div>
       <nav className="vitrine-navigation" aria-label="Navigation principale">
