@@ -214,3 +214,48 @@ test('le reportage défile en boucle dans les deux sens sans commande de pause',
     expect(photoBox.x + photoBox.width).toBeLessThanOrEqual(1920);
   }
 });
+
+test.describe('fiche Origin', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const width of [390, 1440]) {
+    test(`affiche toutes ses images sans débordement à ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/#projets');
+      await page
+        .getByRole('link', { name: 'Origin — découvrir l’identité visuelle' })
+        .first()
+        .click();
+      await expect(page).toHaveURL('/clients/origin/');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'Origin',
+      );
+      await expect(page.getByRole('list', { name: 'Missions' })).toContainText(
+        'Lancement d’une nouvelle marque',
+      );
+
+      const images = page.locator('.origin img');
+      expect(await images.count()).toBeGreaterThan(15);
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() =>
+            image.evaluate(
+              (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+            ),
+          )
+          .toBe(true);
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+
+      await page.getByRole('link', { name: 'Tous les projets' }).click();
+      await expect(page).toHaveURL('/#projets');
+    });
+  }
+});
