@@ -45,7 +45,7 @@ test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans co
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  const hero = page.locator('.vitrine-cover > .vitrine-film > video');
+  const hero = page.locator('.vitrine-cover > .vitrine-film-tall > video');
   await expect(hero).toHaveAttribute('preload', 'none');
   await expect(hero).toHaveAttribute('poster', /\.webp$/);
   const poster = await page.request.get((await hero.getAttribute('poster'))!);

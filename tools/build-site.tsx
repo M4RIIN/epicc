@@ -102,7 +102,14 @@ const bundledSignatureVideo = await writeAsset(
   await readFile(join(publicFiles, 'videos/signature-page-accueil.mp4')),
 );
 
+const bundledSignatureMobileVideo = await writeAsset(
+  'signature-mobile',
+  'mp4',
+  await readFile(join(publicFiles, 'videos/signature-page-accueil-mobile.mp4')),
+);
+
 const films = {
+  signatureMobile: bundledSignatureMobileVideo,
   signature:
     publicHttpsUrl(
       process.env.VITRINE_SIGNATURE_VIDEO_URL,

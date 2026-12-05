@@ -1,6 +1,12 @@
 import { VitrineFilm } from './film';
 
-export function Opening({ film }: { film: string | undefined }) {
+export function Opening({
+  film,
+  mobileFilm,
+}: {
+  film: string | undefined;
+  mobileFilm: string | undefined;
+}) {
   return (
     <section className="vitrine-opening" aria-label="Bienvenue chez EPICC">
       <div className="vitrine-cover">
@@ -12,7 +18,20 @@ export function Opening({ film }: { film: string | undefined }) {
           alt="Chloé signe la vitrine d’un restaurant."
           eager
           controls={false}
+          className="vitrine-film-wide"
         />
+        {mobileFilm && (
+          <VitrineFilm
+            source={mobileFilm}
+            file="OpeningSignature.png"
+            width={1080}
+            height={1920}
+            alt="Chloé signe la vitrine d’un restaurant."
+            eager
+            controls={false}
+            className="vitrine-film-tall"
+          />
+        )}
       </div>
       <nav className="vitrine-navigation" aria-label="Navigation principale">
         <details className="vitrine-menu">

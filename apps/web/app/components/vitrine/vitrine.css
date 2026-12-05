@@ -713,6 +713,15 @@ a.vitrine-footer-legal:hover {
   .vitrine-cover {
     aspect-ratio: 3 / 4;
   }
+  .vitrine-cover:has(.vitrine-film-tall) {
+    aspect-ratio: auto;
+  }
+  .vitrine-cover:has(.vitrine-film-tall) .vitrine-film-wide {
+    display: none;
+  }
+  .vitrine-cover .vitrine-film-tall {
+    display: block;
+  }
   .vitrine-cover > img:first-child {
     object-position: 62% top;
   }
@@ -1123,6 +1132,9 @@ a.vitrine-footer-legal:hover {
   object-fit: cover;
 }
 .vitrine-film-close {
+  display: none;
+}
+.vitrine-film-tall {
   display: none;
 }
 .vitrine-film[data-film-floating] video,
