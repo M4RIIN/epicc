@@ -58,6 +58,7 @@ body:has(.vitrine) {
   width: 100%;
   container-type: inline-size;
   overflow-x: clip;
+  --vitrine-section-gap: 8cqw;
 }
 .vitrine h2 {
   margin: 0;
@@ -163,7 +164,7 @@ body:has(.vitrine) {
 }
 
 .vitrine-services {
-  margin: 9.1cqw 12% 0;
+  margin: var(--vitrine-section-gap) 12% 0;
   scroll-margin-top: 32px;
 }
 .vitrine-services h2 {
@@ -241,7 +242,7 @@ body:has(.vitrine) {
   position: relative;
   --bio-unit: min(1.15cqw, var(--vitrine-copy));
   width: min(88.8%, calc(var(--bio-unit) * 77.7));
-  margin: 2.1cqw auto 0;
+  margin: var(--vitrine-section-gap) auto 0;
   scroll-margin-top: 32px;
 }
 .vitrine-biography-heading h2 {
@@ -348,14 +349,14 @@ body:has(.vitrine) {
   transform: rotate(-90deg);
 }
 .vitrine-discovery {
-  margin-top: 6.6cqw;
+  margin-top: var(--vitrine-section-gap);
 }
 .vitrine-discovery-film {
   width: 62cqw;
   margin: 1.5cqw 0 0 16cqw;
 }
 .vitrine-manifesto {
-  margin: 4.5cqw 0 0;
+  margin: var(--vitrine-section-gap) 0 0;
   scroll-margin-top: 32px;
 }
 .vitrine-manifesto-intro {
@@ -444,7 +445,7 @@ body:has(.vitrine) {
   width: 100%;
 }
 .vitrine-projects {
-  margin-block-start: 8.6cqw;
+  margin-block-start: var(--vitrine-section-gap);
 }
 .vitrine-projects h2 {
   margin-bottom: 4.4cqw;
@@ -605,7 +606,7 @@ body:has(.vitrine) {
 
 .vitrine-contact {
   position: relative;
-  margin-top: 12cqw;
+  margin-top: var(--vitrine-section-gap);
   padding-bottom: 9cqw;
   scroll-margin-top: 32px;
 }
@@ -710,6 +711,9 @@ a.vitrine-footer-legal:hover {
   }
 }
 @media (max-width: 900px) {
+  .vitrine-content {
+    --vitrine-section-gap: 72px;
+  }
   .vitrine-cover {
     aspect-ratio: 3 / 4;
   }
@@ -806,7 +810,7 @@ a.vitrine-footer-legal:hover {
   }
 
   .vitrine-services {
-    margin: 60px 7% 0;
+    margin: var(--vitrine-section-gap) 7% 0;
   }
   .vitrine-services dl {
     gap: 36px;
@@ -832,7 +836,7 @@ a.vitrine-footer-legal:hover {
     font-size: var(--vitrine-copy);
   }
   .vitrine-biography {
-    margin: 64px 7% 0;
+    margin: var(--vitrine-section-gap) 7% 0;
   }
   .vitrine-biography-signature {
     position: static;
@@ -870,10 +874,10 @@ a.vitrine-footer-legal:hover {
     font-size: var(--vitrine-copy);
   }
   .vitrine-manifesto {
-    margin: 60px 7% 0;
+    margin: var(--vitrine-section-gap) 7% 0;
   }
   .vitrine-discovery {
-    margin: 60px 7% 0;
+    margin: var(--vitrine-section-gap) 7% 0;
   }
   .vitrine-discovery-film {
     width: 100%;
@@ -956,7 +960,7 @@ a.vitrine-footer-legal:hover {
     margin: 0;
   }
   .vitrine-contact {
-    margin-top: 60px;
+    margin-top: var(--vitrine-section-gap);
     padding-bottom: 80px;
   }
   .vitrine-contact h2 {
