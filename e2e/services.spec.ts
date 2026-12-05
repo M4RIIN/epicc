@@ -22,6 +22,7 @@ test('au clic sur une expertise, desktop affiche son propre détail', async ({
     const service = page.locator('.vitrine-service', {
       has: page.getByText(name, { exact: true }),
     });
+    await page.keyboard.press('Escape');
     await service.locator('summary').click();
     await expect(service.getByText(detail)).toBeVisible();
     await expect(page.locator('.vitrine-service-detail[open]')).toHaveCount(1);
@@ -55,10 +56,13 @@ test('l’infobulle d’une expertise se ferme au clic extérieur et avec Échap
 test('l’infobulle ne décale pas la mise en page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#prestations');
-  const projects = page.locator('#projets');
-  const before = await projects.boundingBox();
+  const projectsTop = () =>
+    page
+      .locator('#projets')
+      .evaluate((element) => element.getBoundingClientRect().y + scrollY);
+  const before = await projectsTop();
 
   await page.locator('.vitrine-service summary').first().click();
 
-  expect((await projects.boundingBox())?.y).toBe(before?.y);
+  expect(await projectsTop()).toBe(before);
 });

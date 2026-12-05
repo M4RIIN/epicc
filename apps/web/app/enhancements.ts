@@ -100,13 +100,16 @@ menu?.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') menu.open = false;
 });
 
-const closeExpertises = () =>
-  document
-    .querySelectorAll<HTMLDetailsElement>('.vitrine-service-detail[open]')
-    .forEach((detail) => (detail.open = false));
-document.addEventListener('click', (event) => {
-  if (!(event.target as Element).closest('.vitrine-service')) closeExpertises();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeExpertises();
-});
+for (const type of ['click', 'keydown']) {
+  document.addEventListener(type, (event) => {
+    const outside =
+      event instanceof KeyboardEvent
+        ? event.key === 'Escape'
+        : !(event.target as Element).closest('.vitrine-service');
+    if (outside)
+      for (const tooltip of document.querySelectorAll<HTMLDetailsElement>(
+        '.vitrine-service-detail[open]',
+      ))
+        tooltip.open = false;
+  });
+}
