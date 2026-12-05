@@ -17,6 +17,7 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
     '/',
     '/clients/amafolia/',
     '/clients/viandes-des-sommets/',
+    '/clients/origin/',
   ]) {
     const response = await request.get(route);
     expect(response.ok()).toBe(true);
@@ -80,6 +81,7 @@ test('le logo accompagne le pointeur sur l’accueil et sur les fiches', async (
     '/',
     '/clients/amafolia/',
     '/clients/viandes-des-sommets/',
+    '/clients/origin/',
   ]) {
     await page.goto(path);
     const logo = page.locator('.epicc-pointer-logo');
