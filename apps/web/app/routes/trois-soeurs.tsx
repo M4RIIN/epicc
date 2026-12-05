@@ -4,7 +4,7 @@ import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 import { troisSoeurs } from '../site';
 
 export type TroisSoeursVideos = {
-  anniversary: string | undefined;
+  reportage: string;
   macros: string;
   interview: string | undefined;
 };
@@ -102,9 +102,9 @@ export default function TroisSoeurs({
         </header>
         <section className="soeurs-films" aria-label="Les vidéos">
           <ProjectVideo
-            source={videos.anniversary}
-            label="Vidéo des quatre ans"
-            className="soeurs-video-anniversary"
+            source={videos.reportage}
+            label="Vidéo du reportage"
+            className="soeurs-video-reportage"
           />
           <ProjectVideo
             source={videos.macros}

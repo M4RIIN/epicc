@@ -121,9 +121,10 @@ const legalNoticeUrl = publicHttpsUrl(
   'La page des mentions légales',
 );
 const troisSoeursVideos = {
-  anniversary: publicHttpsUrl(
-    process.env.VITRINE_TROIS_SOEURS_ANNIVERSARY_VIDEO_URL,
-    'La vidéo des quatre ans des Trois Sœurs',
+  reportage: await writeAsset(
+    'trois-soeurs-reportage',
+    'mp4',
+    await readFile(join(publicFiles, 'videos/trois-soeurs-reportage.mp4')),
   ),
   macros: await writeAsset(
     'trois-soeurs-macros',

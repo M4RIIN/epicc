@@ -282,6 +282,7 @@ test.describe('fiche Les Trois Sœurs', () => {
       await expect(
         page.getByRole('heading', { name: 'Feed Instagram @lestroisoeurs' }),
       ).toBeVisible();
+      await expect(page.getByLabel('Vidéo du reportage')).toHaveCount(1);
       await expect(page.getByLabel('Vidéo des macros')).toHaveCount(1);
 
       const images = page.locator('.soeurs img');
