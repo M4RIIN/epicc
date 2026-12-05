@@ -137,7 +137,13 @@ export const projects: Project[] = [
       top: 96,
     },
     photos: [
-      undefined,
+      {
+        file: 'projets-club-des-biches-golf.webp',
+        width: 213,
+        height: 345,
+        top: 12,
+        alt: 'Un golfeur en veste jaune lit le magazine du Club des Biches.',
+      },
       {
         file: 'projets-club-des-biches.webp',
         width: 211,
@@ -160,7 +166,14 @@ export const projects: Project[] = [
       top: 188,
     },
     photos: [
-      undefined,
+      {
+        file: 'projets-origin-charcuterie.webp',
+        width: 220,
+        height: 330,
+        top: 30,
+        inset: 12,
+        alt: 'Planche de charcuterie et de fromages servie chez Origin.',
+      },
       {
         file: 'projets-origin-portrait.webp',
         width: 248,
