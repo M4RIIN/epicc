@@ -13,16 +13,21 @@ type Caption = NonNullable<Project['caption']>;
 
 function ProjectCaption({ caption }: { caption: Caption }) {
   return (
-    <div className="vitrine-project-cartouche">
-      <span>{caption.service}</span>
-      <span>{caption.date}</span>
-      <Artwork
-        className="vitrine-project-lettering"
-        file={`projets-${caption.lettering}`}
-        width={caption.width}
-        height={caption.height}
-      />
-    </div>
+    <>
+      <div className="vitrine-project-cartouche">
+        <span>{caption.service}</span>
+        <span>{caption.date}</span>
+        <Artwork
+          className="vitrine-project-lettering"
+          file={`projets-${caption.lettering}`}
+          width={caption.width}
+          height={caption.height}
+        />
+      </div>
+      <span className="vitrine-project-more" aria-hidden="true">
+        Voir plus d’informations
+      </span>
+    </>
   );
 }
 
@@ -105,9 +110,6 @@ function ProjectRow({
           (link ? (
             <a href={link.href} aria-label={link.label}>
               <ProjectCaption caption={caption} />
-              <span className="vitrine-project-more" aria-hidden="true">
-                Voir plus d’informations
-              </span>
             </a>
           ) : (
             <ProjectCaption caption={caption} />
