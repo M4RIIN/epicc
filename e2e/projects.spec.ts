@@ -83,7 +83,7 @@ for (const javaScriptEnabled of [false, true]) {
         await expect(
           club.getByText('Événementiel · Réseaux sociaux'),
         ).toBeVisible();
-        await expect(club.getByRole('img')).toHaveCount(1);
+        await expect(club.getByRole('img')).toHaveCount(2);
         await expect(lastProject).not.toBeInViewport();
 
         const gallery = portfolio.locator('.vitrine-projects-collage');
