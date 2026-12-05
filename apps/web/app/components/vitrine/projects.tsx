@@ -128,11 +128,16 @@ function ProjectRow({
       </div>
       {page && (
         <div className="vitrine-project-preview" aria-hidden="true">
+          <span className="vitrine-project-preview-name">{name}</span>
+          <p className="vitrine-project-preview-text">{page.presentation}</p>
+          <span className="vitrine-project-preview-more">
+            Voir plus d’informations
+          </span>
           <Artwork
             file={page.previewFile}
-            width={300}
-            height={180}
-            sizes="(max-width: 1154px) 26vw, 300px"
+            width={960}
+            height={600}
+            sizes="(max-width: 1154px) 36vw, 360px"
           />
         </div>
       )}

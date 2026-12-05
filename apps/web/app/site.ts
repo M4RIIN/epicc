@@ -5,6 +5,7 @@ export type ClientProjectMetadata = {
   workTitle: string;
   description: string;
   cover: { file: string; alt: string };
+  presentation: string;
   previewFile: string;
 };
 
@@ -19,6 +20,8 @@ export const amafolia: ClientProjectMetadata = {
     file: 'amafolia/amafolia-motif.webp',
     alt: 'Motif des logos Amafolia en bleu et vert',
   },
+  presentation:
+    'Amafolia, un restaurant italien qui s’offre une nouvelle identité, plus brandée, entre la brasserie et la street food, entre traditions et modernité.',
   previewFile: 'amafolia/apercu-amafolia.webp',
 };
 
@@ -33,6 +36,8 @@ export const viandesDesSommets: ClientProjectMetadata = {
     file: 'viandes-des-sommets/vds-ouverture.webp',
     alt: 'Pièce de viande suspendue au-dessus d’une assiette, dans l’univers Viandes des Sommets',
   },
+  presentation:
+    'Nous voulions créer une identité moderne pour cette sélection de viandes premium qui touche une cible précise, les restaurants et boucheries, sur un positionnement haut de gamme.',
   previewFile: 'viandes-des-sommets/apercu-viandes-des-sommets.webp',
 };
 

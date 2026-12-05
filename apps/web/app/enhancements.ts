@@ -55,6 +55,8 @@ if (manifesto && manifestoDefinition && 'IntersectionObserver' in window) {
   observer.observe(manifestoDefinition);
 }
 
+const previewMinimumSpaceAbove = 420;
+
 const gallery = document.querySelector<HTMLElement>(
   '.vitrine-projects-collage',
 );
@@ -67,7 +69,7 @@ if (gallery) {
       gallery.style.setProperty('--preview-y', `${clientY}px`);
       gallery.setAttribute(
         'data-preview-pointer',
-        clientY < 216 ? 'below' : 'above',
+        clientY < previewMinimumSpaceAbove ? 'below' : 'above',
       );
     },
   );
