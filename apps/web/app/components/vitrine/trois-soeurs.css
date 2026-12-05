@@ -137,16 +137,13 @@
   .soeurs-films {
     display: flex;
     align-items: flex-start;
-    gap: calc(80 * var(--u));
+    gap: calc(60 * var(--u));
     padding: calc(362 * var(--u)) 0 0 calc(143 * var(--u));
   }
 
-  .soeurs-video-reportage {
-    width: calc(900 * var(--u));
-  }
-
-  .soeurs-video-macros {
-    width: calc(560 * var(--u));
+  .soeurs-films .soeurs-video {
+    width: auto;
+    height: calc(672 * var(--u));
   }
 
   .soeurs-grids,
