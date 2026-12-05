@@ -53,7 +53,9 @@ test('l’infobulle d’une expertise se ferme au clic extérieur et avec Échap
   await expect(openTooltips).toHaveCount(0);
 });
 
-test('l’infobulle ne décale pas la mise en page', async ({ page }) => {
+test('l’infobulle s’ouvre du côté opposé au lettrage sans décaler la mise en page', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#prestations');
   const projectsTop = () =>
@@ -65,4 +67,14 @@ test('l’infobulle ne décale pas la mise en page', async ({ page }) => {
   await page.locator('.vitrine-service summary').first().click();
 
   expect(await projectsTop()).toBe(before);
+
+  const lettering = await page
+    .locator('.vitrine-service-lettering')
+    .first()
+    .boundingBox();
+  const tooltip = await page
+    .locator('.vitrine-service-detail-panel')
+    .first()
+    .boundingBox();
+  expect(tooltip!.x).toBeGreaterThan(lettering!.x + lettering!.width);
 });
