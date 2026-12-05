@@ -1,5 +1,6 @@
 import {
   amafolia,
+  origin,
   viandesDesSommets,
   type ClientProjectMetadata,
 } from '../site';
@@ -157,6 +158,7 @@ export const projects: Project[] = [
     name: 'Origin',
     side: 'right',
     height: 395,
+    page: origin,
     caption: {
       lettering: 'IllustrationSansTitre491.png',
       width: 181,

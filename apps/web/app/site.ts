@@ -41,6 +41,22 @@ export const viandesDesSommets: ClientProjectMetadata = {
   previewFile: 'viandes-des-sommets/apercu-viandes-des-sommets.webp',
 };
 
+export const origin: ClientProjectMetadata = {
+  path: '/clients/origin/',
+  name: 'Origin',
+  title: 'Origin — Identité visuelle & lancement de marque | EPICC',
+  workTitle: 'Origin — Identité visuelle',
+  description:
+    'Découvrez le lancement de la marque Origin, cave, café, bar et lieu de vie : stratégie, identité visuelle, reportage photo et vêtements imaginés par EPICC.',
+  cover: {
+    file: 'origin/origin-ouverture.webp',
+    alt: 'Formes vertes et rouges de l’univers graphique Origin autour du logo',
+  },
+  presentation:
+    'Origin, une cave, un café, un bar et un lieu de vie : une carte simple, des produits bruts et locaux, et une identité née de la convivialité.',
+  previewFile: 'origin/apercu-origin.webp',
+};
+
 export function getPublicSiteUrl() {
   if (!process.env.PUBLIC_SITE_URL?.trim()) return null;
   const url = new URL(process.env.PUBLIC_SITE_URL.trim());
