@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { imageSourceSet } from './image-sources';
 import { useVitrineImage } from './media';
 
@@ -9,6 +10,7 @@ type ArtworkProps = {
   height: number;
   eager?: boolean;
   sizes?: string;
+  style?: CSSProperties;
 };
 
 /** Les dessins restent des images ; les textes courants sont du HTML. */
@@ -19,6 +21,7 @@ export function Artwork({
   width,
   height,
   eager = false,
+  style,
   sizes = `(max-width: 700px) 85vw, (max-width: 1920px) ${width / 19.2}vw, ${width}px`,
 }: ArtworkProps) {
   const media = useVitrineImage(file, width);
@@ -33,6 +36,7 @@ export function Artwork({
       width={width}
       height={height}
       className={className}
+      style={style}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
     />
