@@ -2,12 +2,14 @@ type ClientProjectFooterProps = {
   homePath: string;
   name: string;
   description: string;
+  contactLabel?: string;
 };
 
 export function ClientProjectFooter({
   homePath,
   name,
   description,
+  contactLabel = 'Parlons de votre identité visuelle',
 }: ClientProjectFooterProps) {
   return (
     <footer className="project-footer">
@@ -19,7 +21,7 @@ export function ClientProjectFooter({
       <h2>{name}</h2>
       <p>{description}</p>
       <a href={`${homePath}#projets`}>← Tous les projets</a>
-      <a href={`${homePath}#contact`}>Parlons de votre identité visuelle ↗</a>
+      <a href={`${homePath}#contact`}>{contactLabel} ↗</a>
     </footer>
   );
 }

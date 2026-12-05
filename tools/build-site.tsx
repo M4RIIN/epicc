@@ -13,6 +13,7 @@ import {
 import Amafolia from '../apps/web/app/routes/amafolia';
 import Home from '../apps/web/app/routes/home';
 import Origin from '../apps/web/app/routes/origin';
+import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
 import {
   homeDescription,
@@ -25,6 +26,7 @@ import {
   getPublicSiteUrl,
   origin as originProject,
   projectStructuredData,
+  troisSoeurs as troisSoeursProject,
   viandesDesSommets,
 } from '../apps/web/app/site';
 
@@ -69,15 +71,6 @@ async function stylesheet(name: string, specific: string) {
   });
   return writeAsset(name, 'css', result.outputFiles[0]!.contents);
 }
-
-const clientProjects = [
-  { metadata: amafolia, content: <Amafolia homePath={homePath} /> },
-  {
-    metadata: viandesDesSommets,
-    content: <ViandesDesSommets homePath={homePath} />,
-  },
-  { metadata: originProject, content: <Origin homePath={homePath} /> },
-];
 
 async function browserScript(name: string, entry: string) {
   const result = await build({
@@ -127,6 +120,33 @@ const legalNoticeUrl = publicHttpsUrl(
   process.env.VITRINE_LEGAL_NOTICE_URL,
   'La page des mentions légales',
 );
+const troisSoeursVideos = {
+  anniversary: publicHttpsUrl(
+    process.env.VITRINE_TROIS_SOEURS_ANNIVERSARY_VIDEO_URL,
+    'La vidéo des quatre ans des Trois Sœurs',
+  ),
+  macros: await writeAsset(
+    'trois-soeurs-macros',
+    'mp4',
+    await readFile(join(publicFiles, 'videos/trois-soeurs-macros.mp4')),
+  ),
+  interview: publicHttpsUrl(
+    process.env.VITRINE_TROIS_SOEURS_INTERVIEW_VIDEO_URL,
+    'La vidéo d’interview des Trois Sœurs',
+  ),
+};
+const clientProjects = [
+  { metadata: amafolia, content: <Amafolia homePath={homePath} /> },
+  {
+    metadata: viandesDesSommets,
+    content: <ViandesDesSommets homePath={homePath} />,
+  },
+  { metadata: originProject, content: <Origin homePath={homePath} /> },
+  {
+    metadata: troisSoeursProject,
+    content: <TroisSoeurs homePath={homePath} videos={troisSoeursVideos} />,
+  },
+];
 const [homeCss, projectCss, script, filmScript] = await Promise.all([
   stylesheet('accueil', 'vitrine'),
   stylesheet('projet', 'client-project'),

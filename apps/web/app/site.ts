@@ -57,6 +57,22 @@ export const origin: ClientProjectMetadata = {
   previewFile: 'origin/apercu-origin.webp',
 };
 
+export const troisSoeurs: ClientProjectMetadata = {
+  path: '/clients/les-trois-soeurs/',
+  name: 'Les Trois Sœurs',
+  title: 'Les Trois Sœurs — Contenus & réseaux sociaux | EPICC',
+  workTitle: 'Les Trois Sœurs — Contenus et réseaux sociaux',
+  description:
+    'Découvrez l’accompagnement des Trois Sœurs par EPICC : shootings photo et vidéo du restaurant, calendrier éditorial et animation du compte Instagram.',
+  cover: {
+    file: 'trois-soeurs/trois-soeurs-ouverture.webp',
+    alt: 'Les trois sœurs et une amie assises côte à côte sur une banquette de leur restaurant',
+  },
+  presentation:
+    'Les Trois Sœurs, un restaurant tenu par des patronnes qu’on met en scène chaque mois : shootings photo et vidéo, réels et calendrier éditorial.',
+  previewFile: 'trois-soeurs/apercu-trois-soeurs.webp',
+};
+
 export function getPublicSiteUrl() {
   if (!process.env.PUBLIC_SITE_URL?.trim()) return null;
   const url = new URL(process.env.PUBLIC_SITE_URL.trim());

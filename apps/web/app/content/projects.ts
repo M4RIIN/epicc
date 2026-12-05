@@ -1,6 +1,7 @@
 import {
   amafolia,
   origin,
+  troisSoeurs,
   viandesDesSommets,
   type ClientProjectMetadata,
 } from '../site';
@@ -189,6 +190,7 @@ export const projects: Project[] = [
     name: 'Les Trois Sœurs',
     side: 'left',
     height: 364,
+    page: troisSoeurs,
     caption: {
       lettering: 'trois-soeurs-lettrage.webp',
       width: 305,
