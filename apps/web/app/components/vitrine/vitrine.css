@@ -258,6 +258,13 @@ body:has(.vitrine) {
     outline: 2px solid var(--vitrine-ink);
     outline-offset: 4px;
   }
+  .vitrine-service-description {
+    transition: opacity 0.2s;
+  }
+  .vitrine-service:has(.vitrine-service-detail[open])
+    .vitrine-service-description {
+    opacity: 0;
+  }
   .vitrine-service-tooltip {
     position: absolute;
     top: 50%;
@@ -265,6 +272,7 @@ body:has(.vitrine) {
     right: 0;
     z-index: 2;
     transform: translateY(-50%);
+    container-type: inline-size;
   }
   .vitrine-service-tooltip-lettering {
     position: relative;
@@ -280,7 +288,7 @@ body:has(.vitrine) {
   }
   .vitrine-service-detail-panel {
     position: relative;
-    padding: 2cqw 2.4cqw;
+    padding: 3.2cqi;
     border: 1px solid;
     background: var(--vitrine-paper);
     text-transform: uppercase;
@@ -309,8 +317,8 @@ body:has(.vitrine) {
     border-width: 1px 1px 0 0;
   }
   .vitrine-service-detail-panel h3 {
-    margin: 0 0 1.2cqw;
-    font-size: 1.875cqw;
+    margin: 0 0 1.6cqi;
+    font-size: 2.882cqi;
     font-weight: 400;
     line-height: 1.2;
   }
@@ -318,8 +326,9 @@ body:has(.vitrine) {
     padding: 0;
     margin: 0;
     list-style: none;
-    font-size: 1.667cqw;
-    line-height: 1.4;
+    max-width: 67.5cqi;
+    font-size: 2.562cqi;
+    line-height: 1.16;
   }
   .vitrine-service-detail-panel li {
     display: inline;
