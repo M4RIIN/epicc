@@ -227,6 +227,16 @@ body:has(.vitrine) {
 .vitrine-service-specialties li + li {
   border-inline-start: 0;
 }
+@media (min-width: 901px) {
+  .vitrine-service-specialties ul {
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    width: max-content;
+    min-width: 22.7cqw;
+  }
+  .vitrine-service-specialties li {
+    white-space: nowrap;
+  }
+}
 .vitrine-service:nth-child(even) dt,
 .vitrine-service:nth-child(even) .vitrine-service-specialties {
   grid-column: 2;
