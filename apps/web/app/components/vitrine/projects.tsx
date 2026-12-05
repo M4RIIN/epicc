@@ -105,6 +105,9 @@ function ProjectRow({
           (link ? (
             <a href={link.href} aria-label={link.label}>
               <ProjectCaption caption={caption} />
+              <span className="vitrine-project-more" aria-hidden="true">
+                Voir plus d’informations
+              </span>
             </a>
           ) : (
             <ProjectCaption caption={caption} />
