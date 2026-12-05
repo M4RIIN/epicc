@@ -12,6 +12,7 @@ import {
 } from '../apps/web/app/components/vitrine/media';
 import Amafolia from '../apps/web/app/routes/amafolia';
 import Home from '../apps/web/app/routes/home';
+import Origin from '../apps/web/app/routes/origin';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
 import {
   homeDescription,
@@ -22,6 +23,7 @@ import {
   amafolia,
   getContactEmail,
   getPublicSiteUrl,
+  origin as originProject,
   projectStructuredData,
   viandesDesSommets,
 } from '../apps/web/app/site';
@@ -74,6 +76,7 @@ const clientProjects = [
     metadata: viandesDesSommets,
     content: <ViandesDesSommets homePath={homePath} />,
   },
+  { metadata: originProject, content: <Origin homePath={homePath} /> },
 ];
 
 async function browserScript(name: string, entry: string) {

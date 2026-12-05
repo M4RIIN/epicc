@@ -1,0 +1,279 @@
+.origin {
+  --u: calc(100cqw / 1920);
+}
+
+.origin-intro,
+.origin-portraits,
+.origin-collage,
+.origin-merchandising {
+  font-family: 'Roboto Mono', monospace;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.1em;
+}
+
+.origin figure {
+  margin: 0;
+}
+
+.origin ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.origin-missions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 3.5cqw;
+  font-style: italic;
+  font-size: clamp(12px, 1.25cqw, 24px);
+  line-height: 1.25;
+}
+
+.origin-interventions,
+.origin-story {
+  font-size: clamp(12px, 0.83cqw, 16px);
+  line-height: 1.3;
+}
+
+.origin-interventions li::before {
+  content: '/ ';
+}
+
+.origin-interventions p {
+  font-weight: 200;
+  font-size: 1.5em;
+  margin: 0.75em 0 0 3.8cqw;
+}
+
+.origin-story p {
+  margin: 0 0 1.3em;
+}
+
+.origin-portrait figcaption,
+.origin-tile figcaption {
+  font-size: clamp(14px, 1.875cqw, 36px);
+  line-height: 1.2;
+}
+
+.origin-photo {
+  position: relative;
+}
+
+.origin-lettering {
+  position: absolute;
+  left: 10.7%;
+  top: 85.5%;
+  width: 85.7%;
+}
+
+@media (width >= 1200px) {
+  .origin-intro,
+  .origin-portraits,
+  .origin-collage,
+  .origin-merchandising {
+    position: relative;
+  }
+
+  .origin-intro {
+    height: calc(1420 * var(--u));
+  }
+
+  .origin-cover {
+    width: 100%;
+  }
+
+  .origin-intro .project-nav {
+    top: calc(74 * var(--u));
+    font-size: calc(27 * var(--u));
+  }
+
+  .origin-missions,
+  .origin-interventions {
+    position: absolute;
+  }
+
+  .origin-missions {
+    top: calc(1089 * var(--u));
+    left: calc(280 * var(--u));
+    right: 14%;
+  }
+
+  .origin-interventions {
+    top: calc(1197 * var(--u));
+    left: calc(470 * var(--u));
+    width: calc(720 * var(--u));
+  }
+
+  .origin-portraits {
+    height: calc(1330 * var(--u));
+    margin-top: calc(82 * var(--u));
+  }
+
+  .origin-portrait {
+    position: absolute;
+    top: 0;
+  }
+
+  .origin-portrait:first-child {
+    left: calc(177 * var(--u));
+    width: calc(746 * var(--u));
+  }
+
+  .origin-terrace {
+    top: calc(10 * var(--u));
+    left: calc(1008 * var(--u));
+    width: calc(763 * var(--u));
+  }
+
+  .origin-portrait figcaption {
+    margin-top: calc(45 * var(--u));
+  }
+
+  .origin-collage {
+    height: calc(1661 * var(--u));
+    margin-top: calc(360 * var(--u));
+  }
+
+  .origin-signature {
+    position: absolute;
+    top: 0;
+    left: calc(827 * var(--u));
+    width: calc(301 * var(--u));
+  }
+
+  .origin-tile {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+  }
+
+  .origin-tile figcaption {
+    position: absolute;
+    bottom: calc(100% + (var(--gap) - 43) * var(--u));
+    white-space: nowrap;
+  }
+
+  .origin-merchandising {
+    height: calc(2500 * var(--u));
+  }
+
+  .origin-merchandising > :not(.origin-story) {
+    position: absolute;
+  }
+
+  .origin-story {
+    position: absolute;
+    top: calc(42 * var(--u));
+    left: calc(1150 * var(--u));
+    width: calc(368 * var(--u));
+  }
+
+  .origin-poulpe {
+    top: calc(134 * var(--u));
+    left: calc(222 * var(--u));
+    width: calc(817 * var(--u));
+  }
+
+  .origin-pull-vert {
+    top: calc(559 * var(--u));
+    left: calc(1068 * var(--u));
+    width: calc(502 * var(--u));
+  }
+
+  .origin-pull-rouge {
+    top: calc(1212 * var(--u));
+    left: calc(222 * var(--u));
+    width: calc(592 * var(--u));
+  }
+
+  .origin-hot-dog {
+    top: calc(1212 * var(--u));
+    left: calc(834 * var(--u));
+    width: calc(761 * var(--u));
+  }
+
+  .origin-assiette {
+    top: calc(1343 * var(--u));
+    left: calc(-128 * var(--u));
+    width: calc(506 * var(--u));
+  }
+
+  .origin-logo {
+    top: calc(1954 * var(--u));
+    left: calc(293 * var(--u));
+    width: calc(450 * var(--u));
+  }
+}
+
+@media (width < 1200px) {
+  .origin-intro {
+    display: grid;
+    gap: 24px;
+    padding: 22px 20px 32px;
+  }
+
+  .origin-intro .project-nav {
+    position: static;
+    font-size: 13px;
+  }
+
+  .origin-cover {
+    margin-inline: -20px;
+    max-width: none;
+    width: calc(100% + 40px);
+  }
+
+  .origin-missions {
+    font-size: 13px;
+  }
+
+  .origin-interventions {
+    font-size: 12px;
+  }
+
+  .origin-portraits,
+  .origin-collage,
+  .origin-merchandising {
+    display: grid;
+    gap: 32px 16px;
+    padding: 24px 20px;
+  }
+
+  .origin-portraits {
+    gap: 40px;
+  }
+
+  .origin-collage,
+  .origin-merchandising {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .origin-signature,
+  .origin-story,
+  .origin-poulpe,
+  .origin-hot-dog {
+    grid-column: 1 / -1;
+  }
+
+  .origin-signature {
+    width: min(60%, 260px);
+    margin-inline: auto;
+  }
+
+  .origin-tile figcaption {
+    margin-bottom: 8px;
+  }
+
+  .origin-portrait figcaption {
+    margin-top: 12px;
+  }
+
+  .origin-assiette,
+  .origin-logo {
+    align-self: center;
+  }
+}
