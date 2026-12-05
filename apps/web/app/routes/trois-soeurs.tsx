@@ -30,6 +30,8 @@ function ProjectVideo({
       src={source}
       aria-label={label}
       controls
+      autoPlay
+      loop
       muted
       playsInline
       preload="metadata"
