@@ -623,6 +623,9 @@ body:has(.vitrine) {
 .vitrine-project-names a {
   display: block;
 }
+.vitrine-project-more {
+  display: none;
+}
 .vitrine-project-cartouche {
   position: relative;
   display: flex;
@@ -1053,6 +1056,15 @@ a.vitrine-footer-legal:hover {
   }
   .vitrine-project-cartouche > span {
     min-width: 0;
+  }
+  .vitrine-project-more {
+    display: block;
+    padding-block: 12px;
+    font:
+      400 14px / 1.2 'Abhaya Libre',
+      serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .vitrine-project-cartouche .vitrine-project-lettering {
     position: static;
