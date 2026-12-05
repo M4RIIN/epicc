@@ -55,7 +55,7 @@
   background: #000;
 }
 
-.soeurs-video-anniversary,
+.soeurs-video-reportage,
 .soeurs-video-interview {
   aspect-ratio: 16 / 9;
 }
@@ -135,20 +135,17 @@
   }
 
   .soeurs-films {
-    padding-top: calc(362 * var(--u));
+    display: flex;
+    align-items: flex-start;
+    gap: calc(80 * var(--u));
+    padding: calc(362 * var(--u)) 0 0 calc(143 * var(--u));
   }
 
-  .soeurs-video-anniversary {
-    margin-left: calc(371 * var(--u));
-    width: calc(721 * var(--u));
-  }
-
-  .soeurs-video-anniversary + .soeurs-video-macros {
-    margin-top: calc(269 * var(--u));
+  .soeurs-video-reportage {
+    width: calc(900 * var(--u));
   }
 
   .soeurs-video-macros {
-    margin-left: calc(985 * var(--u));
     width: calc(560 * var(--u));
   }
 
