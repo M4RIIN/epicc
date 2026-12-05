@@ -48,14 +48,12 @@ export function writeByHand(groups: HTMLElement[][]) {
   for (const group of groups) {
     const [leader] = group;
     if (!leader) continue;
-    let characters = 0;
-    for (const paragraph of group)
-      characters = wrapCharacters(paragraph, characters);
+    const characterCounts = group.map((paragraph) =>
+      wrapCharacters(paragraph, 0),
+    );
+    const step = Math.min(18, 3000 / Math.max(...characterCounts));
     for (const paragraph of group) {
-      paragraph.style.setProperty(
-        '--ink-step',
-        `${Math.min(18, 3000 / characters)}ms`,
-      );
+      paragraph.style.setProperty('--ink-step', `${step}ms`);
       paragraph.classList.add('vitrine-hand-ready');
     }
     groupsByLeader.set(leader, group);
