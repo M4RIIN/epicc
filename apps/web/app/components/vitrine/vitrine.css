@@ -648,12 +648,11 @@ body:has(.vitrine) {
 }
 .vitrine-project-cartouche .vitrine-project-lettering {
   position: absolute;
-  inset-block-start: 50%;
+  inset-block-end: calc(100% - 0.7cqw);
   inset-inline-end: 0;
   width: var(--project-lettering-width);
   max-width: 100%;
   pointer-events: none;
-  translate: 0 -50%;
 }
 .vitrine-project:has(> .vitrine-project-preview) {
   position: relative;
