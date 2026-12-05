@@ -34,3 +34,31 @@ test('le détail des expertises est masqué sur mobile', async ({ page }) => {
 
   await expect(page.locator('.vitrine-service-detail').first()).toBeHidden();
 });
+
+test('l’infobulle d’une expertise se ferme au clic extérieur et avec Échap', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#prestations');
+  const openTooltips = page.locator('.vitrine-service-detail[open]');
+
+  await page.locator('.vitrine-service summary').first().click();
+  await expect(openTooltips).toHaveCount(1);
+  await page.locator('#services-title').click();
+  await expect(openTooltips).toHaveCount(0);
+
+  await page.locator('.vitrine-service summary').first().click();
+  await page.keyboard.press('Escape');
+  await expect(openTooltips).toHaveCount(0);
+});
+
+test('l’infobulle ne décale pas la mise en page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#prestations');
+  const projects = page.locator('#projets');
+  const before = await projects.boundingBox();
+
+  await page.locator('.vitrine-service summary').first().click();
+
+  expect((await projects.boundingBox())?.y).toBe(before?.y);
+});
