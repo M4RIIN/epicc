@@ -10,6 +10,7 @@ type FilmProps = {
   eager?: boolean;
   floating?: boolean;
   controls?: boolean;
+  className?: string;
 };
 
 export function VitrineFilm({
@@ -21,6 +22,7 @@ export function VitrineFilm({
   eager = false,
   floating,
   controls = true,
+  className,
 }: FilmProps) {
   const { image } = useVitrineImage(file, width);
   if (!source) {
@@ -42,7 +44,7 @@ export function VitrineFilm({
 
   return (
     <div
-      className="vitrine-film"
+      className={className ? `vitrine-film ${className}` : 'vitrine-film'}
       data-floating-film={floating || undefined}
       style={{ aspectRatio: width / height }}
     >

@@ -15,7 +15,11 @@ export default function Home({
 }: {
   email: string | null;
   basePath: string;
-  films: { signature: string | undefined; portrait: string | undefined };
+  films: {
+    signature: string | undefined;
+    signatureMobile: string | undefined;
+    portrait: string | undefined;
+  };
   legalNoticeUrl: string | undefined;
 }) {
   return (
@@ -24,7 +28,7 @@ export default function Home({
         <h1 className="vitrine-sr-only">
           EPICC — Chloé Catala, communication et identité visuelle à Toulouse
         </h1>
-        <Opening film={films.signature} />
+        <Opening film={films.signature} mobileFilm={films.signatureMobile} />
         <Biography />
         <Discovery film={films.portrait} />
         <Manifesto />
