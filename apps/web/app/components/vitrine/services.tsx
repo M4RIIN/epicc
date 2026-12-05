@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react';
 import { Artwork } from './artwork';
 import { offers } from '../../content/offers';
 
+const tooltipReferenceWidth = 1500;
+
 type OfferDetail = (typeof offers)[number]['detail'];
 
 function ServiceDetail({
@@ -16,13 +18,31 @@ function ServiceDetail({
       <summary className="vitrine-service-toggle">
         <span className="vitrine-sr-only">Détail : {name}</span>
       </summary>
-      <div className="vitrine-service-detail-panel">
-        {'heading' in detail && <h3>{detail.heading}</h3>}
-        <ul>
-          {detail.items.map((item) => (
-            <li key={item}>{item}</li>
+      <div className="vitrine-service-tooltip">
+        <div className="vitrine-service-tooltip-lettering">
+          {detail.lettering.map(({ file, width, height }) => (
+            <Artwork
+              key={file}
+              file={`detail-${file}.png`}
+              width={width}
+              height={height}
+              sizes="40vw"
+              style={
+                {
+                  '--lettering-width': `${(width / tooltipReferenceWidth) * 100}%`,
+                } as CSSProperties
+              }
+            />
           ))}
-        </ul>
+        </div>
+        <div className="vitrine-service-detail-panel">
+          {'heading' in detail && <h3>{detail.heading}</h3>}
+          <ul>
+            {detail.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </details>
   );

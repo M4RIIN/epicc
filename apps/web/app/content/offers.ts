@@ -5,6 +5,10 @@ export const offers = [
     lettering: { file: 'lancement', width: 507, height: 226 },
     specialties: ['Stratégie', 'Identité visuelle', 'Communication'],
     detail: {
+      lettering: [
+        { file: 'lancement-1', width: 473, height: 111 },
+        { file: 'lancement-2', width: 479, height: 148 },
+      ],
       items: [
         'Logos et iconographie',
         'Charte graphique',
@@ -22,6 +26,7 @@ export const offers = [
     lettering: { file: 'restructuration', width: 744, height: 191 },
     specialties: ['Benchmark et audit', 'Ateliers', 'Plan de comm.'],
     detail: {
+      lettering: [{ file: 'restructuration', width: 1139, height: 195 }],
       heading: 'Faire évoluer une marque existante',
       items: [
         'Audit',
@@ -40,6 +45,7 @@ export const offers = [
     lettering: { file: 'reseaux', width: 398, height: 124 },
     specialties: ['Community management', 'Référencement', 'Site web'],
     detail: {
+      lettering: [{ file: 'reseaux', width: 732, height: 218 }],
       heading: 'Community management',
       items: [
         'Maquette site et réseaux sociaux',
@@ -57,6 +63,7 @@ export const offers = [
     lettering: { file: 'contenus', width: 641, height: 141 },
     specialties: ['Photos', 'Vidéos', 'Drone'],
     detail: {
+      lettering: [{ file: 'contenus', width: 1287, height: 207 }],
       heading: 'Photo & vidéo',
       items: [
         'Shooting photo',
@@ -72,6 +79,7 @@ export const offers = [
     lettering: { file: 'graphisme', width: 311, height: 131 },
     specialties: ['Identité visuelle', 'Supports digitaux', 'Supports prints'],
     detail: {
+      lettering: [{ file: 'graphisme', width: 473, height: 179 }],
       heading: 'Digital & print',
       items: [
         'Affiches',
@@ -90,6 +98,10 @@ export const offers = [
     lettering: { file: 'evenementiel', width: 698, height: 190 },
     specialties: ['Teams building', 'Ateliers', 'Événements'],
     detail: {
+      lettering: [
+        { file: 'evenementiel-1', width: 712, height: 219 },
+        { file: 'evenementiel-2', width: 536, height: 144 },
+      ],
       heading: 'Conception & coordination',
       items: [
         'Scénographie de tables',
