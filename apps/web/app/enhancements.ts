@@ -99,3 +99,14 @@ menu?.addEventListener('click', (event) => {
 menu?.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') menu.open = false;
 });
+
+const closeExpertises = () =>
+  document
+    .querySelectorAll<HTMLDetailsElement>('.vitrine-service-detail[open]')
+    .forEach((detail) => (detail.open = false));
+document.addEventListener('click', (event) => {
+  if (!(event.target as Element).closest('.vitrine-service')) closeExpertises();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeExpertises();
+});
