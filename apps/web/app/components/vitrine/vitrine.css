@@ -524,6 +524,8 @@ body:has(.vitrine) {
   padding: 0.5em;
   border-inline-end: 1px solid;
   text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .vitrine-project-cartouche .vitrine-project-lettering {
   position: absolute;
@@ -929,9 +931,9 @@ a.vitrine-footer-legal:hover {
   .vitrine-project-cartouche {
     position: relative;
     display: grid;
-    grid-template-columns: 1.4fr 1fr minmax(0, 1.15fr);
+    grid-template-columns: max-content max-content minmax(0, 1fr);
     padding-inline-end: 0;
-    font-size: 10px;
+    font-size: clamp(6px, 2.4vw, 10px);
   }
   .vitrine-project-cartouche > span {
     min-width: 0;
