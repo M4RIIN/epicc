@@ -10,6 +10,7 @@ test('les fiches clients affichent leur aperçu au survol et au clavier', async 
     { name: 'Amafolia', screenshot: /apercu-amafolia/ },
     { name: 'Viandes des Sommets', screenshot: /apercu-viandes-des-sommets/ },
     { name: 'Origin', screenshot: /apercu-origin/ },
+    { name: 'Les Trois Sœurs', screenshot: /apercu-trois-soeurs/ },
   ]) {
     const project = page.getByRole('figure', { name, exact: true });
     const link = project.getByRole('link').first();

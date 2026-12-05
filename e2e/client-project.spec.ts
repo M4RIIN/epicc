@@ -259,3 +259,51 @@ test.describe('fiche Origin', () => {
     });
   }
 });
+
+test.describe('fiche Les Trois Sœurs', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const width of [390, 1440]) {
+    test(`affiche toutes ses images sans débordement à ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/#projets');
+      await page
+        .getByRole('link', {
+          name: 'Les Trois Sœurs — découvrir l’identité visuelle',
+        })
+        .first()
+        .click();
+      await expect(page).toHaveURL('/clients/les-trois-soeurs/');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'Les Trois Sœurs',
+      );
+      await expect(
+        page.getByRole('heading', { name: 'Feed Instagram @lestroisoeurs' }),
+      ).toBeVisible();
+      await expect(page.getByLabel('Vidéo des macros')).toHaveCount(1);
+
+      const images = page.locator('.soeurs img');
+      expect(await images.count()).toBeGreaterThan(8);
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() =>
+            image.evaluate(
+              (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+            ),
+          )
+          .toBe(true);
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+
+      await page.getByRole('link', { name: 'Tous les projets' }).click();
+      await expect(page).toHaveURL('/#projets');
+    });
+  }
+});
