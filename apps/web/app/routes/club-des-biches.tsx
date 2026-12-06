@@ -108,7 +108,9 @@ function DayGallery() {
       data-photo-loop
     >
       <div className="biches-day-header">
-        <h2 id="biches-day-title">La journée en images</h2>
+        <h2 id="biches-day-title" className="project-sr-only">
+          La journée en images
+        </h2>
         <div className="biches-loop-controls" hidden>
           <LoopButton action="previous" label="Photo précédente">
             <path d="M19 12H5m6-6-6 6 6 6" />
@@ -146,25 +148,17 @@ function BichenessFilm({ source }: { source: string }) {
           sizes="(width < 700px) 40vw, 14vw"
         />
       </h2>
-      <div className="biches-film-frame" data-film>
+      <div className="biches-film-frame">
         <video
           src={source}
           poster={poster}
           aria-label="Vidéo de la journée Bicheness"
           controls
+          loop
           playsInline
           preload="none"
+          data-autoplay
         />
-        <button
-          type="button"
-          className="biches-round-button biches-film-play"
-          aria-label="Lire la vidéo Bicheness"
-          hidden
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m8 5 11 7-11 7z" />
-          </svg>
-        </button>
       </div>
     </section>
   );

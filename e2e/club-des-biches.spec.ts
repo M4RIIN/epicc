@@ -77,13 +77,19 @@ test('la galerie reste immobile avec la préférence de mouvement réduit', asyn
   expect(await galleryScroll(page)).toBe(0);
 });
 
-test('la vidéo Bicheness se lance depuis son bouton', async ({ page }) => {
+test('la vidéo Bicheness démarre sans le son dès qu’elle s’affiche', async ({
+  page,
+}) => {
   await page.goto(route);
   const video = page.getByLabel('Vidéo de la journée Bicheness');
-  await page.getByRole('button', { name: 'Lire la vidéo Bicheness' }).click();
-  await expect
-    .poll(() => video.evaluate((film: HTMLVideoElement) => film.currentTime))
-    .toBeGreaterThan(0);
+  const isPlaying = () =>
+    video.evaluate((film: HTMLVideoElement) => !film.paused);
+  expect(await isPlaying()).toBe(false);
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(isPlaying).toBe(true);
+  expect(await video.evaluate((film: HTMLVideoElement) => film.muted)).toBe(
+    true,
+  );
 });
 
 for (const width of [1440, 390, 320]) {
