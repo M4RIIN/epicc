@@ -92,6 +92,11 @@ for (const javaScriptEnabled of [false, true]) {
             .getByRole('figure', { name: 'Fitness by Leslie' })
             .getByText('Lancement de marque'),
         ).toBeAttached();
+        await expect(
+          portfolio
+            .getByRole('figure', { name: 'Gascons' })
+            .getByText('Août 2026'),
+        ).toBeAttached();
         await expect(lastProject).not.toBeInViewport();
 
         const gallery = portfolio.locator('.vitrine-projects-collage');
