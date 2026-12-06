@@ -1,0 +1,106 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const web3FormsEndpoint = 'https://api.web3forms.com/submit';
+
+async function fillContactForm(page: Page) {
+  await page.getByLabel('Nom', { exact: true }).fill('Dupont');
+  await page.getByLabel('Prénom', { exact: true }).fill('Camille');
+  await page
+    .getByLabel('E-mail', { exact: true })
+    .fill('camille@questboard.test');
+  await page
+    .getByLabel('Demande', { exact: true })
+    .fill('Une nouvelle identité pour mon restaurant.');
+}
+
+test('le formulaire envoie la demande à Web3Forms et confirme l’envoi', async ({
+  page,
+}) => {
+  let sentFields: Record<string, string> = {};
+  await page.route(web3FormsEndpoint, async (route) => {
+    const request = route.request();
+    const body = await new Response(new Uint8Array(request.postDataBuffer()!), {
+      headers: { 'content-type': (await request.headerValue('content-type'))! },
+    }).formData();
+    sentFields = Object.fromEntries(body) as Record<string, string>;
+    await route.fulfill({ json: { success: true } });
+  });
+  await page.goto('/#contact');
+  await fillContactForm(page);
+  await page.getByRole('button', { name: 'Envoyer ma demande' }).click();
+
+  await expect(page.getByRole('status')).toHaveText(
+    'Merci, demande envoyée. Je vous réponds très vite.',
+  );
+  expect(sentFields).toMatchObject({
+    access_key: 'f94cbe2e-6201-430c-976e-d3d2048deb85',
+    nom: 'Dupont',
+    prenom: 'Camille',
+    email: 'camille@questboard.test',
+    demande: 'Une nouvelle identité pour mon restaurant.',
+  });
+  await expect(page.getByLabel('Nom', { exact: true })).toHaveValue('');
+});
+
+test('le formulaire garde la saisie et prévient quand l’envoi échoue', async ({
+  page,
+}) => {
+  await page.route(web3FormsEndpoint, (route) =>
+    route.fulfill({ status: 400, json: { success: false } }),
+  );
+  await page.goto('/#contact');
+  await fillContactForm(page);
+  await page.getByRole('button', { name: 'Envoyer ma demande' }).click();
+
+  await expect(page.getByRole('status')).toContainText('Échec de l’envoi');
+  await expect(page.getByLabel('Nom', { exact: true })).toHaveValue('Dupont');
+});
+
+test('le bloc Instagram et le pied de page mènent aux réseaux sociaux', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(
+    page.getByRole('link', { name: 'Suivez-moi sur Instagram' }),
+  ).toHaveAttribute('href', 'https://instagram.example/epicc');
+  const publications = page.locator('.vitrine-instagram-feed img');
+  await expect(publications).toHaveCount(3);
+
+  const socialNetworks = page.getByRole('navigation', {
+    name: 'Réseaux sociaux',
+  });
+  for (const [name, href] of [
+    ['Facebook', 'https://facebook.example/epicc'],
+    ['Instagram', 'https://instagram.example/epicc'],
+    ['LinkedIn', 'https://linkedin.example/epicc'],
+  ] as const)
+    await expect(socialNetworks.getByRole('link', { name })).toHaveAttribute(
+      'href',
+      href,
+    );
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByText('Mentions légales')).toBeVisible();
+  await expect(footer.getByText('Site par @Nicolas Marin')).toBeVisible();
+});
+
+for (const width of [1440, 390, 320]) {
+  test(`le contact, Instagram et le pied de page tiennent dans l’écran à ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#contact');
+    const overflowing = await page.evaluate(
+      () =>
+        [
+          ...document.querySelectorAll(
+            '.vitrine-contact *, .vitrine-instagram *, .vitrine-footer *',
+          ),
+        ].filter(
+          (element) => element.getBoundingClientRect().right > innerWidth + 0.5,
+        ).length,
+    );
+    expect(overflowing).toBe(0);
+    const sendButton = page.getByRole('button', { name: 'Envoyer ma demande' });
+    expect((await sendButton.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+}
