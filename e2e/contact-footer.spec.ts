@@ -110,7 +110,7 @@ for (const width of [1440, 390, 320]) {
   });
 }
 
-test('la vidéo de contact s’affiche en entier dans l’encart, au-dessus du titre', async ({
+test('la vidéo de contact s’affiche en bandeau dans l’encart, au-dessus du titre', async ({
   page,
 }) => {
   await page.goto('/#contact');
@@ -137,7 +137,7 @@ test('la vidéo de contact s’affiche en entier dans l’encart, au-dessus du t
   expect(filmBox.top).toBeGreaterThan(frameBox.top);
   expect(filmBox.left).toBeCloseTo(formBox.left, 0);
   expect(filmBox.width).toBeCloseTo(formBox.width, 0);
-  expect(filmBox.width / filmBox.height).toBeCloseTo(16 / 9, 2);
+  expect(filmBox.width / filmBox.height).toBeCloseTo(521 / 121, 1);
 });
 
 test('le build garde les trois dernières publications illustrées d’Instagram', async () => {

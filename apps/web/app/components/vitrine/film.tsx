@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Artwork } from './artwork';
 import { useVitrineImage } from './media';
 
@@ -46,7 +47,7 @@ export function VitrineFilm({
     <div
       className={className ? `vitrine-film ${className}` : 'vitrine-film'}
       data-floating-film={floating || undefined}
-      style={{ aspectRatio: width / height }}
+      style={{ '--film-ratio': `${width} / ${height}` } as CSSProperties}
     >
       <video
         src={source}
