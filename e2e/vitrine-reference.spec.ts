@@ -183,6 +183,7 @@ for (const javaScriptEnabled of [false, true]) {
         'prestations',
         'projets',
         'contact',
+        'instagram',
       ]);
       await expect(
         page.getByText('Découvrez Épicc, mon univers et mes clients'),
@@ -269,7 +270,7 @@ for (const javaScriptEnabled of [false, true]) {
         .fill('Une demande de test.');
       await expect(page.locator('.vitrine-contact-form')).toHaveAttribute(
         'action',
-        'mailto:test@questboard.test',
+        'https://api.web3forms.com/submit',
       );
       expect(errors).toEqual([]);
     } finally {

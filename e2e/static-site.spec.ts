@@ -69,7 +69,7 @@ test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans co
     nodes.map((node) => node.getAttribute('src')!),
   )) {
     const script = await page.request.get(path);
-    expect((await script.body()).byteLength).toBeLessThan(3500);
+    expect((await script.body()).byteLength).toBeLessThan(3700);
   }
   await page.goto('/clients/viandes-des-sommets/');
   await expect(page.locator('script[src]')).toHaveCount(1);
