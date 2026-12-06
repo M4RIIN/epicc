@@ -329,6 +329,14 @@ export const projects: Project[] = [
     name: 'Fitness by Leslie',
     side: 'right',
     height: 541,
+    caption: {
+      lettering: 'fitness-lettrage.webp',
+      width: 340,
+      height: 68,
+      service: 'Lancement de marque',
+      date: 'Décembre 2025',
+      top: 350,
+    },
     photos: [
       {
         file: 'Fitness1.png',
