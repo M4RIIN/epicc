@@ -777,6 +777,12 @@ body:has(.vitrine) {
 .vitrine-contact-film {
   margin-bottom: 12%;
 }
+.vitrine-film.vitrine-contact-film {
+  aspect-ratio: 521 / 121;
+}
+.vitrine-contact-film video {
+  object-position: 50% 35%;
+}
 .vitrine-contact-heading {
   display: flex;
   align-items: center;
@@ -1263,6 +1269,9 @@ a.vitrine-instagram-follow:hover {
   .vitrine-contact-film {
     margin-bottom: 40px;
   }
+  .vitrine-film.vitrine-contact-film {
+    aspect-ratio: 16 / 9;
+  }
   .vitrine-contact-heading {
     justify-content: space-between;
     gap: 24px;
@@ -1452,6 +1461,9 @@ a.vitrine-instagram-follow:hover {
   }
 }
 
+.vitrine-film {
+  aspect-ratio: var(--film-ratio);
+}
 .vitrine-film video {
   display: block;
   width: 100%;
