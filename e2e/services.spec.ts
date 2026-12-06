@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const expertises = [
   { name: 'Lancement de marque', detail: 'Plateforme de marque' },
@@ -12,6 +12,9 @@ const expertises = [
   { name: 'Événementiel & scénographie', detail: 'Conception & coordination' },
 ];
 
+const openExpertises = (page: Page) =>
+  page.locator('.vitrine-service-tooltip:popover-open');
+
 test('au clic sur une expertise, desktop affiche son propre détail', async ({
   page,
 }) => {
@@ -22,10 +25,11 @@ test('au clic sur une expertise, desktop affiche son propre détail', async ({
     const service = page.locator('.vitrine-service', {
       has: page.getByText(name, { exact: true }),
     });
-    await page.keyboard.press('Escape');
-    await service.locator('summary').click();
+    await service.locator('.vitrine-service-toggle').click();
+    await expect(openExpertises(page)).toHaveCount(1);
     await expect(service.getByText(detail)).toBeVisible();
-    await expect(page.locator('.vitrine-service-detail[open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(openExpertises(page)).toHaveCount(0);
   }
 });
 
@@ -36,24 +40,25 @@ test('le détail des expertises est masqué sur mobile', async ({ page }) => {
   await expect(page.locator('.vitrine-service-detail').first()).toBeHidden();
 });
 
-test('l’infobulle d’une expertise se ferme au clic extérieur et avec Échap', async ({
+test('la modale d’une expertise se ferme au clic n’importe où et avec Échap', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#prestations');
-  const openTooltips = page.locator('.vitrine-service-detail[open]');
+  const toggle = page.locator('.vitrine-service-toggle').first();
 
-  await page.locator('.vitrine-service summary').first().click();
-  await expect(openTooltips).toHaveCount(1);
-  await page.locator('#services-title').click();
-  await expect(openTooltips).toHaveCount(0);
+  await toggle.click();
+  await expect(openExpertises(page)).toHaveCount(1);
+  await page.mouse.click(10, 10);
+  await expect(openExpertises(page)).toHaveCount(0);
 
-  await page.locator('.vitrine-service summary').first().click();
+  await toggle.click();
+  await expect(openExpertises(page)).toHaveCount(1);
   await page.keyboard.press('Escape');
-  await expect(openTooltips).toHaveCount(0);
+  await expect(openExpertises(page)).toHaveCount(0);
 });
 
-test('l’infobulle s’ouvre du côté opposé au lettrage sans décaler la mise en page', async ({
+test('la modale s’ouvre sous le lettrage sans décaler la mise en page', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -64,17 +69,19 @@ test('l’infobulle s’ouvre du côté opposé au lettrage sans décaler la mis
       .evaluate((element) => element.getBoundingClientRect().y + scrollY);
   const before = await projectsTop();
 
-  await page.locator('.vitrine-service summary').first().click();
+  await page.locator('.vitrine-service-toggle').first().click();
+  await expect(openExpertises(page)).toHaveCount(1);
 
   expect(await projectsTop()).toBe(before);
 
   const lettering = await page
-    .locator('.vitrine-service-lettering')
+    .locator('.vitrine-service-tooltip-lettering')
     .first()
     .boundingBox();
-  const tooltip = await page
+  const panel = await page
     .locator('.vitrine-service-detail-panel')
     .first()
     .boundingBox();
-  expect(tooltip!.x).toBeGreaterThan(lettering!.x + lettering!.width);
+  expect(panel!.y + panel!.height).toBeGreaterThan(lettering!.y);
+  expect(panel!.y).toBeGreaterThanOrEqual(lettering!.y);
 });
