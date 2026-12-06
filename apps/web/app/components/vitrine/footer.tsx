@@ -1,3 +1,4 @@
+import { instagramProfileUrl } from '../../content/instagram';
 import type { SocialLinks } from '../../content/social';
 import { Artwork } from './artwork';
 import { OptionalLink } from './optional-link';
@@ -11,7 +12,7 @@ export function Footer({
 }) {
   const networks = [
     { name: 'Facebook', url: socialLinks.facebook },
-    { name: 'Instagram', url: socialLinks.instagram },
+    { name: 'Instagram', url: instagramProfileUrl },
     { name: 'LinkedIn', url: socialLinks.linkedin },
   ];
   return (

@@ -766,6 +766,9 @@ body:has(.vitrine) {
   margin: var(--vitrine-section-gap) 6.4% 0;
   scroll-margin-top: 32px;
 }
+.vitrine-contact-film {
+  margin-bottom: clamp(32px, 3.5cqw, 67px);
+}
 .vitrine-contact-frame {
   border: 1px solid var(--vitrine-ink);
   padding: clamp(32px, 3.6cqw, 69px) 24px clamp(36px, 3.4cqw, 66px);
@@ -910,9 +913,17 @@ a.vitrine-instagram-follow:hover {
   padding: 0;
   list-style: none;
 }
+.vitrine-instagram-feed a {
+  display: block;
+  overflow: hidden;
+}
 .vitrine .vitrine-instagram-feed img {
   aspect-ratio: 1;
   height: 100%;
+  transition: scale 240ms ease-out;
+}
+.vitrine-instagram-feed a:hover img {
+  scale: 1.03;
 }
 .vitrine-footer {
   container-type: inline-size;

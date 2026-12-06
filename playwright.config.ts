@@ -22,7 +22,6 @@ export default defineConfig({
       PORT: '3190',
       PUBLIC_SITE_URL: origin,
       VITRINE_FACEBOOK_URL: 'https://facebook.example/epicc',
-      VITRINE_INSTAGRAM_URL: 'https://instagram.example/epicc',
       VITRINE_LINKEDIN_URL: 'https://linkedin.example/epicc',
     },
   },
