@@ -365,7 +365,7 @@ export const projects: Project[] = [
   {
     name: 'La Grinta',
     side: 'left',
-    height: 427,
+    height: 501,
     caption: {
       lettering: 'CaptureDecran20261029A153342101.png',
       width: 306,
