@@ -12,6 +12,7 @@ import {
 } from '../apps/web/app/components/vitrine/media';
 import Amafolia from '../apps/web/app/routes/amafolia';
 import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
+import Gascons from '../apps/web/app/routes/gascons';
 import Home from '../apps/web/app/routes/home';
 import Origin from '../apps/web/app/routes/origin';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
@@ -24,6 +25,7 @@ import {
 import {
   amafolia,
   clubDesBiches,
+  gascons,
   getPublicSiteUrl,
   origin as originProject,
   projectStructuredData,
@@ -165,12 +167,25 @@ const amafoliaFilm = await writeAsset(
   'mp4',
   await readFile(join(publicFiles, 'videos/amafolia-video.mp4')),
 );
-const amafoliaScript = await browserScript('amafolia', 'amafolia.ts');
+const gasconsFilm = await writeAsset(
+  'gascons-1997',
+  'mp4',
+  await readFile(join(publicFiles, 'videos/gascons-1997.mp4')),
+);
+const clientFilmsScript = await browserScript(
+  'films-clients',
+  'client-films.ts',
+);
 const clientProjects = [
   {
     metadata: amafolia,
     content: <Amafolia homePath={homePath} film={amafoliaFilm} />,
-    supplementaryScript: amafoliaScript,
+    supplementaryScript: clientFilmsScript,
+  },
+  {
+    metadata: gascons,
+    content: <Gascons homePath={homePath} film={gasconsFilm} />,
+    supplementaryScript: clientFilmsScript,
   },
   {
     metadata: viandesDesSommets,

@@ -1,6 +1,7 @@
 import {
   amafolia,
   clubDesBiches,
+  gascons,
   origin,
   troisSoeurs,
   viandesDesSommets,
@@ -162,6 +163,7 @@ export const projects: Project[] = [
     name: 'Gascons',
     side: 'right',
     height: 410,
+    page: gascons,
     caption: {
       lettering: 'gascons-lettrage.webp',
       width: 180,

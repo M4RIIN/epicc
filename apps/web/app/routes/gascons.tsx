@@ -1,0 +1,185 @@
+import type { CSSProperties } from 'react';
+import { Artwork } from '../components/vitrine/artwork';
+import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
+import { ClientProjectNav } from '../components/vitrine/client-project-nav';
+import { gascons } from '../site';
+
+const interventions = [
+  'Accompagnement en stratégie : ateliers de positionnement de marque avec les éleveurs et élus de la race',
+  'Création d’une identité visuelle et déclinaison du logo en divers supports',
+  'Shooting photos et vidéos sur des événements, dans les fermes',
+] as const;
+
+const letteringCopiesPerRow = [3, 4] as const;
+
+const applicationRows = [
+  [
+    ['gant', 448, 'Pièce de bœuf sous vide tenue d’une main gantée'],
+    ['assiettes', 423, 'Assiettes blanches marquées du logo Gascons'],
+    ['papier', 433, 'Deux pièces de bœuf sur un papier boucher imprimé'],
+    ['etiquette', 441, 'Étiquette La Grise suspendue à une tringle'],
+  ],
+  [
+    ['cartes', 439, 'Cartes de visite Gascons dans un plateau en argent'],
+    ['paquet', 423, 'Paquet emballé dans le papier boucher Gascons'],
+    ['sac', 433, 'Sac noir au logo Gascons porté à la main'],
+    ['tablier', 443, 'Tablier brodé Gascons suspendu à un cintre'],
+  ],
+] as const;
+
+const palette = [
+  ['Violet profond', '#2d1f53'],
+  ['Lavande', '#bba5cb'],
+  ['Crème', '#f1ecde'],
+  ['Noir', '#000'],
+] as const;
+
+function GasconsLettering() {
+  return (
+    <div className="gascons-lettering" aria-hidden="true">
+      {letteringCopiesPerRow.map((copies, row) => (
+        <div className="gascons-lettering-row" key={row}>
+          {Array.from({ length: copies }, (_, index) => (
+            <Artwork
+              key={index}
+              file="gascons/gascons-lettrage.webp"
+              width={625}
+              height={129}
+              sizes="33vw"
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ApplicationRow({
+  photos,
+}: {
+  photos: (typeof applicationRows)[number];
+}) {
+  return (
+    <div className="gascons-applications-row">
+      {photos.map(([name, width, alt]) => (
+        <Artwork
+          key={name}
+          file={`gascons/gascons-${name}.webp`}
+          width={width}
+          height={630}
+          sizes={`(width < 700px) 46vw, ${width / 19.2}vw`}
+          alt={alt}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default function Gascons({
+  homePath,
+  film,
+}: {
+  homePath: string;
+  film: string;
+}) {
+  return (
+    <main id="contenu" className="client-project gascons">
+      <article aria-labelledby="gascons-title">
+        <header className="gascons-intro">
+          <ClientProjectNav homePath={homePath} />
+          <h1 id="gascons-title" className="project-sr-only">
+            Gascons
+          </h1>
+          <Artwork
+            className="gascons-circle"
+            file="gascons/gascons-cercle.webp"
+            width={210}
+            height={239}
+            eager
+          />
+          <div className="gascons-interventions">
+            <ul aria-label="Interventions">
+              {interventions.map((intervention) => (
+                <li key={intervention}>{intervention}</li>
+              ))}
+            </ul>
+            <p>Pour @gasconnedespyrénées.</p>
+          </div>
+        </header>
+        <GasconsLettering />
+        <video
+          className="gascons-film"
+          src={film}
+          aria-label="Animation du logo Gascons, depuis 1997"
+          controls
+          loop
+          playsInline
+          preload="metadata"
+          data-autoplay
+        />
+        <section className="gascons-labels" aria-label="Labels et reportage">
+          <Artwork
+            className="gascons-pyrenees"
+            file="gascons/gascons-pyrenees.webp"
+            width={360}
+            height={540}
+            sizes="(width < 700px) 46vw, 19vw"
+            alt={gascons.cover.alt}
+          />
+          <Artwork
+            className="gascons-la-grise"
+            file="gascons/gascons-la-grise.webp"
+            width={416}
+            height={583}
+            sizes="(width < 700px) 46vw, 22vw"
+            alt="Étiquette La Grise, Gasconne des Pyrénées, en lavande"
+          />
+          <Artwork
+            className="gascons-le-boeuf"
+            file="gascons/gascons-le-boeuf.webp"
+            width={476}
+            height={444}
+            sizes="(width < 700px) 46vw, 25vw"
+            alt="Étiquette Le Bœuf, le vrai bœuf Label Rouge, Gasconne des Pyrénées, en violet"
+          />
+          <Artwork
+            className="gascons-boucher"
+            file="gascons/gascons-boucher.webp"
+            width={383}
+            height={574}
+            sizes="(width < 700px) 46vw, 20vw"
+            alt="Boucher présentant une pièce de bœuf Gasconne"
+          />
+        </section>
+        <ul className="gascons-palette" aria-label="Couleurs de la marque">
+          {palette.map(([name, colour]) => (
+            <li key={name} style={{ '--swatch': colour } as CSSProperties}>
+              <span className="project-sr-only">{name}</span>
+            </li>
+          ))}
+        </ul>
+        <Artwork
+          className="gascons-logo"
+          file="gascons/gascons-logo.webp"
+          width={656}
+          height={406}
+          sizes="(width < 700px) 80vw, 34vw"
+          alt="Logo Gascons, depuis 1997"
+        />
+        <section
+          className="gascons-applications"
+          aria-label="Déclinaisons du logo"
+        >
+          {applicationRows.map((photos) => (
+            <ApplicationRow key={photos[0][0]} photos={photos} />
+          ))}
+        </section>
+        <ClientProjectFooter
+          homePath={homePath}
+          name={gascons.name}
+          description={gascons.description}
+        />
+      </article>
+    </main>
+  );
+}

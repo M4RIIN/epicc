@@ -41,6 +41,22 @@ export const viandesDesSommets: ClientProjectMetadata = {
   previewFile: 'viandes-des-sommets/apercu-viandes-des-sommets.webp',
 };
 
+export const gascons: ClientProjectMetadata = {
+  path: '/clients/gascons/',
+  name: 'Gascons',
+  title: 'Gascons — Identité visuelle & lancement de marque | EPICC',
+  workTitle: 'Gascons — Identité visuelle',
+  description:
+    'Découvrez l’identité visuelle de Gascons, la Gasconne des Pyrénées : ateliers de positionnement avec les éleveurs, création du logo, étiquettes et reportages photo et vidéo dans les fermes.',
+  cover: {
+    file: 'gascons/gascons-pyrenees.webp',
+    alt: 'Pièces de bœuf servies sur une planche face aux sommets enneigés des Pyrénées',
+  },
+  presentation:
+    'Gascons, la viande de race Gasconne des Pyrénées : une marque construite avec les éleveurs et les élus de la race, des ateliers jusqu’aux fermes.',
+  previewFile: 'gascons/apercu-gascons.webp',
+};
+
 export const origin: ClientProjectMetadata = {
   path: '/clients/origin/',
   name: 'Origin',
