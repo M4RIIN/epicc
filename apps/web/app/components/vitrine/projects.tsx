@@ -17,12 +17,21 @@ function ProjectCaption({ caption }: { caption: Caption }) {
       <div className="vitrine-project-cartouche">
         <span>{caption.service}</span>
         <span>{caption.date}</span>
-        <Artwork
-          className="vitrine-project-lettering"
-          file={`projets-${caption.lettering}`}
-          width={caption.width}
-          height={caption.height}
-        />
+        <span
+          className="vitrine-project-lettering-cell"
+          style={
+            {
+              '--project-lettering-ratio': caption.width / caption.height,
+            } as CSSProperties
+          }
+        >
+          <Artwork
+            className="vitrine-project-lettering"
+            file={`projets-${caption.lettering}`}
+            width={caption.width}
+            height={caption.height}
+          />
+        </span>
       </div>
       <span className="vitrine-project-more" aria-hidden="true">
         Voir plus d’informations
@@ -93,7 +102,6 @@ function ProjectRow({
         {
           '--project-height': designLength(height),
           '--project-caption-top': designLength(caption?.top ?? 0),
-          '--project-lettering-width': designLength(caption?.width ?? 0),
           '--project-caption-inset': designLength(
             adjacentPhoto
               ? adjacentPhoto.width + (adjacentPhoto.inset ?? 0)

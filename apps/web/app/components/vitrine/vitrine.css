@@ -622,7 +622,6 @@ body:has(.vitrine) {
   align-items: stretch;
   min-height: 1.75cqw;
   border: 1px solid;
-  padding-inline-end: max(5cqw, calc(var(--project-lettering-width) - 2cqw));
   font-size: clamp(8px, 0.62cqw, 12px);
   letter-spacing: -0.035em;
 }
@@ -636,12 +635,22 @@ body:has(.vitrine) {
   white-space: nowrap;
   flex-shrink: 0;
 }
+.vitrine-project-cartouche > .vitrine-project-lettering-cell {
+  --project-lettering-height: 3.2cqw;
+  width: max(
+    7.4cqw,
+    calc(
+      var(--project-lettering-height) * var(--project-lettering-ratio) + 1.5cqw
+    )
+  );
+  padding-block: 0.3cqw;
+  border-inline-end: 0;
+  flex-shrink: 1;
+}
 .vitrine-project-cartouche .vitrine-project-lettering {
-  position: absolute;
-  inset-block-end: calc(100% - 0.7cqw);
-  inset-inline-end: 0;
-  width: var(--project-lettering-width);
-  max-width: 100%;
+  width: 100%;
+  height: var(--project-lettering-height);
+  object-fit: contain;
   pointer-events: none;
 }
 .vitrine-project:has(> .vitrine-project-preview) {
@@ -1085,6 +1094,10 @@ a.vitrine-footer-legal:hover {
   .vitrine-project-cartouche > span {
     min-width: 0;
   }
+  .vitrine-project-cartouche > .vitrine-project-lettering-cell {
+    width: auto;
+    padding-block: 0;
+  }
   .vitrine-project-more {
     display: block;
     padding-block: 12px;
@@ -1095,11 +1108,7 @@ a.vitrine-footer-legal:hover {
     text-transform: uppercase;
   }
   .vitrine-project-cartouche .vitrine-project-lettering {
-    position: static;
-    width: 100%;
     height: 42px;
-    object-fit: contain;
-    translate: none;
   }
   .vitrine-project[data-side] .vitrine-project-names {
     order: 1;
