@@ -762,28 +762,25 @@ body:has(.vitrine) {
 }
 
 .vitrine-contact {
-  --contact-measure: min(49.3cqw, 946px);
   margin: var(--vitrine-section-gap) 6.4% 0;
   scroll-margin-top: 32px;
 }
 .vitrine-contact-frame {
   border: 1px solid var(--vitrine-ink);
-  padding: clamp(32px, 3.6cqw, 69px) 24px clamp(36px, 3.4cqw, 66px);
+  padding: 7.4% 3.5% 4.7%;
 }
 .vitrine-contact-film,
 .vitrine-contact-heading,
 .vitrine-contact-form {
-  width: min(100%, var(--contact-measure));
-  margin-inline: auto;
+  width: 63%;
 }
 .vitrine-contact-film {
-  margin-bottom: clamp(32px, 3.5cqw, 67px);
+  margin-bottom: 12%;
 }
 .vitrine-contact-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 11%;
 }
 .vitrine .vitrine-contact-heading h2 {
   font-size: clamp(28px, 2.8cqw, 54px);
@@ -791,45 +788,56 @@ body:has(.vitrine) {
   text-align: left;
 }
 .vitrine img.vitrine-contact-invitation {
-  width: min(11.8cqw, 227px);
+  width: 21.5%;
 }
 .vitrine-contact-form {
   display: grid;
-  gap: clamp(20px, 2.2cqw, 42px);
-  margin-top: clamp(24px, 2.2cqw, 42px);
-  font-size: clamp(13px, 1.04cqw, 20px);
+  margin-top: 2.8%;
+  font-size: clamp(12px, 1.04cqw, 20px);
   letter-spacing: -0.04em;
 }
 .vitrine-contact-field {
   display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 1em;
+  padding-top: 1.5em;
+  border-bottom: 1px solid var(--vitrine-ink);
+}
+.vitrine-contact-field:has(textarea) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.vitrine-contact-field:focus-within {
+  box-shadow: 0 1px 0 var(--vitrine-ink);
+}
+.vitrine-contact-field label {
+  padding-bottom: 0.4em;
 }
 .vitrine-contact-field input,
 .vitrine-contact-field textarea {
   width: 100%;
   min-width: 0;
   border: 0;
-  border-bottom: 1px solid var(--vitrine-ink);
   border-radius: 0;
-  padding: 0.9em 0 0.5em;
+  padding: 0 0 0.4em;
   background: transparent;
   font-weight: 400;
   text-transform: none;
 }
-.vitrine-contact-field textarea {
-  min-height: 5.5em;
-  resize: vertical;
-}
 .vitrine-contact-field input:focus-visible,
 .vitrine-contact-field textarea:focus-visible {
   outline: none;
-  border-bottom-width: 2px;
+}
+.vitrine-contact-field textarea {
+  min-height: 4.6em;
+  resize: vertical;
 }
 .vitrine-contact-send {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 4px;
+  margin-top: 2em;
 }
 .vitrine-contact-send p,
 .vitrine-contact-status {
@@ -1244,20 +1252,26 @@ a.vitrine-instagram-follow:hover {
   .vitrine-instagram {
     margin-inline: 5%;
   }
-  .vitrine-contact {
-    --contact-measure: 100%;
-  }
   .vitrine-contact-frame {
     padding: 36px 4.5% 24px;
   }
+  .vitrine-contact-film,
+  .vitrine-contact-heading,
+  .vitrine-contact-form {
+    width: 100%;
+  }
+  .vitrine-contact-film {
+    margin-bottom: 40px;
+  }
   .vitrine-contact-heading {
-    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
   }
   .vitrine img.vitrine-contact-invitation {
     width: 46%;
   }
   .vitrine-contact-form {
-    gap: 28px;
+    margin-top: 12px;
     font-size: 14px;
   }
   .vitrine-contact-send {
