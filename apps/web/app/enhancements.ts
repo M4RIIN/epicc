@@ -1,3 +1,4 @@
+import { sendContactRequests } from './contact-form';
 import { writeByHand } from './handwriting';
 
 const pointerLogo = document.querySelector<HTMLElement>('.epicc-pointer-logo');
@@ -75,16 +76,10 @@ if (gallery) {
   );
 }
 
-const contact = document.querySelector<HTMLFormElement>(
-  '.vitrine-contact-form[action^="mailto:"]',
+const contactForm = document.querySelector<HTMLFormElement>(
+  '.vitrine-contact-form',
 );
-contact?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(contact);
-  const subject = `Une collaboration avec ${data.get('prenom')} ${data.get('nom')}`;
-  const body = `Nom : ${data.get('nom')}\nPrénom : ${data.get('prenom')}\n\n${data.get('demande')}`;
-  window.location.href = `${contact.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
+if (contactForm) sendContactRequests(contactForm);
 
 const paragraphsOf = (selector: string) => [
   ...document.querySelectorAll<HTMLElement>(selector),

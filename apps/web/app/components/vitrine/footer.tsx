@@ -1,28 +1,47 @@
+import type { SocialLinks } from '../../content/social';
 import { Artwork } from './artwork';
+import { OptionalLink } from './optional-link';
 
 export function Footer({
   legalNoticeUrl,
+  socialLinks,
 }: {
   legalNoticeUrl: string | undefined;
+  socialLinks: SocialLinks;
 }) {
+  const networks = [
+    { name: 'Facebook', url: socialLinks.facebook },
+    { name: 'Instagram', url: socialLinks.instagram },
+    { name: 'LinkedIn', url: socialLinks.linkedin },
+  ];
   return (
     <footer className="vitrine-footer">
       <div className="vitrine-footer-content">
-        <a href="#contenu" aria-label="EPICC, retour en haut">
+        <a
+          className="vitrine-footer-logo"
+          href="#contenu"
+          aria-label="EPICC, retour en haut"
+        >
           <Artwork
-            file="LogoEpicc.png"
-            width={256}
-            height={189}
-            sizes="(max-width: 700px) 130px, (max-width: 1920px) 13.35vw, 256px"
+            file="epicc-logo-blanc.png"
+            width={80}
+            height={61}
+            sizes="(max-width: 900px) 120px, 80px"
           />
         </a>
-        {legalNoticeUrl ? (
-          <a className="vitrine-footer-legal" href={legalNoticeUrl}>
-            Mentions légales
-          </a>
-        ) : (
-          <span className="vitrine-footer-legal">Mentions légales</span>
-        )}
+        <nav className="vitrine-footer-social" aria-label="Réseaux sociaux">
+          <ul>
+            {networks.map(({ name, url }) => (
+              <li key={name}>
+                <OptionalLink href={url}>{name}</OptionalLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="vitrine-footer-credits">
+          <OptionalLink href={legalNoticeUrl}>Mentions légales</OptionalLink>
+          <p>Site par @Nicolas Marin</p>
+        </div>
       </div>
     </footer>
   );

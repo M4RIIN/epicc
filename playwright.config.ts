@@ -21,7 +21,9 @@ export default defineConfig({
     env: {
       PORT: '3190',
       PUBLIC_SITE_URL: origin,
-      CONTACT_EMAIL: 'test@questboard.test',
+      VITRINE_FACEBOOK_URL: 'https://facebook.example/epicc',
+      VITRINE_INSTAGRAM_URL: 'https://instagram.example/epicc',
+      VITRINE_LINKEDIN_URL: 'https://linkedin.example/epicc',
     },
   },
 });

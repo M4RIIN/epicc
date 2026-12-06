@@ -14,7 +14,7 @@ Le dossier **`dist/site`** suffit pour publier le site sur un hébergement stati
 
 ## GitHub Pages
 
-Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site` après les vérifications, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication à l’adresse fournie par GitHub Pages, par défaut <https://m4riin.github.io/epicc/>. Pour activer le formulaire, définissez la variable Actions `CONTACT_EMAIL` avec l’adresse publique de contact.
+Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site` après les vérifications, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication à l’adresse fournie par GitHub Pages, par défaut <https://m4riin.github.io/epicc/>. Les variables Actions `VITRINE_LEGAL_NOTICE_URL`, `VITRINE_FACEBOOK_URL`, `VITRINE_INSTAGRAM_URL` et `VITRINE_LINKEDIN_URL` complètent les liens du pied de page.
 
 Chaque push sur `main` génère aussi l’artefact **`site`** (dossier `dist/site`, site statique seul, conservé 90 jours), à télécharger depuis l’onglet Actions du run pour un déploiement manuel. Pour y fixer l’adresse publique du site, définissez la variable Actions `PUBLIC_SITE_URL`.
 
@@ -23,8 +23,12 @@ Chaque push sur `main` génère aussi l’artefact **`site`** (dossier `dist/sit
 Les variables publiques suivantes peuvent être fournies **au moment du build**.
 
 - `PUBLIC_SITE_URL` définit l’adresse publique du site, avec son éventuel chemin de publication, par exemple `https://m4riin.github.io/epicc/`. Elle sert aux liens internes, aux URL canoniques, au partage social, aux données structurées et au sitemap. Sans adresse publique, les liens partent de la racine et le build omet les références absolues et le sitemap.
-- `CONTACT_EMAIL` active le formulaire avec une adresse de contact publique. Le formulaire ouvre la messagerie du visiteur et ne transmet aucune donnée au site.
 - `VITRINE_SIGNATURE_VIDEO_URL` et `VITRINE_PORTRAIT_VIDEO_URL` acceptent les URL HTTPS directes des deux vidéos. La vidéo de signature de l’accueil est embarquée dans le dépôt (`apps/web/public/videos`), avec une version 9:16 affichée sur mobile (jusqu’à 900 px) et sert de source par défaut ; l’URL la remplace. La vidéo de portrait utilise la couverture de la maquette quand son URL est absente.
 - `VITRINE_LEGAL_NOTICE_URL` accepte l’URL HTTPS de la page des mentions légales. Sans elle, « Mentions légales » s’affiche dans le pied de page sans lien.
+- `VITRINE_FACEBOOK_URL`, `VITRINE_INSTAGRAM_URL` et `VITRINE_LINKEDIN_URL` acceptent les URL HTTPS des réseaux sociaux. Sans elles, le nom du réseau s’affiche sans lien. L’URL Instagram sert aussi au lien « Suivez-moi sur Instagram ».
+
+## Formulaire de contact
+
+Le formulaire envoie les demandes à [Web3Forms](https://web3forms.com). La clé d’accès, publique par conception, est définie dans `apps/web/app/components/vitrine/contact.tsx` ; l’adresse de réception se règle dans le tableau de bord Web3Forms. Sans JavaScript, Web3Forms affiche sa propre page de confirmation.
 
 `npx playwright install chromium` installe le navigateur de test. `npm run check` vérifie le format, le lint, les types et la vitrine dans Chromium.
