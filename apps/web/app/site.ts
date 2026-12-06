@@ -102,16 +102,6 @@ export function getPublicSiteUrl() {
   return url;
 }
 
-export function getContactEmail() {
-  const email = process.env.CONTACT_EMAIL?.trim();
-  if (!email) return null;
-  if (!/^[\w.!$%'+=~-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email))
-    throw new Error(
-      'CONTACT_EMAIL doit être une adresse de contact publique valide.',
-    );
-  return email;
-}
-
 export function projectStructuredData(
   baseUrl: string,
   image: string,

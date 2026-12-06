@@ -24,7 +24,6 @@ import {
 import {
   amafolia,
   clubDesBiches,
-  getContactEmail,
   getPublicSiteUrl,
   origin as originProject,
   projectStructuredData,
@@ -40,7 +39,6 @@ const { origin, pathname } = getPublicSiteUrl() ?? { origin: '', pathname: '' };
 const basePath = pathname.replace(/\/+$/, '');
 const baseUrl = origin + basePath;
 const homePath = `${basePath}/`;
-const email = getContactEmail();
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(join(output, 'assets'), { recursive: true });
@@ -122,6 +120,20 @@ const legalNoticeUrl = publicHttpsUrl(
   process.env.VITRINE_LEGAL_NOTICE_URL,
   'La page des mentions légales',
 );
+const socialLinks = {
+  facebook: publicHttpsUrl(
+    process.env.VITRINE_FACEBOOK_URL,
+    'La page Facebook',
+  ),
+  instagram: publicHttpsUrl(
+    process.env.VITRINE_INSTAGRAM_URL,
+    'Le compte Instagram',
+  ),
+  linkedin: publicHttpsUrl(
+    process.env.VITRINE_LINKEDIN_URL,
+    'La page LinkedIn',
+  ),
+};
 const troisSoeursVideos = {
   reportage: await writeAsset(
     'trois-soeurs-reportage',
@@ -175,10 +187,10 @@ const [homeCss, projectCss, script, filmScript] = await Promise.all([
 
 const home = (
   <Home
-    email={email}
     basePath={basePath}
     films={films}
     legalNoticeUrl={legalNoticeUrl}
+    socialLinks={socialLinks}
   />
 );
 const icon = await writeAsset(

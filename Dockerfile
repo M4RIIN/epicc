@@ -4,7 +4,10 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 ARG PUBLIC_SITE_URL
-ARG CONTACT_EMAIL
+ARG VITRINE_LEGAL_NOTICE_URL
+ARG VITRINE_FACEBOOK_URL
+ARG VITRINE_INSTAGRAM_URL
+ARG VITRINE_LINKEDIN_URL
 RUN npm run build
 
 FROM node:22.23.4-bookworm-slim AS runtime

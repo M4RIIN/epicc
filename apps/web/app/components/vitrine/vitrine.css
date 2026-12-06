@@ -762,104 +762,203 @@ body:has(.vitrine) {
 }
 
 .vitrine-contact {
-  position: relative;
-  margin-top: var(--vitrine-section-gap);
-  padding-bottom: 9cqw;
+  --contact-measure: min(49.3cqw, 946px);
+  margin: var(--vitrine-section-gap) 6.4% 0;
   scroll-margin-top: 32px;
 }
-.vitrine-contact h2 {
-  margin-left: 10.95%;
+.vitrine-contact-frame {
+  border: 1px solid var(--vitrine-ink);
+  padding: clamp(32px, 3.6cqw, 69px) 24px clamp(36px, 3.4cqw, 66px);
+}
+.vitrine-contact-heading,
+.vitrine-contact-form {
+  width: min(100%, var(--contact-measure));
+  margin-inline: auto;
+}
+.vitrine-contact-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.vitrine .vitrine-contact-heading h2 {
+  font-size: clamp(28px, 2.8cqw, 54px);
+  line-height: 1;
   text-align: left;
 }
-.vitrine-contact-invitation {
-  position: absolute;
-  top: 0;
-  left: 39.1667%;
-  width: 21.6667%;
-}
-.vitrine-contact-invitation img {
-  width: 100%;
-  display: block;
+.vitrine img.vitrine-contact-invitation {
+  width: min(11.8cqw, 227px);
 }
 .vitrine-contact-form {
   display: grid;
-  margin: 1.8cqw 39.375% 0 11.4%;
-  font-size: clamp(14px, 1.25cqw, 24px);
+  gap: clamp(20px, 2.2cqw, 42px);
+  margin-top: clamp(24px, 2.2cqw, 42px);
+  font-size: clamp(13px, 1.04cqw, 20px);
+  letter-spacing: -0.04em;
 }
-.vitrine-contact-form input,
-.vitrine-contact-form textarea {
+.vitrine-contact-field {
+  display: grid;
+}
+.vitrine-contact-field input,
+.vitrine-contact-field textarea {
   width: 100%;
   min-width: 0;
   border: 0;
   border-bottom: 1px solid var(--vitrine-ink);
   border-radius: 0;
-  padding: 4px 0;
-  margin-bottom: 10px;
-  font: inherit;
-  color: inherit;
+  padding: 0.9em 0 0.5em;
   background: transparent;
+  font-weight: 400;
   text-transform: none;
-  letter-spacing: -0.04em;
 }
-.vitrine-contact-form textarea {
+.vitrine-contact-field textarea {
+  min-height: 5.5em;
   resize: vertical;
-  min-height: 100px;
+}
+.vitrine-contact-field input:focus-visible,
+.vitrine-contact-field textarea:focus-visible {
+  outline: none;
+  border-bottom-width: 2px;
 }
 .vitrine-contact-send {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 16px;
-}
-.vitrine-contact-send p {
-  max-width: 55%;
-  font-size: var(--vitrine-small);
-  text-transform: none;
-  letter-spacing: -0.04em;
-}
-.vitrine-contact-send button {
-  border: 1px solid;
-  background: var(--vitrine-paper);
-  padding: 12px 16px;
-  font: inherit;
-  font-size: var(--vitrine-small);
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.vitrine-contact-send button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.vitrine-footer {
-  container-type: inline-size;
-  background: var(--vitrine-ink);
-}
-.vitrine-footer-content {
-  --footer-layout-width: min(100cqw, var(--vitrine-max-width));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 24px 1.6cqw;
-  min-height: calc(0.123 * var(--footer-layout-width));
+  margin-top: 4px;
 }
-.vitrine-footer-legal {
-  padding-inline-end: 3.3cqw;
+.vitrine-contact-send p,
+.vitrine-contact-status {
+  font-weight: 400;
+  font-size: var(--vitrine-small);
+  text-transform: none;
+}
+.vitrine-contact-send button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  min-height: 46px;
+  border: 1px solid var(--vitrine-ink);
+  background: var(--vitrine-paper);
+  padding: 0.8em 1.1em;
+  font-size: var(--vitrine-small);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+.vitrine-contact-send button:hover,
+.vitrine-contact-send button:focus-visible {
+  background: var(--vitrine-ink);
   color: var(--vitrine-paper);
+}
+.vitrine-contact-send button:active {
+  translate: 0 1px;
+}
+.vitrine-contact-send button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.vitrine-contact-status:empty {
+  display: none;
+}
+.vitrine-instagram {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 2.1cqw, 40px);
+  margin: clamp(48px, 4.5cqw, 86px) 6.4% clamp(56px, 3.8cqw, 73px);
+}
+.vitrine .vitrine-instagram h2 {
+  font-size: clamp(18px, 1.3cqw, 25px);
+  line-height: 1.2;
+}
+.vitrine-instagram-follow {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+a.vitrine-instagram-follow::after {
+  content: '↗';
+  display: inline-block;
+  margin-inline-start: 0.6em;
+}
+a.vitrine-instagram-follow:hover {
+  text-decoration-thickness: 2px;
+}
+.vitrine-instagram-feed {
+  width: min(100%, 52.7cqw);
+  padding: clamp(16px, 1.95cqw, 37px);
+  padding-top: clamp(20px, 1.9cqw, 36px);
+  background: var(--vitrine-ink);
+  color: var(--vitrine-paper);
+}
+.vitrine-instagram-feed h3 {
+  margin: 0 0 clamp(14px, 1.6cqw, 30px);
   font:
-    400 var(--vitrine-title) / 1.1875 'Abhaya Libre',
+    400 clamp(13px, 1.04cqw, 20px) / 1.2 'Abhaya Libre',
+    serif;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.vitrine-instagram-feed ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(6px, 0.63cqw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vitrine .vitrine-instagram-feed img {
+  aspect-ratio: 1;
+  height: 100%;
+}
+.vitrine-footer {
+  container-type: inline-size;
+  background: var(--vitrine-ink);
+  color: var(--vitrine-paper);
+}
+.vitrine-footer-content {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(40px, 4.4cqw, 84px) 6.4%;
+  font:
+    400 clamp(11px, 0.9cqw, 17px) / 1.3 'Abhaya Libre',
     serif;
   letter-spacing: 0.07em;
+}
+.vitrine-footer-logo {
+  justify-self: start;
+  padding-inline-start: 1.6cqw;
+}
+.vitrine .vitrine-footer-logo img {
+  width: clamp(64px, 5.6cqw, 108px);
+}
+.vitrine-footer-social ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(14px, 1.18cqw, 23px);
+}
+.vitrine-footer-social li + li::before {
+  content: '|';
+  margin-inline: 1em;
+  font-size: 0.75em;
+}
+.vitrine-footer-credits {
+  display: grid;
+  justify-items: end;
+  gap: 1.9em;
   text-align: right;
 }
-a.vitrine-footer-legal:hover {
+.vitrine-footer a:hover {
   text-decoration: underline;
-  text-underline-offset: 6px;
-}
-.vitrine-footer-content img {
-  width: calc(0.1335 * var(--footer-layout-width));
-  transform: rotate(2.16deg);
+  text-underline-offset: 0.3em;
 }
 
 @media (min-width: 901px) {
@@ -1129,37 +1228,65 @@ a.vitrine-footer-legal:hover {
     width: 100%;
     margin: 0;
   }
+  .vitrine-contact,
+  .vitrine-instagram {
+    margin-inline: 5%;
+  }
   .vitrine-contact {
-    margin-top: var(--vitrine-section-gap);
-    padding-bottom: 80px;
+    --contact-measure: 100%;
   }
-  .vitrine-contact h2 {
-    margin-left: 10%;
+  .vitrine-contact-frame {
+    padding: 36px 4.5% 24px;
   }
-  .vitrine-contact-invitation {
-    top: 0;
-    left: 45%;
-    width: 48%;
+  .vitrine-contact-heading {
+    align-items: end;
+  }
+  .vitrine img.vitrine-contact-invitation {
+    width: 46%;
   }
   .vitrine-contact-form {
-    margin: 30px 10% 0;
+    gap: 28px;
+    font-size: 14px;
   }
   .vitrine-contact-send {
     flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
   }
-  .vitrine-contact-send p {
-    max-width: 100%;
+  .vitrine-contact-send button {
+    width: 100%;
+  }
+  .vitrine-instagram-feed {
+    width: 100%;
+    padding: 14px 9px 9px;
   }
   .vitrine-footer-content {
-    min-height: 112px;
-    padding-inline: 10%;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 32px;
+    padding-block: 44px 40px;
+    padding-inline: 5%;
   }
-  .vitrine-footer-content img {
-    width: 130px;
+  .vitrine-footer-logo {
+    justify-self: center;
+    padding-inline-start: 0;
   }
-  .vitrine-footer-legal {
-    padding-inline-end: 0;
-    font-size: 16px;
+  .vitrine .vitrine-footer-logo img {
+    width: 120px;
+  }
+  .vitrine-footer-social ul {
+    font-size: 15px;
+  }
+  .vitrine-footer-social a,
+  .vitrine-footer-credits a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+  .vitrine-footer-credits {
+    grid-auto-flow: column;
+    justify-items: center;
+    gap: 2em;
+    text-align: center;
   }
 }
 .vitrine-manifesto-definition > span {

@@ -42,7 +42,10 @@ jobs:
         run: npm run build
         env:
           PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          VITRINE_LEGAL_NOTICE_URL: ${{ vars.VITRINE_LEGAL_NOTICE_URL }}
+          VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
+          VITRINE_INSTAGRAM_URL: ${{ vars.VITRINE_INSTAGRAM_URL }}
+          VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/site
@@ -81,7 +84,10 @@ jobs:
         run: npm run build
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          VITRINE_LEGAL_NOTICE_URL: ${{ vars.VITRINE_LEGAL_NOTICE_URL }}
+          VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
+          VITRINE_INSTAGRAM_URL: ${{ vars.VITRINE_INSTAGRAM_URL }}
+          VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-artifact@v4
         with:
           name: site

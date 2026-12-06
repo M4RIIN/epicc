@@ -1,63 +1,116 @@
 import { Artwork } from './artwork';
 
-export function Contact({ email }: { email: string | null }) {
+const web3FormsEndpoint = 'https://api.web3forms.com/submit';
+const web3FormsAccessKey = 'f94cbe2e-6201-430c-976e-d3d2048deb85';
+
+type ContactFieldProps = {
+  name: string;
+  label: string;
+  type?: 'text' | 'email';
+  autoComplete: string;
+  maxLength: number;
+};
+
+function ContactField({
+  name,
+  label,
+  type = 'text',
+  autoComplete,
+  maxLength,
+}: ContactFieldProps) {
+  const id = `contact-${name}`;
+  return (
+    <div className="vitrine-contact-field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required
+        maxLength={maxLength}
+      />
+    </div>
+  );
+}
+
+export function Contact() {
   return (
     <section
       className="vitrine-contact"
       id="contact"
       aria-labelledby="contact-title"
     >
-      <h2 id="contact-title">Contact</h2>
-      <div className="vitrine-contact-invitation">
-        <Artwork
-          file="IllustrationSansTitre611.png"
-          width={416}
-          height={109}
-          alt="On en discute ?"
-        />
+      <div className="vitrine-contact-frame">
+        <header className="vitrine-contact-heading">
+          <h2 id="contact-title">Contact</h2>
+          <Artwork
+            className="vitrine-contact-invitation"
+            file="IllustrationSansTitre611.png"
+            width={170}
+            height={45}
+            sizes="(max-width: 900px) 45vw, 170px"
+            alt="On en discute ?"
+          />
+        </header>
+        <form
+          className="vitrine-contact-form"
+          action={web3FormsEndpoint}
+          method="post"
+          aria-describedby="contact-help"
+        >
+          <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+          <input
+            type="hidden"
+            name="subject"
+            value="Nouvelle demande depuis le site EPICC"
+          />
+          <input type="hidden" name="from_name" value="Site EPICC" />
+          <input
+            type="checkbox"
+            name="botcheck"
+            hidden
+            tabIndex={-1}
+            autoComplete="off"
+          />
+          <ContactField
+            name="nom"
+            label="Nom"
+            autoComplete="family-name"
+            maxLength={100}
+          />
+          <ContactField
+            name="prenom"
+            label="Prénom"
+            autoComplete="given-name"
+            maxLength={100}
+          />
+          <ContactField
+            name="email"
+            label="E-mail"
+            type="email"
+            autoComplete="email"
+            maxLength={254}
+          />
+          <div className="vitrine-contact-field">
+            <label htmlFor="contact-demande">Demande</label>
+            <textarea
+              id="contact-demande"
+              name="demande"
+              required
+              maxLength={5000}
+              rows={3}
+            />
+          </div>
+          <div className="vitrine-contact-send">
+            <p id="contact-help">Tous les champs sont obligatoires.</p>
+            <button type="submit">
+              Envoyer ma demande <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p className="vitrine-contact-status" role="status" />
+        </form>
       </div>
-      <form
-        className="vitrine-contact-form"
-        action={email ? `mailto:${email}` : undefined}
-        method="post"
-        encType="text/plain"
-        aria-describedby="contact-help"
-      >
-        <label htmlFor="contact-nom">Nom</label>
-        <input
-          id="contact-nom"
-          name="nom"
-          autoComplete="family-name"
-          required
-          maxLength={100}
-        />
-        <label htmlFor="contact-prenom">Prénom</label>
-        <input
-          id="contact-prenom"
-          name="prenom"
-          autoComplete="given-name"
-          required
-          maxLength={100}
-        />
-        <label htmlFor="contact-demande">Demande</label>
-        <textarea
-          id="contact-demande"
-          name="demande"
-          required
-          maxLength={5000}
-          rows={4}
-        />
-        <div className="vitrine-contact-send">
-          <p id="contact-help">
-            {email
-              ? 'Votre messagerie s’ouvrira avec votre demande. Vous pourrez la relire avant de l’envoyer.'
-              : 'L’envoi sera disponible dès que l’adresse de contact sera renseignée.'}
-          </p>
-          <button type="submit" disabled={!email}>
-            Parlons de votre projet ↗
-          </button>
-        </div>
-      </form>
     </section>
   );
 }

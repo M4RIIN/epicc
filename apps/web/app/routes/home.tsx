@@ -4,15 +4,16 @@ import { Biography } from '../components/vitrine/biography';
 import { Manifesto } from '../components/vitrine/manifesto';
 import { Projects } from '../components/vitrine/projects';
 import { Contact } from '../components/vitrine/contact';
+import { Instagram } from '../components/vitrine/instagram';
 import { Footer } from '../components/vitrine/footer';
+import type { SocialLinks } from '../content/social';
 
 export default function Home({
-  email,
   basePath,
   films,
   legalNoticeUrl,
+  socialLinks,
 }: {
-  email: string | null;
   basePath: string;
   films: {
     signature: string | undefined;
@@ -20,6 +21,7 @@ export default function Home({
     portrait: string | undefined;
   };
   legalNoticeUrl: string | undefined;
+  socialLinks: SocialLinks;
 }) {
   return (
     <div className="vitrine">
@@ -32,9 +34,10 @@ export default function Home({
         <Biography />
         <Services />
         <Projects basePath={basePath} />
-        <Contact email={email} />
+        <Contact />
+        <Instagram profileUrl={socialLinks.instagram} />
       </main>
-      <Footer legalNoticeUrl={legalNoticeUrl} />
+      <Footer legalNoticeUrl={legalNoticeUrl} socialLinks={socialLinks} />
     </div>
   );
 }
