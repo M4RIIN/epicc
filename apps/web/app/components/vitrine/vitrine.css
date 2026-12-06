@@ -268,7 +268,8 @@ body:has(.vitrine) {
   }
   .vitrine-service-tooltip {
     inset: 0;
-    width: 38cqw;
+    width: min(62cqw, 92vw);
+    max-height: 90vh;
     height: fit-content;
     padding: 0;
     margin: auto;
@@ -279,7 +280,10 @@ body:has(.vitrine) {
     container-type: inline-size;
   }
   .vitrine-service-tooltip::backdrop {
-    background: transparent;
+    background: color-mix(in srgb, var(--vitrine-paper, #fff) 94%, transparent);
+  }
+  html:has(.vitrine-service-tooltip:popover-open) {
+    overflow: hidden;
   }
   .vitrine-service-tooltip-lettering {
     position: relative;
