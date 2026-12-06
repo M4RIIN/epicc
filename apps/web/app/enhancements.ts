@@ -1,5 +1,4 @@
 import { sendContactRequests } from './contact-form';
-import { writeByHand } from './handwriting';
 
 const pointerLogo = document.querySelector<HTMLElement>('.epicc-pointer-logo');
 if (pointerLogo) {
@@ -80,14 +79,6 @@ const contactForm = document.querySelector<HTMLFormElement>(
   '.vitrine-contact-form',
 );
 if (contactForm) sendContactRequests(contactForm);
-
-const paragraphsOf = (selector: string) => [
-  ...document.querySelectorAll<HTMLElement>(selector),
-];
-writeByHand([
-  ...paragraphsOf('.vitrine-biography-story > p'),
-  ...paragraphsOf('.vitrine-chapters > p'),
-]);
 
 const menu = document.querySelector<HTMLDetailsElement>('.vitrine-menu');
 menu?.addEventListener('click', (event) => {
