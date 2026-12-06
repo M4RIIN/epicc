@@ -111,18 +111,18 @@ export default function Amafolia({ homePath }: { homePath: string }) {
           />
         </section>
         <Artwork
+          className="amafolia-brasserie"
+          file="amafolia/amafolia-brasserie.png"
+          width={1070}
+          height={274}
+          alt="Brasserie Italienne"
+        />
+        <Artwork
           file="amafolia/amafolia-couleurs.svg"
           width={1920}
           height={673}
           sizes="100vw"
           alt="Déclinaisons du lettrage Amafolia en bleu, crème, brun, vert et noir"
-        />
-        <Artwork
-          className="amafolia-brasserie"
-          file="amafolia/amafolia-brasserie.svg"
-          width={1208}
-          height={283}
-          alt="Brasserie Italienne"
         />
         <ClientProjectFooter
           homePath={homePath}

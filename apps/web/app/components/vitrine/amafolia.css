@@ -44,8 +44,10 @@
 }
 
 .client-project.amafolia img.amafolia-brasserie {
-  width: 63%;
-  margin: 12cqw auto 8cqw;
+  width: 48%;
+  margin: -4cqw 0 -3cqw 23.5%;
+  position: relative;
+  z-index: 1;
 }
 
 @media (width >= 1200px) {
