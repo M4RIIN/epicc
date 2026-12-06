@@ -1111,6 +1111,9 @@ a.vitrine-footer-legal:hover {
     object-fit: contain;
     translate: none;
   }
+  .vitrine-project[data-side] .vitrine-project-names {
+    order: 1;
+  }
   .vitrine-project-photos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
