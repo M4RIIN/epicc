@@ -1,7 +1,6 @@
 .vds-intro,
 .vds-packaging p,
-.vds-construction p,
-.vds-reportage > p {
+.vds-construction p {
   font-family: 'Roboto Mono', monospace;
   font-size: clamp(12px, 0.83cqw, 16px);
   font-weight: 700;
@@ -69,11 +68,6 @@
 
 .vds-reportage {
   margin-top: 12.6cqw;
-}
-
-.vds-reportage > p {
-  background: #d9d9d9;
-  margin: 0;
 }
 
 .vds-gallery {
@@ -190,8 +184,7 @@
   .vds-logo,
   .vds-interventions,
   .vds-lettering,
-  .vds-construction p,
-  .vds-reportage > p {
+  .vds-construction p {
     position: absolute;
   }
 
@@ -227,17 +220,6 @@
     top: -2.9cqw;
     width: 13.8%;
     margin: 0;
-  }
-
-  .vds-reportage > p {
-    display: grid;
-    align-content: center;
-    left: 37.24%;
-    top: 9cqw;
-    width: 22.19%;
-    min-height: 19.53cqw;
-    padding: 2.55cqw 3.3cqw;
-    z-index: 1;
   }
 }
 
@@ -289,13 +271,6 @@
   .vds-construction p {
     max-width: 520px;
     margin: 0 20px 16px;
-  }
-
-  .vds-reportage > p {
-    max-width: 520px;
-    margin: 0 auto 20px;
-    padding: 20px;
-    width: calc(100% - 40px);
   }
 
   .viandes-des-sommets .vds-frieze {
