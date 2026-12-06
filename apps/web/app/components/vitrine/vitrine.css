@@ -629,7 +629,7 @@ body:has(.vitrine) {
 .vitrine-project-cartouche {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   min-height: 1.75cqw;
   border: 1px solid;
   padding-inline-end: max(5cqw, calc(var(--project-lettering-width) - 2cqw));
