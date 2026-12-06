@@ -76,7 +76,7 @@ for (const javaScriptEnabled of [false, true]) {
         });
         const club = portfolio.getByRole('figure', { name: 'Club des Biches' });
         const lastProject = portfolio.getByRole('figure', {
-          name: 'Fitness by Leslie',
+          name: 'L’Écluse Douze',
         });
 
         await expect(heading).toBeInViewport();
@@ -86,6 +86,7 @@ for (const javaScriptEnabled of [false, true]) {
           club.getByText('Événementiel · Réseaux sociaux'),
         ).toBeVisible();
         await expect(club.getByRole('img')).toHaveCount(2);
+        await expect(lastProject.getByText('Novembre 2025')).toBeAttached();
         await expect(lastProject).not.toBeInViewport();
 
         const gallery = portfolio.locator('.vitrine-projects-collage');
@@ -108,6 +109,31 @@ for (const javaScriptEnabled of [false, true]) {
     }
   });
 }
+
+test('les projets clients suivent l’ordre de la maquette', async ({ page }) => {
+  await page.goto('/#projets');
+  const projectNames = await page
+    .getByRole('region', { name: 'Les projets clients' })
+    .getByRole('figure')
+    .evaluateAll((figures) =>
+      figures.map((figure) => figure.getAttribute('aria-label')),
+    );
+  expect(projectNames).toEqual([
+    'Amafolia',
+    'Viandes des Sommets',
+    'Origin',
+    'Club des Biches',
+    'Les Trois Sœurs',
+    'Le Conseil',
+    'Deux Main',
+    'Le Carré Vert',
+    'Allegria',
+    'Fitness by Leslie',
+    'La Grinta',
+    'Casamatta',
+    'L’Écluse Douze',
+  ]);
+});
 
 test('les colonnes du portfolio conservent le décalage de la maquette sur ordinateur', async ({
   page,
