@@ -28,8 +28,8 @@ export default function Home({
           EPICC — Chloé Catala, communication et identité visuelle à Toulouse
         </h1>
         <Opening film={films.signature} mobileFilm={films.signatureMobile} />
-        <Biography />
         <Manifesto />
+        <Biography />
         <Services />
         <Projects basePath={basePath} />
         <Contact email={email} />
