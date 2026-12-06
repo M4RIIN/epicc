@@ -1149,12 +1149,13 @@ a.vitrine-footer-legal:hover {
   }
   .vitrine-footer-content {
     min-height: 112px;
+    padding-inline: 7%;
   }
   .vitrine-footer-content img {
     width: 130px;
   }
   .vitrine-footer-legal {
-    padding-inline-end: 12px;
+    padding-inline-end: 0;
     font-size: 16px;
   }
 }
