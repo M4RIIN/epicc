@@ -218,37 +218,37 @@ export default function ClubDesBiches({
             </ul>
           </div>
         </header>
-        <BichenessFilm source={film} />
-        <DayGallery />
         <section
           className="biches-directory"
           aria-labelledby="biches-directory-title"
         >
           <h2 id="biches-directory-title">L’annuaire des biches</h2>
-          <div className="biches-directory-grid">
-            <Artwork
-              file="club-des-biches/club-des-biches-annuaire-couverture.webp"
-              width={1280}
-              height={1172}
-              sizes="(width < 900px) 44vw, 28vw"
-              alt="Couverture jaune de l’annuaire des Biches avec la photo des membres"
-            />
-            <Artwork
-              file="club-des-biches/club-des-biches-annuaire-brochure.webp"
-              width={1280}
-              height={961}
-              sizes="(width < 900px) 44vw, 28vw"
-              alt="Annuaire ouvert sur le sommaire et les portraits des membres"
-            />
-            <Artwork
-              className="biches-portraits"
-              file="club-des-biches/club-des-biches-portraits.webp"
-              width={1400}
-              height={1546}
-              sizes="(width < 900px) 88vw, 28vw"
-              alt="Douze portraits des membres du club en veste bleu marine"
-            />
-          </div>
+          <Artwork
+            className="biches-portraits"
+            file="club-des-biches/club-des-biches-portraits.webp"
+            width={1400}
+            height={1546}
+            sizes="(width < 900px) 88vw, 46vw"
+            alt="Douze portraits des membres du club en veste bleu marine"
+          />
+        </section>
+        <DayGallery />
+        <BichenessFilm source={film} />
+        <section className="biches-book" aria-label="L’annuaire imprimé">
+          <Artwork
+            file="club-des-biches/club-des-biches-annuaire-couverture.webp"
+            width={1920}
+            height={1758}
+            sizes="100vw"
+            alt="Couverture jaune de l’annuaire des Biches avec la photo des membres"
+          />
+          <Artwork
+            file="club-des-biches/club-des-biches-annuaire-brochure.webp"
+            width={1920}
+            height={1442}
+            sizes="100vw"
+            alt="Annuaire ouvert sur le sommaire et les portraits des membres"
+          />
         </section>
         <ClientProjectFooter
           homePath={homePath}

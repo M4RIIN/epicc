@@ -224,37 +224,30 @@
 }
 
 .biches-directory {
-  padding-top: clamp(32px, 3cqw, 56px);
-  border-top: 1px solid var(--biches-rule);
-  margin-inline: var(--biches-edge);
-  padding-inline: 0;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
 }
 
 .biches-directory h2 {
-  margin-bottom: 20px;
   font-size: clamp(16px, 1.25cqw, 24px);
   font-weight: 700;
   letter-spacing: -0.06em;
   text-transform: uppercase;
 }
 
-.biches-directory-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.biches .biches-directory-grid img {
+.biches .biches-portraits {
   display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
 }
 
-.biches .biches-directory-grid .biches-portraits {
-  grid-column: 1 / -1;
-  aspect-ratio: auto;
+.biches-book {
+  margin-top: clamp(56px, 6cqw, 116px);
+}
+
+.biches .biches-book img {
+  display: block;
+  width: 100%;
 }
 
 .biches .project-footer {
@@ -299,17 +292,8 @@
     border-top: 0;
   }
 
-  .biches-directory-grid {
-    grid-template-columns: 1fr 1fr 1fr;
-    align-items: stretch;
-  }
-
-  .biches .biches-directory-grid img {
-    aspect-ratio: auto;
-  }
-
-  .biches .biches-directory-grid .biches-portraits {
-    grid-column: auto;
+  .biches .biches-portraits {
+    width: 46.3cqw;
   }
 }
 
