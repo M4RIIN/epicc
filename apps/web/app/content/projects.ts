@@ -159,6 +159,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: 'Gascons',
+    side: 'right',
+    height: 410,
+    photos: [
+      {
+        file: 'projets-gascons-etable.webp',
+        width: 245,
+        height: 368,
+        top: 30,
+        inset: 12,
+        alt: 'Vache dans son étable, Gascons.',
+      },
+      {
+        file: 'projets-gascons-boucher.webp',
+        width: 254,
+        height: 380,
+        inset: 24,
+        alt: 'Pièce de viande présentée à deux mains, Gascons.',
+      },
+    ],
+  },
+  {
     name: 'Les Trois Sœurs',
     side: 'left',
     height: 364,
