@@ -164,7 +164,7 @@ body:has(.vitrine) {
 }
 
 .vitrine-services {
-  margin: var(--vitrine-section-gap) 12% 0;
+  margin: calc(var(--vitrine-section-gap) * 1.75) 12% 0;
   scroll-margin-top: 32px;
 }
 .vitrine-services h2 {
@@ -968,7 +968,7 @@ a.vitrine-footer-legal:hover {
   }
 
   .vitrine-services {
-    margin: var(--vitrine-section-gap) 7% 0;
+    margin: calc(var(--vitrine-section-gap) * 1.5) 7% 0;
   }
   .vitrine-services dl {
     gap: 36px;
