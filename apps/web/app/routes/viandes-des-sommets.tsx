@@ -160,11 +160,6 @@ export default function ViandesDesSommets({ homePath }: { homePath: string }) {
           className="vds-reportage"
           aria-label="L’art du bœuf et reportage photographique"
         >
-          <p>
-            Puis, j’ai continué mes armes chez Metro (on se rapproche de la
-            restauration tout doucement…) en stratégie, puis sur la force de
-            vente au contact direct des restaurateurs.
-          </p>
           <Artwork
             file="viandes-des-sommets/vds-frise-noire.webp"
             width={1920}
