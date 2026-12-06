@@ -248,31 +248,38 @@ body:has(.vitrine) {
     position: absolute;
     inset: 0;
     z-index: 1;
-    list-style: none;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
-  }
-  .vitrine-service-toggle::-webkit-details-marker {
-    display: none;
   }
   .vitrine-service-toggle:focus-visible {
     outline: 2px solid var(--vitrine-ink);
     outline-offset: 4px;
   }
-  .vitrine-service-description {
+  .vitrine-service dt,
+  .vitrine-service-description,
+  .vitrine-service-specialties {
     transition: opacity 0.2s;
   }
-  .vitrine-service:has(.vitrine-service-detail[open])
-    .vitrine-service-description {
+  .vitrine-service:has(.vitrine-service-tooltip:popover-open)
+    :is(dt, .vitrine-service-description, .vitrine-service-specialties) {
     opacity: 0;
   }
   .vitrine-service-tooltip {
-    position: absolute;
-    top: 50%;
-    left: 52%;
-    right: 0;
-    z-index: 2;
-    transform: translateY(-50%);
+    inset: 0;
+    width: 38cqw;
+    height: fit-content;
+    padding: 0;
+    margin: auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
     container-type: inline-size;
+  }
+  .vitrine-service-tooltip::backdrop {
+    background: transparent;
   }
   .vitrine-service-tooltip-lettering {
     position: relative;
@@ -287,34 +294,12 @@ body:has(.vitrine) {
     height: auto;
   }
   .vitrine-service-detail-panel {
-    position: relative;
     padding: 3.2cqi;
     border: 1px solid;
     background: var(--vitrine-paper);
     text-transform: uppercase;
     letter-spacing: -0.1em;
     font-weight: 400;
-  }
-  .vitrine-service:nth-child(even) .vitrine-service-tooltip {
-    left: 0;
-    right: 52%;
-  }
-  .vitrine-service-detail-panel::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -0.6cqw;
-    width: 1cqw;
-    height: 1cqw;
-    border: solid;
-    border-width: 0 0 1px 1px;
-    background: var(--vitrine-paper);
-    transform: translateY(-50%) rotate(45deg);
-  }
-  .vitrine-service:nth-child(even) .vitrine-service-detail-panel::before {
-    left: auto;
-    right: -0.6cqw;
-    border-width: 1px 1px 0 0;
   }
   .vitrine-service-detail-panel h3 {
     margin: 0 0 1.6cqi;
