@@ -326,6 +326,9 @@ test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans déb
   await expect(page.getByRole('list', { name: 'Interventions' })).toContainText(
     'ateliers de positionnement de marque',
   );
+  await expect(
+    page.getByRole('region', { name: 'Faire connaître la race gasconne' }),
+  ).toContainText('Salon de l’agriculture en 2026');
 
   const video = page.locator('video.gascons-film');
   await expect(video).toHaveAttribute('src', /gascons-1997-.+\.mp4$/);
