@@ -6,7 +6,6 @@ import { Projects } from '../components/vitrine/projects';
 import { Contact } from '../components/vitrine/contact';
 import { Instagram } from '../components/vitrine/instagram';
 import { Footer } from '../components/vitrine/footer';
-import type { InstagramPublication } from '../content/instagram';
 import type { SocialLinks } from '../content/social';
 
 export default function Home({
@@ -15,7 +14,6 @@ export default function Home({
   legalNoticeUrl,
   socialLinks,
   contactFilm,
-  instagramPublications,
 }: {
   basePath: string;
   films: {
@@ -26,7 +24,6 @@ export default function Home({
   legalNoticeUrl: string | undefined;
   socialLinks: SocialLinks;
   contactFilm: string;
-  instagramPublications: InstagramPublication[];
 }) {
   return (
     <div className="vitrine">
@@ -40,7 +37,7 @@ export default function Home({
         <Services />
         <Projects basePath={basePath} />
         <Contact film={contactFilm} />
-        <Instagram publications={instagramPublications} />
+        <Instagram />
       </main>
       <Footer legalNoticeUrl={legalNoticeUrl} socialLinks={socialLinks} />
     </div>
