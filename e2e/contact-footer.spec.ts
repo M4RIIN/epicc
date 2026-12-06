@@ -110,13 +110,13 @@ for (const width of [1440, 390, 320]) {
   });
 }
 
-test('la vidéo de contact s’affiche en entier au-dessus du titre', async ({
+test('la vidéo de contact s’affiche en entier dans l’encart, au-dessus du titre', async ({
   page,
 }) => {
   await page.goto('/#contact');
   const video = page.locator('.vitrine-contact-film video');
   await expect(video).toHaveAttribute('src', /contact-epicc-.+\.mp4$/);
-  const { filmBox, titleTop } = await page
+  const { filmBox, titleTop, frameBox, formBox } = await page
     .locator('#contact')
     .evaluate((section) => ({
       filmBox: section
@@ -124,8 +124,19 @@ test('la vidéo de contact s’affiche en entier au-dessus du titre', async ({
         .getBoundingClientRect()
         .toJSON() as DOMRect,
       titleTop: section.querySelector('h2')!.getBoundingClientRect().top,
+      frameBox: section
+        .querySelector('.vitrine-contact-frame')!
+        .getBoundingClientRect()
+        .toJSON() as DOMRect,
+      formBox: section
+        .querySelector('form')!
+        .getBoundingClientRect()
+        .toJSON() as DOMRect,
     }));
   expect(filmBox.bottom).toBeLessThan(titleTop);
+  expect(filmBox.top).toBeGreaterThan(frameBox.top);
+  expect(filmBox.left).toBeCloseTo(formBox.left, 0);
+  expect(filmBox.width).toBeCloseTo(formBox.width, 0);
   expect(filmBox.width / filmBox.height).toBeCloseTo(16 / 9, 2);
 });
 

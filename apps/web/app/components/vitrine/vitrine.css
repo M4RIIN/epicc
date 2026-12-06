@@ -766,17 +766,18 @@ body:has(.vitrine) {
   margin: var(--vitrine-section-gap) 6.4% 0;
   scroll-margin-top: 32px;
 }
-.vitrine-contact-film {
-  margin-bottom: clamp(32px, 3.5cqw, 67px);
-}
 .vitrine-contact-frame {
   border: 1px solid var(--vitrine-ink);
   padding: clamp(32px, 3.6cqw, 69px) 24px clamp(36px, 3.4cqw, 66px);
 }
+.vitrine-contact-film,
 .vitrine-contact-heading,
 .vitrine-contact-form {
   width: min(100%, var(--contact-measure));
   margin-inline: auto;
+}
+.vitrine-contact-film {
+  margin-bottom: clamp(32px, 3.5cqw, 67px);
 }
 .vitrine-contact-heading {
   display: flex;
