@@ -968,7 +968,7 @@ a.vitrine-footer-legal:hover {
   }
 
   .vitrine-services {
-    margin: calc(var(--vitrine-section-gap) * 1.5) 7% 0;
+    margin: calc(var(--vitrine-section-gap) * 1.5) 10% 0;
   }
   .vitrine-services dl {
     gap: 36px;
@@ -994,7 +994,8 @@ a.vitrine-footer-legal:hover {
     font-size: var(--vitrine-copy);
   }
   .vitrine-biography {
-    margin: var(--vitrine-section-gap) 7% 0;
+    width: auto;
+    margin: var(--vitrine-section-gap) 10% 0;
   }
   .vitrine-biography-signature {
     position: static;
@@ -1032,10 +1033,10 @@ a.vitrine-footer-legal:hover {
     font-size: var(--vitrine-copy);
   }
   .vitrine-manifesto {
-    margin: var(--vitrine-section-gap) 7% 0;
+    margin: var(--vitrine-section-gap) 10% 0;
   }
   .vitrine-discovery {
-    margin: var(--vitrine-section-gap) 7% 0;
+    margin: var(--vitrine-section-gap) 10% 0;
   }
   .vitrine-discovery-film {
     width: 100%;
@@ -1068,7 +1069,7 @@ a.vitrine-footer-legal:hover {
   .vitrine-projects-collage {
     display: grid;
     gap: 30px;
-    padding-inline: 7%;
+    padding-inline: 10%;
   }
   .vitrine-project {
     grid-template-columns: minmax(0, 1fr);
@@ -1131,7 +1132,7 @@ a.vitrine-footer-legal:hover {
     padding-bottom: 80px;
   }
   .vitrine-contact h2 {
-    margin-left: 7%;
+    margin-left: 10%;
   }
   .vitrine-contact-invitation {
     top: 0;
@@ -1139,7 +1140,7 @@ a.vitrine-footer-legal:hover {
     width: 48%;
   }
   .vitrine-contact-form {
-    margin: 30px 8% 0;
+    margin: 30px 10% 0;
   }
   .vitrine-contact-send {
     flex-direction: column;
@@ -1149,7 +1150,7 @@ a.vitrine-footer-legal:hover {
   }
   .vitrine-footer-content {
     min-height: 112px;
-    padding-inline: 7%;
+    padding-inline: 10%;
   }
   .vitrine-footer-content img {
     width: 130px;
