@@ -165,3 +165,66 @@ test('les colonnes du portfolio conservent le décalage de la maquette sur ordin
   expect(starter!.y - pasta!.y).toBeCloseTo(75, 0);
   expect(pasta!.x - starter!.x - starter!.width).toBeCloseTo(65, 0);
 });
+
+test('chaque lettrage est centré dans la case de son cartouche', async ({
+  page,
+}) => {
+  for (const width of [1920, 1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#projets');
+    const offsets = await page
+      .locator('.vitrine-project-lettering-cell')
+      .evaluateAll((cells) =>
+        cells.map((cell) => {
+          const box = cell.getBoundingClientRect();
+          const lettering = cell.firstElementChild!.getBoundingClientRect();
+          const cartouche = cell.parentElement!.getBoundingClientRect();
+          return {
+            inside:
+              lettering.top >= box.top &&
+              lettering.bottom <= box.bottom &&
+              box.right <= cartouche.right + 0.5,
+            centerGap: Math.abs(
+              lettering.top + lettering.height / 2 - (box.top + box.height / 2),
+            ),
+          };
+        }),
+      );
+    expect(offsets).toHaveLength(14);
+    for (const { inside, centerGap } of offsets) {
+      expect(inside).toBe(true);
+      expect(centerGap).toBeLessThan(1);
+    }
+  }
+});
+
+test('les photos de projets voisins ne se chevauchent pas', async ({
+  page,
+}) => {
+  for (const width of [1920, 1440, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#projets');
+    const collisions = await page
+      .locator('.vitrine-project-photo')
+      .evaluateAll((photos) => {
+        const boxes = photos.map((photo) => ({
+          project: photo.closest('figure')!.dataset.project,
+          box: photo.getBoundingClientRect(),
+        }));
+        return boxes.flatMap((first, index) =>
+          boxes
+            .slice(index + 1)
+            .filter(
+              (second) =>
+                second.project !== first.project &&
+                Math.min(first.box.right, second.box.right) >
+                  Math.max(first.box.left, second.box.left) &&
+                Math.min(first.box.bottom, second.box.bottom) >
+                  Math.max(first.box.top, second.box.top),
+            )
+            .map((second) => `${first.project} / ${second.project}`),
+        );
+      });
+    expect(collisions).toEqual([]);
+  }
+});
