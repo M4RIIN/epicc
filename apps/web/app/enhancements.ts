@@ -102,16 +102,20 @@ menu?.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') menu.open = false;
 });
 
-for (const type of ['click', 'keydown']) {
-  document.addEventListener(type, (event) => {
-    const outside =
-      event instanceof KeyboardEvent
-        ? event.key === 'Escape'
-        : !(event.target as Element).closest('.vitrine-service');
-    if (outside)
-      for (const tooltip of document.querySelectorAll<HTMLDetailsElement>(
-        '.vitrine-service-detail[open]',
-      ))
-        tooltip.open = false;
-  });
-}
+const openExpertise = () =>
+  document.querySelector<HTMLElement>('.vitrine-service-tooltip:popover-open');
+
+document.addEventListener(
+  'click',
+  (event) => {
+    const expertise = openExpertise();
+    if (!expertise) return;
+    event.preventDefault();
+    event.stopPropagation();
+    expertise.hidePopover();
+  },
+  true,
+);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') openExpertise()?.hidePopover();
+});

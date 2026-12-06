@@ -28,9 +28,8 @@ function ServiceDetail({
       <div
         className="vitrine-service-tooltip"
         id={popoverId}
-        popover="auto"
+        popover="manual"
         aria-label={name}
-        onClick={(event) => event.currentTarget.hidePopover()}
       >
         <div className="vitrine-service-tooltip-lettering">
           {detail.lettering.map(({ file, width, height }) => (
