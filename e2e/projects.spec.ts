@@ -80,13 +80,18 @@ for (const javaScriptEnabled of [false, true]) {
         });
 
         await expect(heading).toBeInViewport();
-        await expect(portfolio.getByRole('figure')).toHaveCount(13);
+        await expect(portfolio.getByRole('figure')).toHaveCount(14);
         await expect(firstProject.getByText('Octobre 2026')).toBeVisible();
         await expect(
           club.getByText('Événementiel · Réseaux sociaux'),
         ).toBeVisible();
         await expect(club.getByRole('img')).toHaveCount(2);
         await expect(lastProject.getByText('Novembre 2025')).toBeAttached();
+        await expect(
+          portfolio
+            .getByRole('figure', { name: 'Fitness by Leslie' })
+            .getByText('Lancement de marque'),
+        ).toBeAttached();
         await expect(lastProject).not.toBeInViewport();
 
         const gallery = portfolio.locator('.vitrine-projects-collage');
@@ -123,6 +128,7 @@ test('les projets clients suivent l’ordre de la maquette', async ({ page }) =>
     'Viandes des Sommets',
     'Origin',
     'Club des Biches',
+    'Gascons',
     'Les Trois Sœurs',
     'Le Conseil',
     'Deux Main',
