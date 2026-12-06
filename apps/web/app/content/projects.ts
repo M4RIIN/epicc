@@ -162,6 +162,14 @@ export const projects: Project[] = [
     name: 'Gascons',
     side: 'right',
     height: 410,
+    caption: {
+      lettering: 'gascons-lettrage.webp',
+      width: 180,
+      height: 64,
+      service: 'Lancement de marque',
+      date: 'Août 2026',
+      top: 216,
+    },
     photos: [
       {
         file: 'projets-gascons-etable.webp',
