@@ -83,6 +83,13 @@ export function Contact({ film }: { film: string }) {
             autoComplete="off"
           />
           <ContactField
+            name="email"
+            label="E-mail"
+            type="email"
+            autoComplete="email"
+            maxLength={254}
+          />
+          <ContactField
             name="nom"
             label="Nom"
             autoComplete="family-name"
@@ -93,13 +100,6 @@ export function Contact({ film }: { film: string }) {
             label="Prénom"
             autoComplete="given-name"
             maxLength={100}
-          />
-          <ContactField
-            name="email"
-            label="E-mail"
-            type="email"
-            autoComplete="email"
-            maxLength={254}
           />
           <div className="vitrine-contact-field">
             <label htmlFor="contact-demande">Demande</label>

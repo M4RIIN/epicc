@@ -207,3 +207,15 @@ test('le build garde les trois dernières publications illustrées d’Instagram
     await rm(folder, { recursive: true, force: true });
   }
 });
+
+test('le formulaire présente ses champs dans l’ordre de la maquette', async ({
+  page,
+}) => {
+  await page.goto('/#contact');
+  await expect(page.locator('.vitrine-contact-field label')).toHaveText([
+    'E-mail',
+    'Nom',
+    'Prénom',
+    'Demande',
+  ]);
+});
