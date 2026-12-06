@@ -196,12 +196,6 @@
     width: calc(761 * var(--u));
   }
 
-  .origin-assiette {
-    top: calc(1343 * var(--u));
-    left: calc(-128 * var(--u));
-    width: calc(506 * var(--u));
-  }
-
   .origin-logo {
     top: calc(1954 * var(--u));
     left: calc(293 * var(--u));
@@ -272,7 +266,6 @@
     margin-top: 12px;
   }
 
-  .origin-assiette,
   .origin-logo {
     align-self: center;
   }

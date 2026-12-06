@@ -239,14 +239,6 @@ export default function Origin({ homePath }: { homePath: string }) {
             alt="Pull rouge Le Hot-Dog porté de dos au comptoir du bar"
           />
           <Artwork
-            className="origin-assiette"
-            file="origin/origin-assiette.webp"
-            width={506}
-            height={737}
-            sizes="(width < 1200px) 46vw, 27vw"
-            alt="Assiette de viande dressée sur un marbre"
-          />
-          <Artwork
             className="origin-logo"
             file="origin/origin-logo.svg"
             width={450}
