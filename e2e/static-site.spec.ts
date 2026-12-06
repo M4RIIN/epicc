@@ -16,6 +16,7 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
   for (const route of [
     '/',
     '/clients/amafolia/',
+    '/clients/gascons/',
     '/clients/viandes-des-sommets/',
     '/clients/origin/',
     '/clients/les-trois-soeurs/',
@@ -81,6 +82,7 @@ test('le logo accompagne le pointeur sur l’accueil et sur les fiches', async (
   for (const path of [
     '/',
     '/clients/amafolia/',
+    '/clients/gascons/',
     '/clients/viandes-des-sommets/',
     '/clients/origin/',
     '/clients/les-trois-soeurs/',
