@@ -50,6 +50,50 @@
   z-index: 1;
 }
 
+.amafolia-photo-window {
+  --amafolia-photo-gap: 1.2cqw;
+  --amafolia-photo-height: max(180px, 33cqw);
+
+  overflow: clip;
+  padding-block: 4cqw;
+}
+
+.amafolia-photo-track,
+.amafolia-photo-group {
+  display: flex;
+  width: max-content;
+}
+
+.amafolia-photo-track {
+  animation: amafolia-photo-scroll 30s linear infinite;
+}
+
+.amafolia-photo-group {
+  gap: var(--amafolia-photo-gap);
+  padding-right: var(--amafolia-photo-gap);
+}
+
+.client-project.amafolia .amafolia-photo-group img {
+  width: auto;
+  height: var(--amafolia-photo-height);
+}
+
+@keyframes amafolia-photo-scroll {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amafolia-photo-group[aria-hidden] {
+    display: none;
+  }
+
+  .amafolia-photo-track {
+    animation: none;
+  }
+}
+
 @media (width >= 1200px) {
   .amafolia-intro,
   .amafolia-applications {

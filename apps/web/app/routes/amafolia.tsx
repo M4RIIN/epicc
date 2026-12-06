@@ -3,6 +3,14 @@ import { ClientProjectFooter } from '../components/vitrine/client-project-footer
 import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 import { amafolia } from '../site';
 
+const tablierPhotos = [
+  ['6', 184, 'Crème et zeste servis dans une coupe en argent'],
+  ['4', 506, 'Menu Amafolia posé sur une table en marbre'],
+  ['5', 506, 'Pâtes et burger sur une table en marbre'],
+  ['3', 506, 'Burrata aux tomates confites et basilic'],
+  ['7', 378, 'Plat italien dressé sur du marbre'],
+] as const;
+
 const missions = [
   'Mission / Restructuration d’identité',
   'Création de contenus',
@@ -124,6 +132,28 @@ export default function Amafolia({ homePath }: { homePath: string }) {
           sizes="100vw"
           alt="Déclinaisons du lettrage Amafolia en bleu, crème, brun, vert et noir"
         />
+        <div className="amafolia-photo-window">
+          <div className="amafolia-photo-track">
+            {[false, true, true].map((copy, index) => (
+              <div
+                className="amafolia-photo-group"
+                key={index}
+                aria-hidden={copy || undefined}
+              >
+                {tablierPhotos.map(([name, width, alt]) => (
+                  <Artwork
+                    key={name}
+                    file={`amafolia/amafolia-tablier-${name}.webp`}
+                    width={width}
+                    height={737}
+                    sizes={`(width < 520px) 130px, ${width / 19.2}vw`}
+                    alt={copy ? '' : alt}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
         <ClientProjectFooter
           homePath={homePath}
           name={amafolia.name}
