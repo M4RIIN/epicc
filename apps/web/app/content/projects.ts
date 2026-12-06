@@ -1,5 +1,6 @@
 import {
   amafolia,
+  clubDesBiches,
   origin,
   troisSoeurs,
   viandesDesSommets,
@@ -130,6 +131,7 @@ export const projects: Project[] = [
     name: 'Club des Biches',
     side: 'left',
     height: 378,
+    page: clubDesBiches,
     caption: {
       lettering: 'club-des-biches-lettrage.webp',
       width: 330,

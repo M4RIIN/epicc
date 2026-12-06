@@ -73,6 +73,22 @@ export const troisSoeurs: ClientProjectMetadata = {
   previewFile: 'trois-soeurs/apercu-trois-soeurs.webp',
 };
 
+export const clubDesBiches: ClientProjectMetadata = {
+  path: '/clients/club-des-biches/',
+  name: 'Club des Biches',
+  title: 'Club des Biches — Événementiel & réseaux sociaux | EPICC',
+  workTitle: 'Club des Biches — Événementiel et réseaux sociaux',
+  description:
+    'Découvrez l’accompagnement du Club des Biches par EPICC : organisation d’une journée de golf réunissant 400 invités, supports graphiques, photo, vidéo et réseaux sociaux.',
+  cover: {
+    file: 'club-des-biches/club-des-biches-ouverture.webp',
+    alt: 'Les membres du Club des Biches réunis en veste bleu marine brodée',
+  },
+  presentation:
+    'Le Club des Biches, des dirigeants golfeurs passionnés : une compétition, une soirée de 400 invités, des supports graphiques et un compte Instagram animé.',
+  previewFile: 'club-des-biches/apercu-club-des-biches.webp',
+};
+
 export function getPublicSiteUrl() {
   if (!process.env.PUBLIC_SITE_URL?.trim()) return null;
   const url = new URL(process.env.PUBLIC_SITE_URL.trim());
