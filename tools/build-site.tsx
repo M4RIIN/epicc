@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join, parse } from 'node:path';
+import { isAbsolute, join, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -30,6 +30,7 @@ import {
   troisSoeurs as troisSoeursProject,
   viandesDesSommets,
 } from '../apps/web/app/site';
+import { latestInstagramPublications } from './instagram';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicFiles = join(root, 'apps/web/public');
@@ -125,15 +126,19 @@ const socialLinks = {
     process.env.VITRINE_FACEBOOK_URL,
     'La page Facebook',
   ),
-  instagram: publicHttpsUrl(
-    process.env.VITRINE_INSTAGRAM_URL,
-    'Le compte Instagram',
-  ),
   linkedin: publicHttpsUrl(
     process.env.VITRINE_LINKEDIN_URL,
     'La page LinkedIn',
   ),
 };
+const contactFilm = await writeAsset(
+  'contact-epicc',
+  'mp4',
+  await readFile(join(publicFiles, 'videos/contact-epicc.mp4')),
+);
+const instagramPublications = await latestInstagramPublications(
+  join(dist, 'instagram'),
+);
 const troisSoeursVideos = {
   reportage: await writeAsset(
     'trois-soeurs-reportage',
@@ -191,6 +196,8 @@ const home = (
     films={films}
     legalNoticeUrl={legalNoticeUrl}
     socialLinks={socialLinks}
+    contactFilm={contactFilm}
+    instagramPublications={instagramPublications}
   />
 );
 const icon = await writeAsset(
@@ -224,15 +231,20 @@ renderToStaticMarkup(
   </VitrineMedia>,
 );
 
-async function optimizeImage(
-  file: string,
-  displayWidth: number,
-): Promise<VitrineImage> {
-  const source = join(
+function sourcePathOf(file: string) {
+  if (isAbsolute(file)) return file;
+  return join(
     publicFiles,
     'images',
     file.includes('/') ? file : `vitrine/${file}`,
   );
+}
+
+async function optimizeImage(
+  file: string,
+  displayWidth: number,
+): Promise<VitrineImage> {
+  const source = sourcePathOf(file);
   const name = parse(file).name.toLowerCase();
   if (file.endsWith('.svg')) {
     return { image: await writeAsset(name, 'svg', await readFile(source)) };

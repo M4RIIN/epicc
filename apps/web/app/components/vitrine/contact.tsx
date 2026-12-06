@@ -1,4 +1,5 @@
 import { Artwork } from './artwork';
+import { VitrineFilm } from './film';
 
 const web3FormsEndpoint = 'https://api.web3forms.com/submit';
 const web3FormsAccessKey = 'f94cbe2e-6201-430c-976e-d3d2048deb85';
@@ -34,13 +35,21 @@ function ContactField({
   );
 }
 
-export function Contact() {
+export function Contact({ film }: { film: string }) {
   return (
     <section
       className="vitrine-contact"
       id="contact"
       aria-labelledby="contact-title"
     >
+      <VitrineFilm
+        className="vitrine-contact-film"
+        source={film}
+        file="contact-film-affiche.webp"
+        width={1920}
+        height={1080}
+        alt="Chloé arrive à vélo devant un restaurant, puis l’adresse contact@epiccommunication.fr s’affiche."
+      />
       <div className="vitrine-contact-frame">
         <header className="vitrine-contact-heading">
           <h2 id="contact-title">Contact</h2>

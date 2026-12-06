@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main, develop]
+  schedule:
+    - cron: '17 5 * * *'
 permissions:
   contents: read
 jobs:
@@ -44,7 +46,7 @@ jobs:
           PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           VITRINE_LEGAL_NOTICE_URL: ${{ vars.VITRINE_LEGAL_NOTICE_URL }}
           VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
-          VITRINE_INSTAGRAM_URL: ${{ vars.VITRINE_INSTAGRAM_URL }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -52,7 +54,7 @@ jobs:
   deploy-pages:
     name: Publier la vitrine sur GitHub Pages
     needs: build-pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -86,7 +88,7 @@ jobs:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           VITRINE_LEGAL_NOTICE_URL: ${{ vars.VITRINE_LEGAL_NOTICE_URL }}
           VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
-          VITRINE_INSTAGRAM_URL: ${{ vars.VITRINE_INSTAGRAM_URL }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-artifact@v4
         with:
