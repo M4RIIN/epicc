@@ -141,30 +141,6 @@
   transform: scale(0.94);
 }
 
-.biches-film-play {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: clamp(56px, 5cqw, 88px);
-  height: clamp(56px, 5cqw, 88px);
-  border: 0;
-  background: #000;
-  color: #fff;
-}
-
-.biches-film-play svg {
-  width: 42%;
-  height: 42%;
-  fill: currentColor;
-  stroke: none;
-}
-
-.biches-film-play:hover {
-  background: #fff;
-  color: #000;
-}
-
-.biches-film-play[hidden],
 .biches-loop-controls[hidden] {
   display: none;
 }
@@ -172,15 +148,9 @@
 .biches-day-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   margin-bottom: 20px;
-}
-
-.biches-day h2 {
-  font-size: clamp(15px, 1.1cqw, 22px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .biches-loop-controls {
