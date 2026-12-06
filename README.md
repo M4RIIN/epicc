@@ -16,6 +16,8 @@ Le dossier **`dist/site`** suffit pour publier le site sur un hébergement stati
 
 Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site` après les vérifications, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication à l’adresse fournie par GitHub Pages, par défaut <https://m4riin.github.io/epicc/>. Pour activer le formulaire, définissez la variable Actions `CONTACT_EMAIL` avec l’adresse publique de contact.
 
+Chaque push sur `main` génère aussi l’artefact **`dist`** (dossier `dist/` complet, conservé 90 jours), à télécharger depuis l’onglet Actions du run pour un déploiement manuel. Pour y fixer l’adresse publique du site, définissez la variable Actions `PUBLIC_SITE_URL`.
+
 ## Variables de build
 
 Les variables publiques suivantes peuvent être fournies **au moment du build**.
