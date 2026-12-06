@@ -7,6 +7,7 @@ test.describe('fiche Amafolia', () => {
     page,
   }) => {
     const route = '/clients/amafolia/';
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
     const firstProject = page.locator('.vitrine-project').first();
@@ -21,7 +22,7 @@ test.describe('fiche Amafolia', () => {
       'Amafolia',
     );
 
-    const images = page.locator('.amafolia img');
+    const images = page.locator('.amafolia img:visible');
     expect(await images.count()).toBeGreaterThan(4);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
