@@ -7,18 +7,30 @@ const tooltipReferenceWidth = 1500;
 type OfferDetail = (typeof offers)[number]['detail'];
 
 function ServiceDetail({
+  slug,
   name,
   detail,
 }: {
+  slug: string;
   name: string;
   detail: OfferDetail;
 }) {
+  const popoverId = `expertise-${slug}`;
   return (
-    <details className="vitrine-service-detail" name="expertise">
-      <summary className="vitrine-service-toggle">
+    <div className="vitrine-service-detail">
+      <button
+        type="button"
+        className="vitrine-service-toggle"
+        popoverTarget={popoverId}
+      >
         <span className="vitrine-sr-only">Détail : {name}</span>
-      </summary>
-      <div className="vitrine-service-tooltip">
+      </button>
+      <div
+        className="vitrine-service-tooltip"
+        id={popoverId}
+        popover="auto"
+        aria-label={name}
+      >
         <div className="vitrine-service-tooltip-lettering">
           {detail.lettering.map(({ file, width, height }) => (
             <Artwork
@@ -44,7 +56,7 @@ function ServiceDetail({
           </ul>
         </div>
       </div>
-    </details>
+    </div>
   );
 }
 
@@ -85,7 +97,7 @@ export function Services() {
                   ))}
                 </ul>
               </dd>
-              <ServiceDetail name={name} detail={detail} />
+              <ServiceDetail slug={slug} name={name} detail={detail} />
             </div>
           ),
         )}
