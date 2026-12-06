@@ -399,8 +399,6 @@ if (baseUrl) {
 }
 
 await cp(join(root, 'tools/serve-site.mjs'), join(dist, 'serve.mjs'));
-await mkdir(join(dist, 'apps/api'), { recursive: true });
-await writeFile(join(dist, 'apps/api/main.mjs'), "import '../../serve.mjs';\n");
 console.log(
   `Vitrine générée dans dist/site : ${images.size} visuels optimisés.`,
 );
