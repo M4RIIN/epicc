@@ -1,0 +1,320 @@
+.biches {
+  --biches-edge: clamp(20px, 7.2cqw, 138px);
+  --biches-rule: #d9d9d9;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.biches ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.biches h1,
+.biches h2,
+.biches p {
+  margin: 0;
+}
+
+.biches-intro {
+  position: relative;
+}
+
+.biches-intro .project-nav {
+  position: absolute;
+  top: clamp(16px, 2.4cqw, 46px);
+  inset-inline: var(--biches-edge);
+  z-index: 1;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
+}
+
+.biches .biches-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 39 / 35;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.biches-summary {
+  display: grid;
+  gap: 18px;
+  padding: 40px var(--biches-edge) 0;
+}
+
+.biches .biches-lettering {
+  display: block;
+  width: min(86%, 560px);
+}
+
+.biches-handle {
+  margin-top: -6px;
+  font-size: clamp(13px, 0.9cqw, 18px);
+  font-weight: 300;
+  text-transform: uppercase;
+  color: #4a4a4a;
+}
+
+.biches-presentation,
+.biches-interventions {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.biches-interventions {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--biches-rule);
+}
+
+.biches-interventions li::before {
+  content: '/ ';
+}
+
+.biches-film,
+.biches-day,
+.biches-directory {
+  margin-top: clamp(56px, 6cqw, 116px);
+}
+
+.biches-film,
+.biches-directory,
+.biches-day-header {
+  padding-inline: var(--biches-edge);
+}
+
+.biches .biches-film h2 img {
+  display: block;
+  width: clamp(110px, 10cqw, 192px);
+  margin-bottom: 8px;
+}
+
+.biches-film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0b0b0b;
+}
+
+.biches-film-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.biches-round-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 120ms ease;
+}
+
+.biches-round-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.biches-round-button:hover {
+  background: #000;
+  color: #fff;
+}
+
+.biches-round-button:active {
+  transform: scale(0.94);
+}
+
+.biches-film-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(56px, 5cqw, 88px);
+  height: clamp(56px, 5cqw, 88px);
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+
+.biches-film-play svg {
+  width: 42%;
+  height: 42%;
+  fill: currentColor;
+  stroke: none;
+}
+
+.biches-film-play:hover {
+  background: #fff;
+  color: #000;
+}
+
+.biches-film-play[hidden],
+.biches-loop-controls[hidden] {
+  display: none;
+}
+
+.biches-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.biches-day h2 {
+  font-size: clamp(15px, 1.1cqw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.biches-loop-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.biches-day .biches-icon-play,
+.biches-day[data-paused] .biches-icon-pause {
+  display: none;
+}
+
+.biches-day[data-paused] .biches-icon-play {
+  display: inline;
+  fill: currentColor;
+  stroke: none;
+}
+
+.biches-loop-viewport {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.biches-loop-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.biches-loop-set {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.biches .biches-loop-set img {
+  display: block;
+  width: auto;
+  height: clamp(220px, 17cqw, 340px);
+}
+
+.biches-directory {
+  padding-top: clamp(32px, 3cqw, 56px);
+  border-top: 1px solid var(--biches-rule);
+  margin-inline: var(--biches-edge);
+  padding-inline: 0;
+}
+
+.biches-directory h2 {
+  margin-bottom: 20px;
+  font-size: clamp(16px, 1.25cqw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.biches-directory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.biches .biches-directory-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.biches .biches-directory-grid .biches-portraits {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+}
+
+.biches .project-footer {
+  margin: clamp(48px, 5cqw, 96px) var(--biches-edge) 0;
+  padding-inline: 0;
+  border-top: 1px solid var(--biches-rule);
+}
+
+@media (width >= 900px) {
+  .biches .biches-cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .biches-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px clamp(40px, 5cqw, 96px);
+    padding-top: clamp(48px, 4.4cqw, 84px);
+  }
+
+  .biches-summary h1,
+  .biches-handle {
+    grid-column: 1 / -1;
+  }
+
+  .biches .biches-lettering {
+    width: clamp(330px, 26cqw, 500px);
+  }
+
+  .biches-presentation,
+  .biches-interventions {
+    margin-top: 16px;
+    font-size: clamp(11px, 0.72cqw, 14px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+  }
+
+  .biches-interventions {
+    gap: 2px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .biches-directory-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .biches .biches-directory-grid img {
+    aspect-ratio: auto;
+  }
+
+  .biches .biches-directory-grid .biches-portraits {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biches-round-button {
+    transition: none;
+  }
+}

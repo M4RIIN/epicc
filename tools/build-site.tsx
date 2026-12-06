@@ -11,6 +11,7 @@ import {
   type VitrineImage,
 } from '../apps/web/app/components/vitrine/media';
 import Amafolia from '../apps/web/app/routes/amafolia';
+import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
 import Home from '../apps/web/app/routes/home';
 import Origin from '../apps/web/app/routes/origin';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
@@ -22,6 +23,7 @@ import {
 } from '../apps/web/app/services/seo';
 import {
   amafolia,
+  clubDesBiches,
   getContactEmail,
   getPublicSiteUrl,
   origin as originProject,
@@ -136,6 +138,15 @@ const troisSoeursVideos = {
     'La vidéo d’interview des Trois Sœurs',
   ),
 };
+const bichenessFilm = await writeAsset(
+  'club-des-biches-bicheness',
+  'mp4',
+  await readFile(join(publicFiles, 'videos/club-des-biches-bicheness.mp4')),
+);
+const clubDesBichesScript = await browserScript(
+  'club-des-biches',
+  'club-des-biches.ts',
+);
 const clientProjects = [
   { metadata: amafolia, content: <Amafolia homePath={homePath} /> },
   {
@@ -146,6 +157,11 @@ const clientProjects = [
   {
     metadata: troisSoeursProject,
     content: <TroisSoeurs homePath={homePath} videos={troisSoeursVideos} />,
+  },
+  {
+    metadata: clubDesBiches,
+    content: <ClubDesBiches homePath={homePath} film={bichenessFilm} />,
+    supplementaryScript: clubDesBichesScript,
   },
 ];
 const [homeCss, projectCss, script, filmScript] = await Promise.all([
@@ -348,13 +364,14 @@ await writeFile(
     ...(baseUrl && { structuredData: homeStructuredData(baseUrl) }),
   }),
 );
-for (const { metadata, content } of clientProjects) {
+for (const { metadata, content, ...pageExtras } of clientProjects) {
   const directory = join(output, metadata.path);
   await mkdir(directory, { recursive: true });
   await writeFile(
     join(directory, 'index.html'),
     renderPage({
       ...metadata,
+      ...pageExtras,
       css: projectCss,
       content,
       ...(baseUrl && {
