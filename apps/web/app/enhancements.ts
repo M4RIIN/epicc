@@ -90,8 +90,8 @@ const paragraphsOf = (selector: string) => [
   ...document.querySelectorAll<HTMLElement>(selector),
 ];
 writeByHand([
-  paragraphsOf('.vitrine-biography-story > p'),
-  ...paragraphsOf('.vitrine-chapters > p').map((paragraph) => [paragraph]),
+  ...paragraphsOf('.vitrine-biography-story > p'),
+  ...paragraphsOf('.vitrine-chapters > p'),
 ]);
 
 const menu = document.querySelector<HTMLDetailsElement>('.vitrine-menu');

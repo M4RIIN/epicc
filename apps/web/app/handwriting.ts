@@ -1,8 +1,7 @@
-function wrapCharacters(root: Node, firstIndex: number) {
-  let index = firstIndex;
+function wrapCharacters(root: Node) {
   for (const node of [...root.childNodes]) {
     if (node.nodeType === Node.ELEMENT_NODE) {
-      index = wrapCharacters(node, index);
+      wrapCharacters(node);
       continue;
     }
     const words = document.createDocumentFragment();
@@ -15,7 +14,6 @@ function wrapCharacters(root: Node, firstIndex: number) {
       word.className = 'vitrine-hand-word';
       for (const character of piece) {
         const ink = document.createElement('span');
-        ink.style.setProperty('--ink-index', String(index++));
         ink.textContent = character;
         word.append(ink);
       }
@@ -23,40 +21,49 @@ function wrapCharacters(root: Node, firstIndex: number) {
     }
     node.replaceWith(words);
   }
-  return index;
 }
 
-export function writeByHand(groups: HTMLElement[][]) {
+function wordsByLine(paragraph: HTMLElement) {
+  const lines = new Map<number, HTMLElement[]>();
+  for (const word of paragraph.querySelectorAll<HTMLElement>(
+    '.vitrine-hand-word',
+  )) {
+    const top = Math.round(word.getBoundingClientRect().top);
+    lines.set(top, [...(lines.get(top) ?? []), word]);
+  }
+  return [...lines.values()];
+}
+
+function numberCharacters(line: HTMLElement[]) {
+  let index = 0;
+  for (const word of line)
+    for (const ink of word.children)
+      (ink as HTMLElement).style.setProperty('--ink-index', String(index++));
+}
+
+export function writeByHand(paragraphs: HTMLElement[]) {
   if (
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
     !('IntersectionObserver' in window)
   )
     return;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        for (const paragraph of groupsByLeader.get(target)!)
-          paragraph.classList.add('vitrine-hand-writing');
-        observer.unobserve(target);
-      }
-    },
-    { threshold: 0.3 },
-  );
-  const groupsByLeader = new Map<Element, HTMLElement[]>();
-  for (const group of groups) {
-    const [leader] = group;
-    if (!leader) continue;
-    const characterCounts = group.map((paragraph) =>
-      wrapCharacters(paragraph, 0),
-    );
-    const step = Math.min(18, 3000 / Math.max(...characterCounts));
-    for (const paragraph of group) {
-      paragraph.style.setProperty('--ink-step', `${step}ms`);
-      paragraph.classList.add('vitrine-hand-ready');
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      for (const word of wordsOfLineLedBy.get(target)!)
+        word.classList.add('vitrine-hand-writing');
+      observer.unobserve(target);
     }
-    groupsByLeader.set(leader, group);
-    observer.observe(leader);
+  });
+  const wordsOfLineLedBy = new Map<Element, HTMLElement[]>();
+  for (const paragraph of paragraphs) {
+    wrapCharacters(paragraph);
+    paragraph.classList.add('vitrine-hand-ready');
+    for (const line of wordsByLine(paragraph)) {
+      numberCharacters(line);
+      wordsOfLineLedBy.set(line[0]!, line);
+      observer.observe(line[0]!);
+    }
   }
 }
