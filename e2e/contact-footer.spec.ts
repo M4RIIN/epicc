@@ -1,4 +1,9 @@
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { instagramProfileUrl } from '../apps/web/app/content/instagram';
+import { downloadLatestPublications } from '../tools/instagram';
 
 const web3FormsEndpoint = 'https://api.web3forms.com/submit';
 
@@ -62,7 +67,7 @@ test('le bloc Instagram et le pied de page mènent aux réseaux sociaux', async 
   await page.goto('/');
   await expect(
     page.getByRole('link', { name: 'Suivez-moi sur Instagram' }),
-  ).toHaveAttribute('href', 'https://instagram.example/epicc');
+  ).toHaveAttribute('href', instagramProfileUrl);
   const publications = page.locator('.vitrine-instagram-feed img');
   await expect(publications).toHaveCount(3);
 
@@ -71,7 +76,7 @@ test('le bloc Instagram et le pied de page mènent aux réseaux sociaux', async 
   });
   for (const [name, href] of [
     ['Facebook', 'https://facebook.example/epicc'],
-    ['Instagram', 'https://instagram.example/epicc'],
+    ['Instagram', instagramProfileUrl],
     ['LinkedIn', 'https://linkedin.example/epicc'],
   ] as const)
     await expect(socialNetworks.getByRole('link', { name })).toHaveAttribute(
@@ -104,3 +109,90 @@ for (const width of [1440, 390, 320]) {
     expect((await sendButton.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 }
+
+test('la vidéo de contact s’affiche en entier au-dessus du titre', async ({
+  page,
+}) => {
+  await page.goto('/#contact');
+  const video = page.locator('.vitrine-contact-film video');
+  await expect(video).toHaveAttribute('src', /contact-epicc-.+\.mp4$/);
+  const { filmBox, titleTop } = await page
+    .locator('#contact')
+    .evaluate((section) => ({
+      filmBox: section
+        .querySelector('.vitrine-contact-film')!
+        .getBoundingClientRect()
+        .toJSON() as DOMRect,
+      titleTop: section.querySelector('h2')!.getBoundingClientRect().top,
+    }));
+  expect(filmBox.bottom).toBeLessThan(titleTop);
+  expect(filmBox.width / filmBox.height).toBeCloseTo(16 / 9, 2);
+});
+
+test('le build garde les trois dernières publications illustrées d’Instagram', async () => {
+  const media = [
+    {
+      id: '1',
+      caption: 'Nouvelle identité pour un bistrot\nSuite du texte',
+      media_type: 'IMAGE',
+      media_url: 'https://cdn.instagram.test/1.jpg',
+      permalink: 'https://www.instagram.com/p/un/',
+    },
+    {
+      id: '2',
+      media_type: 'VIDEO',
+      thumbnail_url: 'https://cdn.instagram.test/2.jpg',
+      permalink: 'https://www.instagram.com/p/deux/',
+    },
+    {
+      id: '3',
+      media_type: 'VIDEO',
+      permalink: 'https://www.instagram.com/p/sans-apercu/',
+    },
+    {
+      id: '4',
+      caption: 'Carrousel',
+      media_type: 'CAROUSEL_ALBUM',
+      media_url: 'https://cdn.instagram.test/4.jpg',
+      permalink: 'https://www.instagram.com/p/quatre/',
+    },
+    {
+      id: '5',
+      media_type: 'IMAGE',
+      media_url: 'https://cdn.instagram.test/5.jpg',
+      permalink: 'https://www.instagram.com/p/cinq/',
+    },
+  ];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const url = new URL(input instanceof Request ? input.url : input);
+    if (url.hostname === 'graph.instagram.com')
+      return Response.json({ data: media });
+    return new Response(`image ${url.pathname}`);
+  };
+  const folder = await mkdtemp(join(tmpdir(), 'instagram-'));
+  try {
+    const publications = await downloadLatestPublications('jeton', folder);
+    expect(publications).toEqual([
+      {
+        file: join(folder, 'instagram-1.jpg'),
+        alt: 'Publication Instagram : Nouvelle identité pour un bistrot',
+        url: 'https://www.instagram.com/p/un/',
+      },
+      {
+        file: join(folder, 'instagram-2.jpg'),
+        alt: 'Publication Instagram d’EPICC',
+        url: 'https://www.instagram.com/p/deux/',
+      },
+      {
+        file: join(folder, 'instagram-4.jpg'),
+        alt: 'Publication Instagram : Carrousel',
+        url: 'https://www.instagram.com/p/quatre/',
+      },
+    ]);
+    expect(await readFile(publications[1]!.file, 'utf8')).toBe('image /2.jpg');
+  } finally {
+    globalThis.fetch = realFetch;
+    await rm(folder, { recursive: true, force: true });
+  }
+});
