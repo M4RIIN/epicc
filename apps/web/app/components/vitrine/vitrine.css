@@ -910,10 +910,6 @@ a.vitrine-instagram-follow:hover {
   width: min(100%, 52.7cqw);
   min-width: 0;
   overflow: hidden;
-  padding: clamp(16px, 1.95cqw, 37px);
-  padding-top: clamp(20px, 1.9cqw, 36px);
-  background: var(--vitrine-ink);
-  color: var(--vitrine-paper);
 }
 .vitrine-instagram-feed h3 {
   margin: 0 0 clamp(14px, 1.6cqw, 30px);
@@ -1276,7 +1272,6 @@ a.vitrine-instagram-follow:hover {
   }
   .vitrine-instagram-feed {
     width: 100%;
-    padding: 14px 9px 9px;
   }
   .vitrine-footer-content {
     grid-template-columns: 1fr;
