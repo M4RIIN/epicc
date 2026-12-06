@@ -18,7 +18,13 @@ const missions = [
   'Réseaux sociaux',
 ] as const;
 
-export default function Amafolia({ homePath }: { homePath: string }) {
+export default function Amafolia({
+  homePath,
+  film,
+}: {
+  homePath: string;
+  film: string;
+}) {
   return (
     <main id="contenu" className="client-project amafolia">
       <article aria-labelledby="amafolia-title">
@@ -154,6 +160,16 @@ export default function Amafolia({ homePath }: { homePath: string }) {
             ))}
           </div>
         </div>
+        <video
+          className="amafolia-film"
+          src={film}
+          aria-label="Vidéo Amafolia"
+          controls
+          loop
+          playsInline
+          preload="metadata"
+          data-autoplay
+        />
         <ClientProjectFooter
           homePath={homePath}
           name={amafolia.name}
