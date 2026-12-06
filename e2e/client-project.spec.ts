@@ -308,3 +308,49 @@ test.describe('fiche Les Trois Sœurs', () => {
     });
   }
 });
+
+test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans débordement', async ({
+  page,
+}) => {
+  await page.goto('/#projets');
+  await page
+    .getByRole('figure', { name: 'Gascons', exact: true })
+    .getByRole('link')
+    .first()
+    .click();
+  await expect(page).toHaveURL('/clients/gascons/');
+  await expect(page).toHaveTitle(
+    'Gascons — Identité visuelle & lancement de marque | EPICC',
+  );
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gascons');
+  await expect(page.getByRole('list', { name: 'Interventions' })).toContainText(
+    'ateliers de positionnement de marque',
+  );
+
+  const video = page.locator('video.gascons-film');
+  await expect(video).toHaveAttribute('src', /gascons-1997-.+\.mp4$/);
+  expect(
+    (await page.request.get((await video.getAttribute('src'))!)).ok(),
+  ).toBe(true);
+
+  for (const width of [1920, 1024, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    const images = page.locator('.gascons img');
+    await expect(images).toHaveCount(21);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
