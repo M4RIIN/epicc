@@ -1332,8 +1332,8 @@ a.vitrine-footer-legal:hover {
     opacity: 0;
   }
   .vitrine-hand-writing > span {
-    animation: vitrine-hand-ink 50ms ease-out both;
-    animation-delay: calc(var(--ink-index) * 5ms);
+    animation: vitrine-hand-ink 70ms ease-out both;
+    animation-delay: calc(var(--ink-index) * 8ms);
   }
   .vitrine-hand-word {
     display: inline-block;
