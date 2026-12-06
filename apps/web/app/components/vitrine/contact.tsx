@@ -42,15 +42,15 @@ export function Contact({ film }: { film: string }) {
       id="contact"
       aria-labelledby="contact-title"
     >
-      <VitrineFilm
-        className="vitrine-contact-film"
-        source={film}
-        file="contact-film-affiche.webp"
-        width={1920}
-        height={1080}
-        alt="Chloé arrive à vélo devant un restaurant, puis l’adresse contact@epiccommunication.fr s’affiche."
-      />
       <div className="vitrine-contact-frame">
+        <VitrineFilm
+          className="vitrine-contact-film"
+          source={film}
+          file="contact-film-affiche.webp"
+          width={1920}
+          height={1080}
+          alt="Chloé arrive à vélo devant un restaurant, puis l’adresse contact@epiccommunication.fr s’affiche."
+        />
         <header className="vitrine-contact-heading">
           <h2 id="contact-title">Contact</h2>
           <Artwork
