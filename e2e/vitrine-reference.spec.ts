@@ -178,8 +178,8 @@ for (const javaScriptEnabled of [false, true]) {
         .evaluateAll((elements) => elements.map(({ id }) => id));
       expect(sections).toEqual([
         '',
-        'a-propos',
         'epicc',
+        'a-propos',
         'prestations',
         'projets',
         'contact',
