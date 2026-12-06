@@ -63,7 +63,7 @@ test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans co
   const font = await page.request.get('/fonts/roboto-mono.woff2');
   expect(font.headers()['content-type']).toBe('font/woff2');
   expect((await font.body()).byteLength).toBeLessThan(120_000);
-  const scripts = page.locator('script[src]');
+  const scripts = page.locator('script[src^="/assets/"]');
   await expect(scripts).toHaveCount(2);
   for (const path of await scripts.evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('src')!),

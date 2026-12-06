@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { isAbsolute, join, parse } from 'node:path';
+import { join, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -30,7 +30,6 @@ import {
   troisSoeurs as troisSoeursProject,
   viandesDesSommets,
 } from '../apps/web/app/site';
-import { latestInstagramPublications } from './instagram';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicFiles = join(root, 'apps/web/public');
@@ -136,9 +135,6 @@ const contactFilm = await writeAsset(
   'mp4',
   await readFile(join(publicFiles, 'videos/contact-epicc.mp4')),
 );
-const instagramPublications = await latestInstagramPublications(
-  join(dist, 'instagram'),
-);
 const troisSoeursVideos = {
   reportage: await writeAsset(
     'trois-soeurs-reportage',
@@ -197,7 +193,6 @@ const home = (
     legalNoticeUrl={legalNoticeUrl}
     socialLinks={socialLinks}
     contactFilm={contactFilm}
-    instagramPublications={instagramPublications}
   />
 );
 const icon = await writeAsset(
@@ -231,20 +226,15 @@ renderToStaticMarkup(
   </VitrineMedia>,
 );
 
-function sourcePathOf(file: string) {
-  if (isAbsolute(file)) return file;
-  return join(
-    publicFiles,
-    'images',
-    file.includes('/') ? file : `vitrine/${file}`,
-  );
-}
-
 async function optimizeImage(
   file: string,
   displayWidth: number,
 ): Promise<VitrineImage> {
-  const source = sourcePathOf(file);
+  const source = join(
+    publicFiles,
+    'images',
+    file.includes('/') ? file : `vitrine/${file}`,
+  );
   const name = parse(file).name.toLowerCase();
   if (file.endsWith('.svg')) {
     return { image: await writeAsset(name, 'svg', await readFile(source)) };

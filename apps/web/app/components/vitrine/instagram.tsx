@@ -1,14 +1,9 @@
 import {
+  elfsightInstagramFeed,
   instagramProfileUrl,
-  type InstagramPublication,
 } from '../../content/instagram';
-import { Artwork } from './artwork';
 
-export function Instagram({
-  publications,
-}: {
-  publications: InstagramPublication[];
-}) {
+export function Instagram() {
   return (
     <section
       className="vitrine-instagram"
@@ -22,21 +17,11 @@ export function Instagram({
       </h2>
       <div className="vitrine-instagram-feed">
         <h3>Dernières publications</h3>
-        <ul>
-          {publications.map(({ file, alt, url }) => (
-            <li key={file}>
-              <a href={url}>
-                <Artwork
-                  file={file}
-                  width={228}
-                  height={228}
-                  sizes="(max-width: 900px) 28vw, 228px"
-                  alt={alt}
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <script src={elfsightInstagramFeed.platformScript} async />
+        <div
+          className={elfsightInstagramFeed.appClassName}
+          data-elfsight-app-lazy=""
+        />
       </div>
     </section>
   );

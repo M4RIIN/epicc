@@ -1,9 +1,8 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { instagramProfileUrl } from '../apps/web/app/content/instagram';
-import { downloadLatestPublications } from '../tools/instagram';
+import {
+  elfsightInstagramFeed,
+  instagramProfileUrl,
+} from '../apps/web/app/content/instagram';
 
 const web3FormsEndpoint = 'https://api.web3forms.com/submit';
 
@@ -61,15 +60,20 @@ test('le formulaire garde la saisie et prévient quand l’envoi échoue', async
   await expect(page.getByLabel('Nom', { exact: true })).toHaveValue('Dupont');
 });
 
-test('le bloc Instagram et le pied de page mènent aux réseaux sociaux', async ({
+test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux réseaux sociaux', async ({
   page,
 }) => {
   await page.goto('/');
   await expect(
     page.getByRole('link', { name: 'Suivez-moi sur Instagram' }),
   ).toHaveAttribute('href', instagramProfileUrl);
-  const publications = page.locator('.vitrine-instagram-feed img');
-  await expect(publications).toHaveCount(3);
+  const feed = page.locator('.vitrine-instagram-feed');
+  await expect(
+    page.locator(`script[src="${elfsightInstagramFeed.platformScript}"]`),
+  ).toHaveCount(1);
+  await expect(
+    feed.locator(`.${elfsightInstagramFeed.appClassName}`),
+  ).toHaveAttribute('data-elfsight-app-lazy', '');
 
   const socialNetworks = page.getByRole('navigation', {
     name: 'Réseaux sociaux',
@@ -138,74 +142,6 @@ test('la vidéo de contact s’affiche en bandeau dans l’encart, au-dessus du 
   expect(filmBox.left).toBeCloseTo(formBox.left, 0);
   expect(filmBox.width).toBeCloseTo(formBox.width, 0);
   expect(filmBox.width / filmBox.height).toBeCloseTo(521 / 121, 1);
-});
-
-test('le build garde les trois dernières publications illustrées d’Instagram', async () => {
-  const media = [
-    {
-      id: '1',
-      caption: 'Nouvelle identité pour un bistrot\nSuite du texte',
-      media_type: 'IMAGE',
-      media_url: 'https://cdn.instagram.test/1.jpg',
-      permalink: 'https://www.instagram.com/p/un/',
-    },
-    {
-      id: '2',
-      media_type: 'VIDEO',
-      thumbnail_url: 'https://cdn.instagram.test/2.jpg',
-      permalink: 'https://www.instagram.com/p/deux/',
-    },
-    {
-      id: '3',
-      media_type: 'VIDEO',
-      permalink: 'https://www.instagram.com/p/sans-apercu/',
-    },
-    {
-      id: '4',
-      caption: 'Carrousel',
-      media_type: 'CAROUSEL_ALBUM',
-      media_url: 'https://cdn.instagram.test/4.jpg',
-      permalink: 'https://www.instagram.com/p/quatre/',
-    },
-    {
-      id: '5',
-      media_type: 'IMAGE',
-      media_url: 'https://cdn.instagram.test/5.jpg',
-      permalink: 'https://www.instagram.com/p/cinq/',
-    },
-  ];
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async (input) => {
-    const url = new URL(input instanceof Request ? input.url : input);
-    if (url.hostname === 'graph.instagram.com')
-      return Response.json({ data: media });
-    return new Response(`image ${url.pathname}`);
-  };
-  const folder = await mkdtemp(join(tmpdir(), 'instagram-'));
-  try {
-    const publications = await downloadLatestPublications('jeton', folder);
-    expect(publications).toEqual([
-      {
-        file: join(folder, 'instagram-1.jpg'),
-        alt: 'Publication Instagram : Nouvelle identité pour un bistrot',
-        url: 'https://www.instagram.com/p/un/',
-      },
-      {
-        file: join(folder, 'instagram-2.jpg'),
-        alt: 'Publication Instagram d’EPICC',
-        url: 'https://www.instagram.com/p/deux/',
-      },
-      {
-        file: join(folder, 'instagram-4.jpg'),
-        alt: 'Publication Instagram : Carrousel',
-        url: 'https://www.instagram.com/p/quatre/',
-      },
-    ]);
-    expect(await readFile(publications[1]!.file, 'utf8')).toBe('image /2.jpg');
-  } finally {
-    globalThis.fetch = realFetch;
-    await rm(folder, { recursive: true, force: true });
-  }
 });
 
 test('le formulaire présente ses champs dans l’ordre de la maquette', async ({
