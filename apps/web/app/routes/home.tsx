@@ -1,7 +1,6 @@
 import { Opening } from '../components/vitrine/opening';
 import { Services } from '../components/vitrine/services';
 import { Biography } from '../components/vitrine/biography';
-import { Discovery } from '../components/vitrine/discovery';
 import { Manifesto } from '../components/vitrine/manifesto';
 import { Projects } from '../components/vitrine/projects';
 import { Contact } from '../components/vitrine/contact';
@@ -30,7 +29,6 @@ export default function Home({
         </h1>
         <Opening film={films.signature} mobileFilm={films.signatureMobile} />
         <Biography />
-        <Discovery film={films.portrait} />
         <Manifesto />
         <Services />
         <Projects basePath={basePath} />

@@ -179,7 +179,6 @@ for (const javaScriptEnabled of [false, true]) {
       expect(sections).toEqual([
         '',
         'a-propos',
-        '',
         'epicc',
         'prestations',
         'projets',
@@ -187,7 +186,7 @@ for (const javaScriptEnabled of [false, true]) {
       ]);
       await expect(
         page.getByText('Découvrez Épicc, mon univers et mes clients'),
-      ).toBeVisible();
+      ).toHaveCount(0);
       await expect(page.getByText('Benchmark et audit')).toBeVisible();
       await expect(
         page.getByText(/vidéo 1, des signatures|animation aussi ici/i),
