@@ -158,14 +158,31 @@ export default function Gascons({
             </li>
           ))}
         </ul>
-        <Artwork
-          className="gascons-logo"
-          file="gascons/gascons-logo.webp"
-          width={656}
-          height={406}
-          sizes="(width < 700px) 80vw, 34vw"
-          alt="Logo Gascons, depuis 1997"
-        />
+        <div className="gascons-brand">
+          <section
+            className="gascons-breed"
+            aria-label="Faire connaître la race gasconne"
+          >
+            <p>
+              Un des enjeux en parallèle : faire connaître la race gasconne des
+              Pyrénées.
+            </p>
+            <p>
+              Nous avons d’abord conçu une capsule de vidéos qui ont été
+              présentées au Salon de l’agriculture en 2026. L’enjeu : faire
+              connaître la race, sensibiliser au pastoralisme et aux enjeux de
+              la consommation de viande.
+            </p>
+          </section>
+          <Artwork
+            className="gascons-logo"
+            file="gascons/gascons-logo.webp"
+            width={656}
+            height={406}
+            sizes="(width < 700px) 80vw, 34vw"
+            alt="Logo Gascons, depuis 1997"
+          />
+        </div>
         <section
           className="gascons-applications"
           aria-label="Déclinaisons du logo"
