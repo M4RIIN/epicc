@@ -277,6 +277,7 @@ body:has(.vitrine) {
     background: transparent;
     color: inherit;
     overflow: visible;
+    cursor: pointer;
     container-type: inline-size;
   }
   .vitrine-service-tooltip::backdrop {
