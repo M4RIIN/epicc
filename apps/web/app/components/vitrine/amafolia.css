@@ -96,12 +96,12 @@
 
 .amafolia-film {
   display: block;
-  width: min(72cqw, 80svh * 16 / 9);
-  max-height: 80svh;
+  width: min(72cqw, 80svh * 9 / 16);
+  aspect-ratio: 9 / 16;
   height: auto;
   margin: 4cqw auto 8cqw;
   background: #0b0b0b;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 @media (width >= 1200px) {
