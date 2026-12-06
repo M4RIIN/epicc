@@ -160,8 +160,18 @@ const clubDesBichesScript = await browserScript(
   'club-des-biches',
   'club-des-biches.ts',
 );
+const amafoliaFilm = await writeAsset(
+  'amafolia-video',
+  'mp4',
+  await readFile(join(publicFiles, 'videos/amafolia-video.mp4')),
+);
+const amafoliaScript = await browserScript('amafolia', 'amafolia.ts');
 const clientProjects = [
-  { metadata: amafolia, content: <Amafolia homePath={homePath} /> },
+  {
+    metadata: amafolia,
+    content: <Amafolia homePath={homePath} film={amafoliaFilm} />,
+    supplementaryScript: amafoliaScript,
+  },
   {
     metadata: viandesDesSommets,
     content: <ViandesDesSommets homePath={homePath} />,

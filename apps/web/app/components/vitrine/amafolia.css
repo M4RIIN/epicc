@@ -94,6 +94,13 @@
   }
 }
 
+.amafolia-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0b0b;
+}
+
 @media (width >= 1200px) {
   .amafolia-intro,
   .amafolia-applications {
