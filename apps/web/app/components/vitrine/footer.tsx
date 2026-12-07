@@ -30,6 +30,10 @@ export function Footer({
             sizes="(max-width: 900px) 120px, 80px"
           />
         </a>
+        <div className="vitrine-footer-credits">
+          <OptionalLink href={legalNoticeUrl}>Mentions légales</OptionalLink>
+          <p>Site par @Nicolas Marin</p>
+        </div>
         <nav className="vitrine-footer-social" aria-label="Réseaux sociaux">
           <ul>
             {networks.map(({ name, url }) => (
@@ -39,10 +43,6 @@ export function Footer({
             ))}
           </ul>
         </nav>
-        <div className="vitrine-footer-credits">
-          <OptionalLink href={legalNoticeUrl}>Mentions légales</OptionalLink>
-          <p>Site par @Nicolas Marin</p>
-        </div>
       </div>
     </footer>
   );
