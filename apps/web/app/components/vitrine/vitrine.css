@@ -1116,7 +1116,7 @@ a.vitrine-instagram-follow:hover {
   }
   .vitrine-biography {
     width: auto;
-    margin: calc(var(--vitrine-section-gap) * 1.5) 10% 0;
+    margin: calc(var(--vitrine-section-gap) * 1.75) 10% 0;
   }
   .vitrine-biography-signature {
     position: static;
