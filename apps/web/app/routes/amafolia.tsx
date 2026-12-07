@@ -4,11 +4,11 @@ import { ClientProjectNav } from '../components/vitrine/client-project-nav';
 import { amafolia } from '../site';
 
 const tablierPhotos = [
-  ['6', 184, 'Crème et zeste servis dans une coupe en argent'],
+  ['6', 506, 'Crème et zeste servis dans une coupe en argent'],
   ['4', 506, 'Menu Amafolia posé sur une table en marbre'],
   ['5', 506, 'Pâtes et burger sur une table en marbre'],
   ['3', 506, 'Burrata aux tomates confites et basilic'],
-  ['7', 378, 'Plat italien dressé sur du marbre'],
+  ['7', 506, 'Plat italien dressé sur du marbre'],
 ] as const;
 
 const missions = [
