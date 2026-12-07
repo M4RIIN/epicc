@@ -12,7 +12,7 @@ import {
 } from '../apps/web/app/components/vitrine/media';
 import Amafolia from '../apps/web/app/routes/amafolia';
 import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
-import Gascons from '../apps/web/app/routes/gascons';
+import Gascons, { type GasconsCapsules } from '../apps/web/app/routes/gascons';
 import Home from '../apps/web/app/routes/home';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
 import Origin from '../apps/web/app/routes/origin';
@@ -58,6 +58,14 @@ async function writeAsset(
   const path = `/assets/${name}-${hash}.${extension}`;
   await writeFile(join(output, path), content);
   return basePath + path;
+}
+
+async function bundledVideo(name: string) {
+  return writeAsset(
+    name,
+    'mp4',
+    await readFile(join(publicFiles, `videos/${name}.mp4`)),
+  );
 }
 
 async function stylesheet(name: string, specific: string) {
@@ -166,11 +174,12 @@ const amafoliaFilm = await writeAsset(
   'mp4',
   await readFile(join(publicFiles, 'videos/amafolia-video.mp4')),
 );
-const gasconsFilm = await writeAsset(
-  'gascons-1997',
-  'mp4',
-  await readFile(join(publicFiles, 'videos/gascons-1997.mp4')),
-);
+const gasconsFilm = await bundledVideo('gascons-1997');
+const gasconsCapsules: GasconsCapsules = {
+  quentin: await bundledVideo('gascons-quentin'),
+  nicolas: await bundledVideo('gascons-nicolas'),
+  daniel: await bundledVideo('gascons-daniel'),
+};
 const clientFilmsScript = await browserScript(
   'films-clients',
   'client-films.ts',
@@ -183,7 +192,13 @@ const clientProjects = [
   },
   {
     metadata: gascons,
-    content: <Gascons homePath={homePath} film={gasconsFilm} />,
+    content: (
+      <Gascons
+        homePath={homePath}
+        film={gasconsFilm}
+        capsules={gasconsCapsules}
+      />
+    ),
     supplementaryScript: clientFilmsScript,
   },
   {

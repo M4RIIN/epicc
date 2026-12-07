@@ -27,6 +27,16 @@ const applicationRows = [
   ],
 ] as const;
 
+const capsuleGroupIsDuplicate = [false, true, true] as const;
+
+export type GasconsCapsules = Record<'quentin' | 'nicolas' | 'daniel', string>;
+
+const capsuleSpeakers = [
+  ['quentin', 'Capsule vidéo de Quentin sur le bœuf gascon'],
+  ['nicolas', 'Capsule vidéo de Nicolas sur le pastoralisme'],
+  ['daniel', 'Capsule vidéo de Daniel sur l’élevage gascon'],
+] as const;
+
 const palette = [
   ['Violet profond', '#2d1f53'],
   ['Lavande', '#bba5cb'],
@@ -75,12 +85,43 @@ function ApplicationRow({
   );
 }
 
+function CapsuleCarousel({ capsules }: { capsules: GasconsCapsules }) {
+  return (
+    <div className="gascons-capsules">
+      <div className="gascons-capsules-track">
+        {capsuleGroupIsDuplicate.map((duplicate, index) => (
+          <div
+            className="gascons-capsules-group"
+            key={index}
+            aria-hidden={duplicate || undefined}
+          >
+            {capsuleSpeakers.map(([speaker, label]) => (
+              <video
+                key={speaker}
+                src={capsules[speaker]}
+                aria-label={duplicate ? undefined : label}
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                data-autoplay
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Gascons({
   homePath,
   film,
+  capsules,
 }: {
   homePath: string;
   film: string;
+  capsules: GasconsCapsules;
 }) {
   return (
     <main id="contenu" className="client-project gascons">
@@ -174,6 +215,7 @@ export default function Gascons({
               la consommation de viande.
             </p>
           </section>
+          <CapsuleCarousel capsules={capsules} />
           <Artwork
             className="gascons-logo"
             file="gascons/gascons-logo.webp"
