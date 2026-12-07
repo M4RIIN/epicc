@@ -4,15 +4,24 @@ import { offers } from '../../content/offers';
 
 const detailReferenceWidth = 1500;
 
+const togglesPerRow = 2;
+
+const offerRows = Array.from(
+  { length: offers.length / togglesPerRow },
+  (_, row) => offers.slice(row * togglesPerRow, (row + 1) * togglesPerRow),
+);
+
 type OfferDetail = (typeof offers)[number]['detail'];
 
 function ServiceDetail({
   slug,
   name,
+  description,
   detail,
 }: {
   slug: string;
   name: string;
+  description: string;
   detail: OfferDetail;
 }) {
   return (
@@ -47,6 +56,7 @@ function ServiceDetail({
           ))}
         </ul>
       </div>
+      <p className="vitrine-service-description">{description}</p>
     </div>
   );
 }
@@ -59,45 +69,44 @@ export function Services() {
       aria-labelledby="services-title"
     >
       <h2 id="services-title">Les expertises</h2>
-      <dl>
-        {offers.map(({ slug, name, description, lettering, specialties }) => (
-          <div className="vitrine-service" key={slug} data-offer={slug}>
-            <dt
-              style={
-                {
-                  '--lettering-width': `${lettering.width / 19.2}cqw`,
-                } as CSSProperties
-              }
-            >
-              <span className="vitrine-service-name vitrine-sr-only">
-                {name}
-              </span>
-              <Artwork
-                className="vitrine-service-lettering"
-                file={`expertise-${lettering.file}.webp`}
-                width={lettering.width}
-                height={lettering.height}
-              />
-            </dt>
-            <dd className="vitrine-service-description">{description}</dd>
-            <dd className="vitrine-service-specialties">
-              <button
-                type="button"
-                className="vitrine-service-toggle"
-                aria-expanded="false"
-                aria-controls={`expertise-${slug}`}
-                aria-label={`Détail : ${name}`}
-              >
-                {specialties.map((specialty) => (
-                  <span key={specialty}>{specialty}</span>
-                ))}
-              </button>
-            </dd>
-          </div>
+      <div className="vitrine-service-picker">
+        {offers.map(({ slug, lettering }) => (
+          <Artwork
+            key={slug}
+            className="vitrine-service-backdrop"
+            file={`expertise-${lettering.file}.webp`}
+            width={lettering.width}
+            height={lettering.height}
+            alt=""
+          />
         ))}
-      </dl>
-      {offers.map(({ slug, name, detail }) => (
-        <ServiceDetail key={slug} slug={slug} name={name} detail={detail} />
+        <div className="vitrine-service-toggles">
+          {offerRows.map((row, rowIndex) => (
+            <div className="vitrine-service-toggles-row" key={rowIndex}>
+              {row.map(({ slug, name }) => (
+                <button
+                  key={slug}
+                  type="button"
+                  className="vitrine-service-toggle"
+                  aria-expanded="false"
+                  aria-controls={`expertise-${slug}`}
+                  aria-label={`Détail : ${name}`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      {offers.map(({ slug, name, description, detail }) => (
+        <ServiceDetail
+          key={slug}
+          slug={slug}
+          name={name}
+          description={description}
+          detail={detail}
+        />
       ))}
     </section>
   );
