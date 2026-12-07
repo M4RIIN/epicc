@@ -5,8 +5,6 @@ export const legalNoticeTitle = 'Mentions légales | EPICC';
 export const legalNoticeDescription =
   'Mentions légales du site EPICC : éditeur, hébergement, propriété intellectuelle, données personnelles et contact.';
 
-const toBeCompleted = 'Information à compléter par l’éditrice du site.';
-
 export type LegalSection = {
   title: string;
   paragraphs: readonly string[];
@@ -17,7 +15,9 @@ export const legalSections: readonly LegalSection[] = [
     title: 'Éditeur du site',
     paragraphs: [
       'Le site epiccommunication.fr est édité par EPICC, activité de communication et d’identité visuelle de Chloé Catala, basée à Toulouse.',
-      `Forme juridique, numéro SIRET et adresse du siège : ${toBeCompleted}`,
+      'Siège : 6 rue Saint-Paul, 31500 Toulouse.',
+      'SIREN : 106 682 982. SIRET : 106 682 982 00017.',
+      'Activité principale (APE) : conseil en relations publiques et communication.',
       'Directrice de la publication : Chloé Catala.',
     ],
   },
@@ -27,7 +27,9 @@ export const legalSections: readonly LegalSection[] = [
   },
   {
     title: 'Hébergement',
-    paragraphs: [`Nom et adresse de l’hébergeur : ${toBeCompleted}`],
+    paragraphs: [
+      'Le site est hébergé par IONOS SARL, 7 place de la Gare, 57200 Sarreguemines, France.',
+    ],
   },
   {
     title: 'Propriété intellectuelle',
