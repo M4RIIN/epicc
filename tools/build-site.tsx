@@ -184,6 +184,7 @@ const clientFilmsScript = await browserScript(
   'films-clients',
   'client-films.ts',
 );
+const gasconsScript = await browserScript('gascons', 'gascons.ts');
 const clientProjects = [
   {
     metadata: amafolia,
@@ -199,7 +200,7 @@ const clientProjects = [
         capsules={gasconsCapsules}
       />
     ),
-    supplementaryScript: clientFilmsScript,
+    supplementaryScript: gasconsScript,
   },
   {
     metadata: viandesDesSommets,

@@ -105,6 +105,25 @@
   padding-right: var(--gascons-capsule-gap);
 }
 
+.gascons-capsules:hover .gascons-capsules-track,
+.gascons-capsules:focus-within .gascons-capsules-track {
+  animation-play-state: paused;
+}
+
+.gascons-capsule {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: clip;
+  cursor: zoom-in;
+}
+
+.gascons-capsule:focus-visible {
+  outline: 3px solid #bba5cb;
+  outline-offset: -3px;
+}
+
 .gascons-capsules video {
   display: block;
   width: var(--gascons-capsule-width);
@@ -112,6 +131,53 @@
   height: auto;
   object-fit: cover;
   background: #2d1f53;
+  transition: transform 0.4s ease;
+}
+
+.gascons-capsule:hover video {
+  transform: scale(1.03);
+}
+
+.gascons-capsule-viewer {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #000;
+  overflow: visible;
+}
+
+.gascons-capsule-viewer::backdrop {
+  background: rgb(0 0 0 / 0.88);
+}
+
+.gascons-capsule-viewer video {
+  display: block;
+  width: min(92vw, calc(80vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.gascons-capsule-close {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  min-height: 44px;
+  padding: 0 0 0 16px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font:
+    700 14px / 1 'Roboto Mono',
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gascons-capsule-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 @keyframes gascons-capsules-scroll {
@@ -127,6 +193,10 @@
 
   .gascons-capsules-track {
     animation: none;
+  }
+
+  .gascons-capsule:hover video {
+    transform: none;
   }
 }
 

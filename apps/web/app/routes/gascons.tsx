@@ -95,22 +95,49 @@ function CapsuleCarousel({ capsules }: { capsules: GasconsCapsules }) {
             key={index}
             aria-hidden={duplicate || undefined}
           >
-            {capsuleSpeakers.map(([speaker, label]) => (
-              <video
+            {capsuleSpeakers.map(([speaker, title]) => (
+              <button
                 key={speaker}
-                src={capsules[speaker]}
-                aria-label={duplicate ? undefined : label}
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                data-autoplay
-              />
+                type="button"
+                className="gascons-capsule"
+                aria-label={`Regarder en grand avec le son : ${title}`}
+                tabIndex={duplicate ? -1 : undefined}
+                data-capsule={capsules[speaker]}
+                data-capsule-title={title}
+              >
+                <video
+                  src={capsules[speaker]}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  data-autoplay
+                />
+              </button>
             ))}
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+function CapsuleViewer() {
+  return (
+    <dialog
+      className="gascons-capsule-viewer"
+      aria-label="Capsule vidéo"
+      data-capsule-viewer
+    >
+      <button
+        type="button"
+        className="gascons-capsule-close"
+        data-capsule-close
+      >
+        Fermer
+      </button>
+      <video controls playsInline />
+    </dialog>
   );
 }
 
@@ -216,6 +243,7 @@ export default function Gascons({
             </p>
           </section>
           <CapsuleCarousel capsules={capsules} />
+          <CapsuleViewer />
           <Artwork
             className="gascons-logo"
             file="gascons/gascons-logo.webp"
