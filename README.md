@@ -18,7 +18,7 @@ Le build copie `apps/web/public/.htaccess` dans `dist/site`. Ce fichier redirige
 
 ## GitHub Pages
 
-Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site` après les vérifications, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication à l’adresse fournie par GitHub Pages, par défaut <https://m4riin.github.io/epicc/>. Les variables Actions `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` complètent les liens du pied de page.
+Dans les paramètres du dépôt, sélectionnez **Pages → Build and deployment → Source → GitHub Actions**. Le workflow génère `dist/site` après les vérifications, y compris sur les pull requests. Un push sur `main` déclenche ensuite la publication à l’adresse fournie par GitHub Pages, par défaut <https://m4riin.github.io/epicc/>. Si le domaine `epiccommunication.fr` pointe vers GitHub Pages (redirection ou domaine personnalisé), définissez la variable Actions `PUBLIC_SITE_URL` à `https://epiccommunication.fr/` : sans elle, le build utilise `https://m4riin.github.io/epicc/` et les assets sont cherchés sous `/epicc/assets/`, introuvables sur le domaine. Les variables Actions `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` complètent les liens du pied de page.
 
 Chaque push sur `main` génère aussi l’artefact **`site`** (dossier `dist/site`, site statique seul, conservé 90 jours), à télécharger depuis l’onglet Actions du run pour un déploiement manuel. Pour y fixer l’adresse publique du site, définissez la variable Actions `PUBLIC_SITE_URL`.
 
