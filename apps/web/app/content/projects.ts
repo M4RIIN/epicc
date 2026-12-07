@@ -341,7 +341,7 @@ export const projects: Project[] = [
     height: 541,
     caption: {
       lettering: 'fitness-lettrage.webp',
-      width: 340,
+      width: 142,
       height: 68,
       service: 'Lancement de marque',
       date: 'Décembre 2025',
