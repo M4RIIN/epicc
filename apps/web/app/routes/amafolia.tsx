@@ -131,6 +131,13 @@ export default function Amafolia({
           height={274}
           alt="Brasserie Italienne"
         />
+        <Artwork
+          file="amafolia/amafolia-couleurs.svg"
+          width={1920}
+          height={673}
+          sizes="100vw"
+          alt="Déclinaisons du lettrage Amafolia en bleu, crème, brun, vert et noir"
+        />
         <video
           className="amafolia-film"
           src={film}
@@ -140,13 +147,6 @@ export default function Amafolia({
           playsInline
           preload="metadata"
           data-autoplay
-        />
-        <Artwork
-          file="amafolia/amafolia-couleurs.svg"
-          width={1920}
-          height={673}
-          sizes="100vw"
-          alt="Déclinaisons du lettrage Amafolia en bleu, crème, brun, vert et noir"
         />
         <div className="amafolia-photo-window">
           <div className="amafolia-photo-track">
