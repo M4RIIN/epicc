@@ -1118,16 +1118,19 @@ a.vitrine-instagram-follow:hover {
   }
   .vitrine-service-toggles {
     position: static;
+    display: grid;
+    grid-auto-rows: 1fr;
     gap: 10px;
   }
   .vitrine-service-toggles-row {
-    flex-direction: column;
-    margin: 0;
-    gap: 10px;
+    display: contents;
   }
   .vitrine-service-toggle {
+    display: grid;
+    place-items: center;
     min-height: 44px;
     margin: 0;
+    text-align: center;
     padding: 10px 14px;
     font-size: var(--vitrine-copy);
     white-space: normal;
