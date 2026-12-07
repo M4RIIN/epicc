@@ -131,6 +131,16 @@ export default function Amafolia({
           height={274}
           alt="Brasserie Italienne"
         />
+        <video
+          className="amafolia-film"
+          src={film}
+          aria-label="Vidéo Amafolia"
+          controls
+          loop
+          playsInline
+          preload="metadata"
+          data-autoplay
+        />
         <Artwork
           file="amafolia/amafolia-couleurs.svg"
           width={1920}
@@ -160,16 +170,6 @@ export default function Amafolia({
             ))}
           </div>
         </div>
-        <video
-          className="amafolia-film"
-          src={film}
-          aria-label="Vidéo Amafolia"
-          controls
-          loop
-          playsInline
-          preload="metadata"
-          data-autoplay
-        />
         <ClientProjectFooter
           homePath={homePath}
           name={amafolia.name}
