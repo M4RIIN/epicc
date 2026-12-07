@@ -11,7 +11,7 @@ import type { SocialLinks } from '../content/social';
 export default function Home({
   basePath,
   films,
-  legalNoticeUrl,
+  legalNoticePath,
   socialLinks,
   contactFilm,
 }: {
@@ -21,7 +21,7 @@ export default function Home({
     signatureMobile: string | undefined;
     portrait: string | undefined;
   };
-  legalNoticeUrl: string | undefined;
+  legalNoticePath: string;
   socialLinks: SocialLinks;
   contactFilm: string;
 }) {
@@ -39,7 +39,7 @@ export default function Home({
         <Contact film={contactFilm} />
         <Instagram />
       </main>
-      <Footer legalNoticeUrl={legalNoticeUrl} socialLinks={socialLinks} />
+      <Footer legalNoticePath={legalNoticePath} socialLinks={socialLinks} />
     </div>
   );
 }

@@ -4,10 +4,10 @@ import { Artwork } from './artwork';
 import { OptionalLink } from './optional-link';
 
 export function Footer({
-  legalNoticeUrl,
+  legalNoticePath,
   socialLinks,
 }: {
-  legalNoticeUrl: string | undefined;
+  legalNoticePath: string;
   socialLinks: SocialLinks;
 }) {
   const networks = [
@@ -40,7 +40,7 @@ export function Footer({
           </ul>
         </nav>
         <div className="vitrine-footer-credits">
-          <OptionalLink href={legalNoticeUrl}>Mentions légales</OptionalLink>
+          <a href={legalNoticePath}>Mentions légales</a>
           <p>Site par @Nicolas Marin</p>
         </div>
       </div>

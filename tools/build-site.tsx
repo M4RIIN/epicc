@@ -15,9 +15,15 @@ import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
 import Gascons, { type GasconsCapsules } from '../apps/web/app/routes/gascons';
 import Home from '../apps/web/app/routes/home';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
+import LegalNotice from '../apps/web/app/routes/legal-notice';
 import Origin from '../apps/web/app/routes/origin';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
+import {
+  legalNoticeDescription,
+  legalNoticePath,
+  legalNoticeTitle,
+} from '../apps/web/app/content/legal-notice';
 import {
   homeDescription,
   homeStructuredData,
@@ -127,10 +133,6 @@ const films = {
     'Les vidéos de la vitrine',
   ),
 };
-const legalNoticeUrl = publicHttpsUrl(
-  process.env.VITRINE_LEGAL_NOTICE_URL,
-  'La page des mentions légales',
-);
 const socialLinks = {
   facebook:
     publicHttpsUrl(process.env.VITRINE_FACEBOOK_URL, 'La page Facebook') ??
@@ -217,20 +219,22 @@ const clientProjects = [
     supplementaryScript: clubDesBichesScript,
   },
 ];
-const [homeCss, projectCss, script, filmScript] = await Promise.all([
-  stylesheet('accueil', 'vitrine'),
-  stylesheet('projet', 'client-project'),
-  browserScript('vitrine', 'enhancements.ts'),
-  films.signature || films.portrait
-    ? browserScript('films', 'vitrine-films.ts')
-    : undefined,
-]);
+const [homeCss, projectCss, legalNoticeCss, script, filmScript] =
+  await Promise.all([
+    stylesheet('accueil', 'vitrine'),
+    stylesheet('projet', 'client-project'),
+    stylesheet('mentions-legales', 'legal-notice'),
+    browserScript('vitrine', 'enhancements.ts'),
+    films.signature || films.portrait
+      ? browserScript('films', 'vitrine-films.ts')
+      : undefined,
+  ]);
 
 const home = (
   <Home
     basePath={basePath}
     films={films}
-    legalNoticeUrl={legalNoticeUrl}
+    legalNoticePath={basePath + legalNoticePath}
     socialLinks={socialLinks}
     contactFilm={contactFilm}
   />
@@ -438,6 +442,18 @@ for (const { metadata, content, ...pageExtras } of clientProjects) {
     }),
   );
 }
+const legalNoticeDirectory = join(output, legalNoticePath);
+await mkdir(legalNoticeDirectory, { recursive: true });
+await writeFile(
+  join(legalNoticeDirectory, 'index.html'),
+  renderPage({
+    path: legalNoticePath,
+    title: legalNoticeTitle,
+    description: legalNoticeDescription,
+    css: legalNoticeCss,
+    content: <LegalNotice homePath={homePath} />,
+  }),
+);
 await writeFile(
   join(output, '404.html'),
   renderPage({
@@ -459,7 +475,11 @@ await writeFile(
   `User-agent: *\nAllow: /\n${baseUrl ? `Sitemap: ${baseUrl}/sitemap.xml\n` : ''}`,
 );
 if (baseUrl) {
-  const paths = ['/', ...clientProjects.map(({ metadata }) => metadata.path)];
+  const paths = [
+    '/',
+    ...clientProjects.map(({ metadata }) => metadata.path),
+    legalNoticePath,
+  ];
   const urls = paths
     .map((path) => `<url><loc>${baseUrl}${path}</loc></url>`)
     .join('');

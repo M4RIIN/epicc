@@ -4,7 +4,6 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 ARG PUBLIC_SITE_URL
-ARG VITRINE_LEGAL_NOTICE_URL
 ARG VITRINE_FACEBOOK_URL
 ARG VITRINE_LINKEDIN_URL
 RUN npm run build

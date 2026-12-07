@@ -10,6 +10,7 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
     'clients',
     'fonts',
     'index.html',
+    'mentions-legales',
     'robots.txt',
     'sitemap.xml',
   ]);
@@ -20,6 +21,7 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
     '/clients/viandes-des-sommets/',
     '/clients/origin/',
     '/clients/les-trois-soeurs/',
+    '/mentions-legales/',
   ]) {
     const response = await request.get(route);
     expect(response.ok()).toBe(true);
@@ -86,6 +88,7 @@ test('le logo accompagne le pointeur sur l’accueil et sur les fiches', async (
     '/clients/viandes-des-sommets/',
     '/clients/origin/',
     '/clients/les-trois-soeurs/',
+    '/mentions-legales/',
   ]) {
     await page.goto(path);
     const logo = page.locator('.epicc-pointer-logo');
