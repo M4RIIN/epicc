@@ -337,6 +337,23 @@ test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans déb
     (await page.request.get((await video.getAttribute('src'))!)).ok(),
   ).toBe(true);
 
+  const capsules = page.locator('.gascons-capsules video:not([aria-hidden] *)');
+  await expect(capsules).toHaveCount(3);
+  for (const [index, speaker] of ['quentin', 'nicolas', 'daniel'].entries()) {
+    const capsule = capsules.nth(index);
+    await expect(capsule).toHaveAttribute(
+      'src',
+      new RegExp(`gascons-${speaker}-.+\\.mp4$`),
+    );
+    await expect(capsule).not.toHaveAttribute('controls');
+  }
+  const capsuleHeights = await page
+    .locator('.gascons-capsules video')
+    .evaluateAll((videos) =>
+      videos.map((video) => video.getBoundingClientRect().height),
+    );
+  expect(new Set(capsuleHeights).size).toBe(1);
+
   for (const width of [1920, 1024, 375]) {
     await page.setViewportSize({ width, height: 900 });
     const images = page.locator('.gascons img');
