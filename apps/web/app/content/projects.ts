@@ -136,7 +136,7 @@ export const projects: Project[] = [
     page: clubDesBiches,
     caption: {
       lettering: 'club-des-biches-lettrage.webp',
-      width: 202,
+      width: 330,
       height: 97,
       service: 'Événementiel · Réseaux sociaux',
       date: 'Décembre 2025',
@@ -341,7 +341,7 @@ export const projects: Project[] = [
     height: 541,
     caption: {
       lettering: 'fitness-lettrage.webp',
-      width: 142,
+      width: 340,
       height: 68,
       service: 'Lancement de marque',
       date: 'Décembre 2025',
@@ -429,7 +429,7 @@ export const projects: Project[] = [
     height: 408,
     caption: {
       lettering: 'ecluse-douze-lettrage.webp',
-      width: 412,
+      width: 206,
       height: 90,
       service: 'Réseaux sociaux',
       date: 'Novembre 2025',
