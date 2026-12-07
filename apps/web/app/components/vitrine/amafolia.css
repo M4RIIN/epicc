@@ -95,23 +95,17 @@
 }
 
 .amafolia-film {
-  --amafolia-film-width: min(72cqw, 80svh * 9 / 16);
+  --amafolia-couleurs-height: calc(100cqw * 673 / 1920);
 
   position: relative;
   z-index: 2;
   display: block;
-  width: var(--amafolia-film-width);
+  width: calc(var(--amafolia-couleurs-height) * 9 / 16);
   aspect-ratio: 9 / 16;
   height: auto;
-  margin: -17.5cqw auto 0;
+  margin: calc(var(--amafolia-couleurs-height) * -0.5) auto 0;
   background: #0b0b0b;
   object-fit: cover;
-}
-
-@media (width < 700px) {
-  .amafolia-film {
-    --amafolia-film-width: min(46cqw, 80svh * 9 / 16);
-  }
 }
 
 @media (width >= 1200px) {
