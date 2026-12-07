@@ -1513,6 +1513,66 @@ a.vitrine-instagram-follow:hover {
 .vitrine-film-tall {
   display: none;
 }
+.vitrine-film:has(> .vitrine-film-sound) {
+  position: relative;
+}
+.vitrine-film-sound {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vitrine-paper);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.vitrine-film-sound svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px #0009);
+}
+.vitrine-film-sound[aria-pressed='true'] .vitrine-film-sound-off,
+.vitrine-film-sound[aria-pressed='false'] .vitrine-film-sound-on {
+  display: none;
+}
+.vitrine-film-sound:focus-visible {
+  outline: 2px solid;
+  outline-offset: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vitrine-film-sound {
+    inset: 0;
+    width: auto;
+    height: auto;
+    cursor:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%23141414' stroke-width='4.5'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='m22 9-6 6m0-6 6 6'/></g><g stroke='white' stroke-width='2'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='m22 9-6 6m0-6 6 6'/></g></svg>")
+        16 16,
+      pointer;
+  }
+  .vitrine-film-sound[aria-pressed='true'] {
+    cursor:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%23141414' stroke-width='4.5'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/></g><g stroke='white' stroke-width='2'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/></g></svg>")
+        16 16,
+      pointer;
+  }
+  .vitrine-film-sound svg {
+    display: none;
+  }
+  .vitrine-film-sound:focus-visible {
+    outline-offset: -8px;
+  }
+}
 .vitrine-film[data-film-floating] video,
 .vitrine-film[data-film-floating] .vitrine-film-close {
   position: fixed;
