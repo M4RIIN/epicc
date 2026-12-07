@@ -50,8 +50,10 @@ for (const { viewport, text } of [
       await toggleOf(page, name).click();
       await expect(visibleDetails(page)).toHaveCount(1);
       await expect(
-        visibleDetails(page).getByText(detail, { exact: true }),
-      ).toBeVisible();
+        visibleDetails(page)
+          .getByText(detail, { exact: true })
+          .locator('visible=true'),
+      ).toHaveCount(1);
       await expect(toggleOf(page, name)).toHaveAttribute(
         'aria-expanded',
         'true',
