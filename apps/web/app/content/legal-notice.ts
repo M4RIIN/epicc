@@ -16,8 +16,9 @@ export const legalSections: readonly LegalSection[] = [
     paragraphs: [
       'Le site epiccommunication.fr est édité par EPICC, société par actions simplifiée (SAS) de communication et d’identité visuelle basée à Toulouse.',
       'Siège : 6 rue Saint-Paul, 31500 Toulouse.',
-      'SIREN : 106 682 982. SIRET : 106 682 982 00017.',
-      'Activité principale (APE) : conseil en relations publiques et communication.',
+      'Capital social : 1 000 €.',
+      'SIREN : 106 682 982. SIRET : 106 682 982 00017. RCS Toulouse.',
+      'Activité principale (APE 70.21Z) : conseil en relations publiques et communication.',
       'Directrice de la publication : Chloé Catala.',
     ],
   },
