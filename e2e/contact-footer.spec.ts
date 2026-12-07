@@ -91,7 +91,13 @@ test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux
   await expect(
     footer.getByRole('link', { name: 'Mentions légales' }),
   ).toHaveAttribute('href', '/mentions-legales/');
-  await expect(footer.getByText('Site par @Nicolas Marin')).toBeVisible();
+  await expect(footer.getByText('Site par')).toBeVisible();
+  await expect(
+    footer.getByRole('link', { name: '@Nicolas Marin' }),
+  ).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/nicolas-marin-2a24b5133/',
+  );
 });
 
 for (const width of [1440, 390, 320]) {
