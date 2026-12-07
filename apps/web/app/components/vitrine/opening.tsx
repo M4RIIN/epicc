@@ -40,9 +40,9 @@ export function Opening({
             <span className="vitrine-burger" aria-hidden="true" />
           </summary>
           <div className="vitrine-menu-panel">
-            <a href="#prestations">Les expertises</a>
-            <a href="#a-propos">À propos de Chloé</a>
             <a href="#epicc">L’esprit EPICC</a>
+            <a href="#a-propos">À propos de Chloé</a>
+            <a href="#prestations">Les expertises</a>
             <a href="#projets">Les projets clients</a>
             <a href="#contact">Contact</a>
           </div>
