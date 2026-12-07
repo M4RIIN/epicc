@@ -82,6 +82,16 @@ export default function Amafolia({
             alt="Signature Amafolia en blanc sur fond bleu"
           />
         </section>
+        <video
+          className="amafolia-film"
+          src={film}
+          aria-label="Vidéo Amafolia"
+          controls
+          loop
+          playsInline
+          preload="metadata"
+          data-autoplay
+        />
         <section aria-label="Reportage photographique">
           <Artwork
             file="amafolia/amafolia-reportage.webp"
@@ -137,16 +147,6 @@ export default function Amafolia({
           height={673}
           sizes="100vw"
           alt="Déclinaisons du lettrage Amafolia en bleu, crème, brun, vert et noir"
-        />
-        <video
-          className="amafolia-film"
-          src={film}
-          aria-label="Vidéo Amafolia"
-          controls
-          loop
-          playsInline
-          preload="metadata"
-          data-autoplay
         />
         <div className="amafolia-photo-window">
           <div className="amafolia-photo-track">
