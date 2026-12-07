@@ -1,3 +1,4 @@
+import { developerLinkedinUrl } from '../../content/developer';
 import { instagramProfileUrl } from '../../content/instagram';
 import type { SocialLinks } from '../../content/social';
 import { Artwork } from './artwork';
@@ -41,7 +42,16 @@ export function Footer({
         </nav>
         <div className="vitrine-footer-credits">
           <a href={legalNoticePath}>Mentions légales</a>
-          <p>Site par @Nicolas Marin</p>
+          <p>
+            Site par{' '}
+            <a
+              href={developerLinkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @Nicolas Marin
+            </a>
+          </p>
         </div>
       </div>
       <Artwork
