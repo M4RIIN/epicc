@@ -14,7 +14,7 @@ export const legalSections: readonly LegalSection[] = [
   {
     title: 'Éditeur du site',
     paragraphs: [
-      'Le site epiccommunication.fr est édité par EPICC, activité de communication et d’identité visuelle de Chloé Catala, basée à Toulouse.',
+      'Le site epiccommunication.fr est édité par EPICC, société par actions simplifiée (SAS) de communication et d’identité visuelle basée à Toulouse.',
       'Siège : 6 rue Saint-Paul, 31500 Toulouse.',
       'SIREN : 106 682 982. SIRET : 106 682 982 00017.',
       'Activité principale (APE) : conseil en relations publiques et communication.',
