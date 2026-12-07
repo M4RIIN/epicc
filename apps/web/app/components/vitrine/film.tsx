@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Artwork } from './artwork';
+import { FilmSoundToggle } from './film-sound';
 import { useVitrineImage } from './media';
 
 type FilmProps = {
@@ -11,6 +12,7 @@ type FilmProps = {
   eager?: boolean;
   floating?: boolean;
   controls?: boolean;
+  soundToggle?: boolean;
   className?: string;
 };
 
@@ -23,6 +25,7 @@ export function VitrineFilm({
   eager = false,
   floating,
   controls = true,
+  soundToggle = false,
   className,
 }: FilmProps) {
   const { image } = useVitrineImage(file, width);
@@ -61,6 +64,7 @@ export function VitrineFilm({
         controls={controls}
         preload="none"
       />
+      {soundToggle && <FilmSoundToggle />}
       {floating && (
         <button
           className="vitrine-film-close"

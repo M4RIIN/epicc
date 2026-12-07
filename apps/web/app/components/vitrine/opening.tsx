@@ -18,6 +18,7 @@ export function Opening({
           alt="Chloé signe la vitrine d’un restaurant."
           eager
           controls={false}
+          soundToggle
           className="vitrine-film-wide"
         />
         {mobileFilm && (
@@ -29,6 +30,7 @@ export function Opening({
             alt="Chloé signe la vitrine d’un restaurant."
             eager
             controls={false}
+            soundToggle
             className="vitrine-film-tall"
           />
         )}
