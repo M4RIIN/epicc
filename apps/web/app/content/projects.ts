@@ -353,7 +353,7 @@ export const projects: Project[] = [
     caption: {
       lettering: 'fitness-lettrage.webp',
       letteringShift: -36,
-      width: 340,
+      width: 160,
       height: 68,
       service: 'Lancement de marque',
       date: 'Décembre 2025',
