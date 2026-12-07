@@ -167,7 +167,7 @@ test('les colonnes du portfolio conservent le décalage de la maquette sur ordin
   expect(pasta!.x - starter!.x - starter!.width).toBeCloseTo(65, 0);
 });
 
-test('chaque lettrage est centré dans la case de son cartouche', async ({
+test('chaque lettrage est centré et dépasse légèrement la case de son cartouche', async ({
   page,
 }) => {
   for (const width of [1920, 1440, 390]) {
@@ -181,10 +181,10 @@ test('chaque lettrage est centré dans la case de son cartouche', async ({
           const lettering = cell.firstElementChild!.getBoundingClientRect();
           const cartouche = cell.parentElement!.getBoundingClientRect();
           return {
-            inside:
-              lettering.top >= box.top &&
-              lettering.bottom <= box.bottom &&
-              box.right <= cartouche.right + 0.5,
+            overflowsCell:
+              lettering.top < box.top && lettering.bottom > box.bottom,
+            overflowsSlightly: lettering.height < box.height * 1.6,
+            cellInsideCartouche: box.right <= cartouche.right + 0.5,
             centerGap: Math.abs(
               lettering.top + lettering.height / 2 - (box.top + box.height / 2),
             ),
@@ -192,8 +192,15 @@ test('chaque lettrage est centré dans la case de son cartouche', async ({
         }),
       );
     expect(offsets).toHaveLength(14);
-    for (const { inside, centerGap } of offsets) {
-      expect(inside).toBe(true);
+    for (const {
+      overflowsCell,
+      overflowsSlightly,
+      cellInsideCartouche,
+      centerGap,
+    } of offsets) {
+      expect(overflowsCell).toBe(true);
+      expect(overflowsSlightly).toBe(true);
+      expect(cellInsideCartouche).toBe(true);
       expect(centerGap).toBeLessThan(1);
     }
   }

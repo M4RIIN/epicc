@@ -609,6 +609,7 @@ body:has(.vitrine) {
 }
 .vitrine-project-cartouche > .vitrine-project-lettering-cell {
   --project-lettering-height: 3.2cqw;
+  --project-lettering-overflow: 1.3;
   width: max(
     7.4cqw,
     calc(
@@ -624,6 +625,7 @@ body:has(.vitrine) {
   height: var(--project-lettering-height);
   object-fit: contain;
   pointer-events: none;
+  transform: scale(var(--project-lettering-overflow));
 }
 .vitrine-project:has(> .vitrine-project-preview) {
   position: relative;

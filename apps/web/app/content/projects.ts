@@ -428,8 +428,8 @@ export const projects: Project[] = [
     side: 'left',
     height: 408,
     caption: {
-      lettering: 'CaptureDecran20261029A153342121.png',
-      width: 206,
+      lettering: 'ecluse-douze-lettrage.webp',
+      width: 412,
       height: 90,
       service: 'Réseaux sociaux',
       date: 'Novembre 2025',
