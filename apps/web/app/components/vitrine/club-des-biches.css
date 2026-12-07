@@ -69,20 +69,18 @@
 .biches-interventions {
   display: grid;
   gap: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--biches-rule);
 }
 
 .biches-interventions li::before {
   content: '/ ';
 }
 
-.biches-directory .biches-interventions {
-  justify-self: stretch;
+.biches-presentation-wide {
+  display: none;
 }
 
-.biches-interventions-wide {
-  display: none;
+.biches-presentation-narrow {
+  margin-top: 18px;
 }
 
 .biches-film,
@@ -199,18 +197,16 @@
     line-height: 1.4;
   }
 
-  .biches-interventions-wide {
-    display: grid;
+  .biches-presentation-wide {
+    display: block;
   }
 
-  .biches-interventions-narrow {
+  .biches-presentation-narrow {
     display: none;
   }
 
   .biches-interventions {
     gap: 2px;
-    padding-top: 0;
-    border-top: 0;
   }
 
   .biches .biches-portraits {
