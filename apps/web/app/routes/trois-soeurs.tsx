@@ -114,9 +114,7 @@ export default function TroisSoeurs({
             className="soeurs-video-macros"
           />
         </section>
-        <h2 className="soeurs-feed-title">
-          Feed Instagram @lestroisoeurs
-        </h2>
+        <h2 className="soeurs-feed-title">Feed Instagram @lestroisoeurs</h2>
         <section className="soeurs-grids" aria-label="Le feed en images">
           <figure className="soeurs-grid">
             <Artwork
