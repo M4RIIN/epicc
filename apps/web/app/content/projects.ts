@@ -1,11 +1,20 @@
 import {
   amafolia,
   clubDesBiches,
+  allegria,
+  casamatta,
+  deuxMain,
+  ecluseDouze,
+  fitnessByLeslie,
   gascons,
+  laGrinta,
+  leCarreVert,
+  leConseil,
   origin,
   troisSoeurs,
   viandesDesSommets,
   type ClientProjectMetadata,
+  type UnderConstructionProjectMetadata,
 } from '../site';
 
 type ProjectPhoto = {
@@ -31,7 +40,7 @@ export type Project = {
   name: string;
   side: 'left' | 'right';
   height: number;
-  page?: ClientProjectMetadata;
+  page?: ClientProjectMetadata | UnderConstructionProjectMetadata;
   caption?: ProjectCaption;
   photos: [ProjectPhoto | undefined, ProjectPhoto];
 };
@@ -231,6 +240,7 @@ export const projects: Project[] = [
     name: 'Le Conseil',
     side: 'right',
     height: 299,
+    page: leConseil,
     caption: {
       lettering: 'CaptureDecran20261029A1533426.png',
       letteringShift: -20,
@@ -261,6 +271,7 @@ export const projects: Project[] = [
     name: 'Deux Main',
     side: 'left',
     height: 491,
+    page: deuxMain,
     caption: {
       lettering: 'CaptureDecran20261029A15334261.png',
       letteringShift: 32,
@@ -291,6 +302,7 @@ export const projects: Project[] = [
     name: 'Le Carré Vert',
     side: 'right',
     height: 514,
+    page: leCarreVert,
     caption: {
       lettering: 'CaptureDecran20261029A15334271.png',
       letteringShift: -8,
@@ -321,6 +333,7 @@ export const projects: Project[] = [
     name: 'Allegria',
     side: 'left',
     height: 366,
+    page: allegria,
     caption: {
       lettering: 'allegria-lettrage.webp',
       letteringShift: 24,
@@ -350,6 +363,7 @@ export const projects: Project[] = [
     name: 'Fitness by Leslie',
     side: 'right',
     height: 541,
+    page: fitnessByLeslie,
     caption: {
       lettering: 'fitness-lettrage.webp',
       letteringShift: -36,
@@ -380,6 +394,7 @@ export const projects: Project[] = [
     name: 'La Grinta',
     side: 'left',
     height: 501,
+    page: laGrinta,
     caption: {
       lettering: 'CaptureDecran20261029A153342101.png',
       letteringShift: 12,
@@ -410,6 +425,7 @@ export const projects: Project[] = [
     name: 'Casamatta',
     side: 'right',
     height: 417,
+    page: casamatta,
     caption: {
       lettering: 'IllustrationSansTitre521.png',
       letteringShift: -16,
@@ -441,6 +457,7 @@ export const projects: Project[] = [
     name: 'L’Écluse Douze',
     side: 'left',
     height: 408,
+    page: ecluseDouze,
     caption: {
       lettering: 'ecluse-douze-lettrage.webp',
       letteringShift: 20,

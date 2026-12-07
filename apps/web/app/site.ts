@@ -9,6 +9,23 @@ export type ClientProjectMetadata = {
   previewFile: string;
 };
 
+export type UnderConstructionProjectMetadata = Pick<
+  ClientProjectMetadata,
+  'path' | 'name' | 'title' | 'description'
+>;
+
+function underConstructionProject(
+  name: string,
+  slug: string,
+): UnderConstructionProjectMetadata {
+  return {
+    path: `/clients/${slug}/`,
+    name,
+    title: `${name} | EPICC`,
+    description: `La page de ${name} est en préparation chez EPICC.`,
+  };
+}
+
 export const amafolia: ClientProjectMetadata = {
   path: '/clients/amafolia/',
   name: 'Amafolia',
@@ -104,6 +121,35 @@ export const clubDesBiches: ClientProjectMetadata = {
     'Le Club des Biches, des dirigeants golfeurs passionnés : une compétition, une soirée de 400 invités, des supports graphiques et un compte Instagram animé.',
   previewFile: 'club-des-biches/apercu-club-des-biches.webp',
 };
+
+export const leConseil = underConstructionProject('Le Conseil', 'le-conseil');
+export const deuxMain = underConstructionProject('Deux Main', 'deux-main');
+export const leCarreVert = underConstructionProject(
+  'Le Carré Vert',
+  'le-carre-vert',
+);
+export const allegria = underConstructionProject('Allegria', 'allegria');
+export const fitnessByLeslie = underConstructionProject(
+  'Fitness by Leslie',
+  'fitness-by-leslie',
+);
+export const laGrinta = underConstructionProject('La Grinta', 'la-grinta');
+export const casamatta = underConstructionProject('Casamatta', 'casamatta');
+export const ecluseDouze = underConstructionProject(
+  'L’Écluse Douze',
+  'l-ecluse-douze',
+);
+
+export const underConstructionProjects = [
+  leConseil,
+  deuxMain,
+  leCarreVert,
+  allegria,
+  fitnessByLeslie,
+  laGrinta,
+  casamatta,
+  ecluseDouze,
+];
 
 export function getPublicSiteUrl() {
   if (!process.env.PUBLIC_SITE_URL?.trim()) return null;
