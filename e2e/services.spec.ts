@@ -58,15 +58,15 @@ test('le haut reste visible et le détail s’affiche centré en dessous', async
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#prestations');
-  const lastService = page.locator('.vitrine-service').last();
+  const picker = page.locator('.vitrine-service-picker');
 
   await toggleOf(page, 'Graphisme').click();
 
-  await expect(page.locator('.vitrine-service dt img').first()).toBeVisible();
-  const service = (await lastService.boundingBox())!;
+  await expect(picker).toBeVisible();
+  const pickerBox = (await picker.boundingBox())!;
   const detail = (await visibleDetails(page).boundingBox())!;
   const section = (await page.locator('.vitrine-services').boundingBox())!;
-  expect(detail.y).toBeGreaterThanOrEqual(service.y + service.height);
+  expect(detail.y).toBeGreaterThanOrEqual(pickerBox.y + pickerBox.height);
   const sectionCentre = section.x + section.width / 2;
   expect(detail.x + detail.width / 2).toBeCloseTo(sectionCentre, -1);
 });

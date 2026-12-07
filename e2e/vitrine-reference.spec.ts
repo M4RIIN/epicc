@@ -172,7 +172,7 @@ for (const javaScriptEnabled of [false, true]) {
       await page.evaluate(() => {
         document.documentElement.style.scrollBehavior = 'auto';
       });
-      await expect(page.locator('.vitrine-service')).toHaveCount(6);
+      await expect(page.locator('.vitrine-service-toggle')).toHaveCount(6);
       const sections = await page
         .locator('.vitrine-content > section')
         .evaluateAll((elements) => elements.map(({ id }) => id));
@@ -188,7 +188,6 @@ for (const javaScriptEnabled of [false, true]) {
       await expect(
         page.getByText('Découvrez Épicc, mon univers et mes clients'),
       ).toHaveCount(0);
-      await expect(page.getByText('Benchmark et audit')).toBeVisible();
       await expect(
         page.getByText(/vidéo 1, des signatures|animation aussi ici/i),
       ).toHaveCount(0);
@@ -201,7 +200,7 @@ for (const javaScriptEnabled of [false, true]) {
         'Événementiel & scénographie',
       ]) {
         await expect(
-          page.locator('.vitrine-service dt').getByText(name, { exact: true }),
+          page.getByRole('button', { name: `Détail : ${name}` }),
         ).toBeVisible();
       }
       await expect(
