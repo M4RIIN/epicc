@@ -81,7 +81,10 @@
 }
 
 .biches-film,
-.biches-directory,
+.biches-directory {
+  padding-inline: var(--biches-edge);
+}
+
 .biches .biches-film h2 img {
   display: block;
   width: clamp(110px, 10cqw, 192px);
