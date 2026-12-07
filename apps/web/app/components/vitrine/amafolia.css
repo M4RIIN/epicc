@@ -95,13 +95,23 @@
 }
 
 .amafolia-film {
+  --amafolia-film-width: min(72cqw, 80svh * 9 / 16);
+
+  position: relative;
+  z-index: 2;
   display: block;
-  width: min(72cqw, 80svh * 9 / 16);
+  width: var(--amafolia-film-width);
   aspect-ratio: 9 / 16;
   height: auto;
-  margin: 4cqw auto 8cqw;
+  margin: 4cqw auto calc(var(--amafolia-film-width) * -8 / 9);
   background: #0b0b0b;
   object-fit: cover;
+}
+
+@media (width < 700px) {
+  .amafolia-film {
+    --amafolia-film-width: min(46cqw, 80svh * 9 / 16);
+  }
 }
 
 @media (width >= 1200px) {
