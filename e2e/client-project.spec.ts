@@ -354,6 +354,23 @@ test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans déb
     );
   expect(new Set(capsuleHeights).size).toBe(1);
 
+  await page
+    .getByRole('button', { name: /Regarder en grand avec le son.+Nicolas/ })
+    .press('Enter');
+  const viewer = page.getByRole('dialog', { name: /Nicolas/ });
+  await expect(viewer).toBeVisible();
+  const viewerVideo = viewer.locator('video');
+  await expect(viewerVideo).toHaveAttribute('src', /gascons-nicolas-.+\.mp4$/);
+  await expect(viewerVideo).toHaveAttribute('controls');
+  expect(
+    await viewerVideo.evaluate((video: HTMLVideoElement) => video.muted),
+  ).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(
+    page.locator('dialog.gascons-capsule-viewer video'),
+  ).not.toHaveAttribute('src');
+
   for (const width of [1920, 1024, 375]) {
     await page.setViewportSize({ width, height: 900 });
     const images = page.locator('.gascons img');
