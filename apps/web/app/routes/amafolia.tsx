@@ -86,7 +86,7 @@ export default function Amafolia({
           <Artwork
             file="amafolia/amafolia-reportage.webp"
             width={1920}
-            height={1997}
+            height={1979}
             sizes="100vw"
             alt="Portrait en cuisine, tablier bleu, assiette marquée Amafolia et assiette de pâtes"
           />
