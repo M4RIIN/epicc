@@ -88,20 +88,22 @@ menu?.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') menu.open = false;
 });
 
-const openExpertise = () =>
-  document.querySelector<HTMLElement>('.vitrine-service-tooltip:popover-open');
-
-document.addEventListener(
-  'click',
-  (event) => {
-    const expertise = openExpertise();
-    if (!expertise) return;
-    event.preventDefault();
-    event.stopPropagation();
-    expertise.hidePopover();
-  },
-  true,
+const expertiseToggles = document.querySelectorAll<HTMLButtonElement>(
+  '.vitrine-service-toggle',
 );
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') openExpertise()?.hidePopover();
-});
+
+const showOnlyExpertise = (selected: HTMLButtonElement) => {
+  const shouldOpen = selected.getAttribute('aria-expanded') !== 'true';
+  expertiseToggles.forEach((toggle) => {
+    const isSelected = toggle === selected && shouldOpen;
+    toggle.setAttribute('aria-expanded', String(isSelected));
+    const detail = document.getElementById(
+      toggle.getAttribute('aria-controls') ?? '',
+    );
+    if (detail) detail.hidden = !isSelected;
+  });
+};
+
+expertiseToggles.forEach((toggle) =>
+  toggle.addEventListener('click', () => showOnlyExpertise(toggle)),
+);

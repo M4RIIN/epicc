@@ -12,76 +12,61 @@ const expertises = [
   { name: 'Événementiel & scénographie', detail: 'Conception & coordination' },
 ];
 
-const openExpertises = (page: Page) =>
-  page.locator('.vitrine-service-tooltip:popover-open');
+const visibleDetails = (page: Page) =>
+  page.locator('.vitrine-service-detail:visible');
 
-test('au clic sur une expertise, desktop affiche son propre détail', async ({
+const toggleOf = (page: Page, name: string) =>
+  page.getByRole('button', { name: `Détail : ${name}` });
+
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`au clic sur un encart, son détail seul s’affiche (${viewport.width}px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/#prestations');
+    await expect(visibleDetails(page)).toHaveCount(0);
+
+    for (const { name, detail } of expertises) {
+      await toggleOf(page, name).click();
+      await expect(visibleDetails(page)).toHaveCount(1);
+      await expect(visibleDetails(page).getByText(detail)).toBeVisible();
+      await expect(toggleOf(page, name)).toHaveAttribute(
+        'aria-expanded',
+        'true',
+      );
+    }
+  });
+}
+
+test('un second clic sur le même encart referme le détail', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#prestations');
-
-  for (const { name, detail } of expertises) {
-    const service = page.locator('.vitrine-service', {
-      has: page.getByText(name, { exact: true }),
-    });
-    await service.locator('.vitrine-service-toggle').click();
-    await expect(openExpertises(page)).toHaveCount(1);
-    await expect(service.getByText(detail)).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(openExpertises(page)).toHaveCount(0);
-  }
-});
-
-test('le détail des expertises est masqué sur mobile', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/#prestations');
-
-  await expect(page.locator('.vitrine-service-detail').first()).toBeHidden();
-});
-
-test('la modale d’une expertise se ferme au clic n’importe où et avec Échap', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/#prestations');
-  const toggle = page.locator('.vitrine-service-toggle').first();
+  const toggle = toggleOf(page, 'Graphisme');
 
   await toggle.click();
-  await expect(openExpertises(page)).toHaveCount(1);
-  await page.mouse.click(10, 10);
-  await expect(openExpertises(page)).toHaveCount(0);
-
+  await expect(visibleDetails(page)).toHaveCount(1);
   await toggle.click();
-  await expect(openExpertises(page)).toHaveCount(1);
-  await page.keyboard.press('Escape');
-  await expect(openExpertises(page)).toHaveCount(0);
+  await expect(visibleDetails(page)).toHaveCount(0);
 });
 
-test('la modale s’ouvre sous le lettrage sans décaler la mise en page', async ({
+test('le haut reste visible et le détail s’affiche centré en dessous', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#prestations');
-  const projectsTop = () =>
-    page
-      .locator('#projets')
-      .evaluate((element) => element.getBoundingClientRect().y + scrollY);
-  const before = await projectsTop();
+  const lastService = page.locator('.vitrine-service').last();
 
-  await page.locator('.vitrine-service-toggle').first().click();
-  await expect(openExpertises(page)).toHaveCount(1);
+  await toggleOf(page, 'Graphisme').click();
 
-  expect(await projectsTop()).toBe(before);
-
-  const lettering = await page
-    .locator('.vitrine-service-tooltip-lettering')
-    .first()
-    .boundingBox();
-  const panel = await page
-    .locator('.vitrine-service-detail-panel')
-    .first()
-    .boundingBox();
-  expect(panel!.y + panel!.height).toBeGreaterThan(lettering!.y);
-  expect(panel!.y).toBeGreaterThanOrEqual(lettering!.y);
+  await expect(page.locator('.vitrine-service dt img').first()).toBeVisible();
+  const service = (await lastService.boundingBox())!;
+  const detail = (await visibleDetails(page).boundingBox())!;
+  const section = (await page.locator('.vitrine-services').boundingBox())!;
+  expect(detail.y).toBeGreaterThanOrEqual(service.y + service.height);
+  const sectionCentre = section.x + section.width / 2;
+  expect(detail.x + detail.width / 2).toBeCloseTo(sectionCentre, -1);
 });
