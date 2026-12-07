@@ -82,10 +82,6 @@
 
 .biches-film,
 .biches-directory,
-.biches-day-header {
-  padding-inline: var(--biches-edge);
-}
-
 .biches .biches-film h2 img {
   display: block;
   width: clamp(110px, 10cqw, 192px);
@@ -103,70 +99,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.biches-round-button {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: #fff;
-  color: #000;
-  cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 120ms ease;
-}
-
-.biches-round-button svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.biches-round-button:hover {
-  background: #000;
-  color: #fff;
-}
-
-.biches-round-button:active {
-  transform: scale(0.94);
-}
-
-.biches-loop-controls[hidden] {
-  display: none;
-}
-
-.biches-day-header {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.biches-loop-controls {
-  display: flex;
-  gap: 10px;
-}
-
-.biches-day .biches-icon-play,
-.biches-day[data-paused] .biches-icon-pause {
-  display: none;
-}
-
-.biches-day[data-paused] .biches-icon-play {
-  display: inline;
-  fill: currentColor;
-  stroke: none;
 }
 
 .biches-loop-viewport {
@@ -264,11 +196,5 @@
 
   .biches .biches-portraits {
     width: 46.3cqw;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .biches-round-button {
-    transition: none;
   }
 }
