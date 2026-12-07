@@ -14,6 +14,7 @@ import Amafolia from '../apps/web/app/routes/amafolia';
 import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
 import Gascons from '../apps/web/app/routes/gascons';
 import Home from '../apps/web/app/routes/home';
+import { defaultSocialLinks } from '../apps/web/app/content/social';
 import Origin from '../apps/web/app/routes/origin';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
@@ -123,14 +124,12 @@ const legalNoticeUrl = publicHttpsUrl(
   'La page des mentions légales',
 );
 const socialLinks = {
-  facebook: publicHttpsUrl(
-    process.env.VITRINE_FACEBOOK_URL,
-    'La page Facebook',
-  ),
-  linkedin: publicHttpsUrl(
-    process.env.VITRINE_LINKEDIN_URL,
-    'La page LinkedIn',
-  ),
+  facebook:
+    publicHttpsUrl(process.env.VITRINE_FACEBOOK_URL, 'La page Facebook') ??
+    defaultSocialLinks.facebook,
+  linkedin:
+    publicHttpsUrl(process.env.VITRINE_LINKEDIN_URL, 'La page LinkedIn') ??
+    defaultSocialLinks.linkedin,
 };
 const contactFilm = await writeAsset(
   'contact-epicc',
