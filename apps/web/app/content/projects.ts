@@ -136,7 +136,7 @@ export const projects: Project[] = [
     page: clubDesBiches,
     caption: {
       lettering: 'club-des-biches-lettrage.webp',
-      width: 330,
+      width: 202,
       height: 97,
       service: 'Événementiel · Réseaux sociaux',
       date: 'Décembre 2025',
