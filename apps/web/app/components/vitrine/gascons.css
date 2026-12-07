@@ -83,6 +83,53 @@
   margin-top: 1.3em;
 }
 
+.gascons-capsules {
+  --gascons-capsule-gap: max(8px, 0.83cqw);
+  --gascons-capsule-width: max(260px, 26.67cqw);
+
+  overflow: clip;
+}
+
+.gascons-capsules-track,
+.gascons-capsules-group {
+  display: flex;
+  width: max-content;
+}
+
+.gascons-capsules-track {
+  animation: gascons-capsules-scroll 45s linear infinite;
+}
+
+.gascons-capsules-group {
+  gap: var(--gascons-capsule-gap);
+  padding-right: var(--gascons-capsule-gap);
+}
+
+.gascons-capsules video {
+  display: block;
+  width: var(--gascons-capsule-width);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  background: #2d1f53;
+}
+
+@keyframes gascons-capsules-scroll {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gascons-capsules-group[aria-hidden] {
+    display: none;
+  }
+
+  .gascons-capsules-track {
+    animation: none;
+  }
+}
+
 .client-project.gascons img.gascons-logo {
   display: block;
   width: max(240px, 34.17cqw);
@@ -90,6 +137,8 @@
 }
 
 .gascons-brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding-block: 8.85cqw 12cqw;
 }
 
@@ -151,6 +200,11 @@
 }
 
 @media (width < 700px) {
+  .gascons-capsules {
+    --gascons-capsule-width: 84cqw;
+    --gascons-capsule-gap: 2cqw;
+  }
+
   .gascons-labels,
   .gascons-applications-row {
     display: grid;
@@ -182,14 +236,29 @@
 
 @media (width >= 1200px) {
   .gascons-brand {
-    position: relative;
+    grid-template-areas:
+      'capsules'
+      'identity';
+    padding-top: 4.9cqw;
+  }
+
+  .gascons-capsules {
+    grid-area: capsules;
+  }
+
+  .gascons-breed,
+  .client-project.gascons img.gascons-logo {
+    grid-area: identity;
+    align-self: start;
   }
 
   .gascons-breed {
-    position: absolute;
-    top: 4.9cqw;
-    left: 80.2%;
     width: 15.6%;
+    margin: 2.6cqw 0 0 80.2%;
+  }
+
+  .client-project.gascons img.gascons-logo {
+    margin-top: 4.3cqw;
   }
 
   .gascons-intro {
@@ -219,6 +288,10 @@
     max-width: 34em;
     padding: 0 20px 32px;
     margin-left: auto;
+  }
+
+  .gascons-capsules {
+    margin-bottom: 32px;
   }
 
   .gascons-intro {
