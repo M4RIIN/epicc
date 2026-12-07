@@ -354,6 +354,25 @@ test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans déb
     );
   expect(new Set(capsuleHeights).size).toBe(1);
 
+  const carousel = page.locator('.gascons-capsules');
+  await carousel.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  const carouselBox = (await carousel.boundingBox())!;
+  await page.mouse.click(
+    carouselBox.x + carouselBox.width / 2,
+    carouselBox.y + carouselBox.height / 2,
+  );
+  await page.getByRole('button', { name: 'Fermer' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.mouse.move(0, 0);
+  const trackPosition = () =>
+    carousel
+      .locator('.gascons-capsules-track')
+      .evaluate((track) => getComputedStyle(track).transform);
+  const positionAfterClosing = await trackPosition();
+  await expect.poll(trackPosition).not.toBe(positionAfterClosing);
+
   await page
     .getByRole('button', { name: /Regarder en grand avec le son.+Nicolas/ })
     .press('Enter');
