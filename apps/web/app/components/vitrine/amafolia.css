@@ -103,7 +103,7 @@
   width: var(--amafolia-film-width);
   aspect-ratio: 9 / 16;
   height: auto;
-  margin: 4cqw auto calc(var(--amafolia-film-width) * -8 / 9);
+  margin: -17.5cqw auto 0;
   background: #0b0b0b;
   object-fit: cover;
 }
