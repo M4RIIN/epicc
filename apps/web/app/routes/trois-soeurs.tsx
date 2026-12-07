@@ -11,7 +11,7 @@ export type TroisSoeursVideos = {
 
 const interventions = [
   'Shooting photos et vidéos du restaurant',
-  'Social media…',
+  'Social media',
 ] as const;
 
 function ProjectVideo({
