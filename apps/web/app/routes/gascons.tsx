@@ -93,8 +93,8 @@ export default function Gascons({
           <Artwork
             className="gascons-circle"
             file="gascons/gascons-cercle.webp"
-            width={210}
-            height={239}
+            width={532}
+            height={345}
             eager
           />
           <div className="gascons-interventions">
