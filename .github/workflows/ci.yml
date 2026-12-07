@@ -42,7 +42,6 @@ jobs:
         run: npm run build
         env:
           PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          VITRINE_LEGAL_NOTICE_URL: ${{ vars.VITRINE_LEGAL_NOTICE_URL }}
           VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
           VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-pages-artifact@v4
@@ -83,7 +82,6 @@ jobs:
         run: npm run build
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-          VITRINE_LEGAL_NOTICE_URL: ${{ vars.VITRINE_LEGAL_NOTICE_URL }}
           VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
           VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-artifact@v4

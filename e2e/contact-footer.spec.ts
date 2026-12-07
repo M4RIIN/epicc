@@ -88,7 +88,9 @@ test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux
       href,
     );
   const footer = page.getByRole('contentinfo');
-  await expect(footer.getByText('Mentions légales')).toBeVisible();
+  await expect(
+    footer.getByRole('link', { name: 'Mentions légales' }),
+  ).toHaveAttribute('href', '/mentions-legales/');
   await expect(footer.getByText('Site par @Nicolas Marin')).toBeVisible();
 });
 
@@ -154,4 +156,28 @@ test('le formulaire présente ses champs dans l’ordre de la maquette', async (
     'Prénom',
     'Demande',
   ]);
+});
+
+test('le lien Mentions légales du pied de page ouvre la page des mentions légales', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'Mentions légales' })
+    .click();
+  await expect(page).toHaveURL(/\/mentions-legales\/$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Mentions légales' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'Éditeur du site',
+    'Conception du site',
+    'Hébergement',
+    'Propriété intellectuelle',
+    'Données personnelles',
+    'Contact',
+  ]);
+  await page.getByRole('link', { name: '← EPICC' }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
