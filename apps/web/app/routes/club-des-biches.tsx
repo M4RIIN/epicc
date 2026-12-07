@@ -24,12 +24,11 @@ function Interventions({ className }: { className: string }) {
 function Presentation({ className }: { className: string }) {
   return (
     <p className={className}>
-      Association d’hommes tous dirigeants d’entreprise, le Club des
-      Biches est un club de golfeurs passionnés que j’accompagne depuis
-      2 ans pour l’organisation de leur événement annuel : une
-      compétition, suivie d’une soirée qui réunit 400 personnes.
-      Créations graphiques, organisation de la journée et pilotage des
-      prestataires, animation du compte Instagram.
+      Association d’hommes tous dirigeants d’entreprise, le Club des Biches est
+      un club de golfeurs passionnés que j’accompagne depuis 2 ans pour
+      l’organisation de leur événement annuel : une compétition, suivie d’une
+      soirée qui réunit 400 personnes. Créations graphiques, organisation de la
+      journée et pilotage des prestataires, animation du compte Instagram.
     </p>
   );
 }
