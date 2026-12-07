@@ -56,6 +56,7 @@ await mkdir(join(output, 'assets'), { recursive: true });
 await cp(join(publicFiles, 'fonts'), join(output, 'fonts'), {
   recursive: true,
 });
+await cp(join(publicFiles, '.htaccess'), join(output, '.htaccess'));
 
 async function writeAsset(
   name: string,

@@ -5,6 +5,7 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
   request,
 }) => {
   expect((await readdir('dist/site')).sort()).toEqual([
+    '.htaccess',
     '404.html',
     'assets',
     'clients',
