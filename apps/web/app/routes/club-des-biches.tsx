@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Artwork } from '../components/vitrine/artwork';
 import { ClientProjectFooter } from '../components/vitrine/client-project-footer';
 import { ClientProjectNav } from '../components/vitrine/client-project-nav';
@@ -77,29 +76,6 @@ function DayPhotoList({ decorative = false }: { decorative?: boolean }) {
   );
 }
 
-function LoopButton({
-  action,
-  label,
-  children,
-}: {
-  action: 'previous' | 'pause' | 'next';
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      className="biches-round-button"
-      data-loop-action={action}
-      aria-label={label}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        {children}
-      </svg>
-    </button>
-  );
-}
-
 function DayGallery() {
   return (
     <section
@@ -107,23 +83,9 @@ function DayGallery() {
       aria-labelledby="biches-day-title"
       data-photo-loop
     >
-      <div className="biches-day-header">
-        <h2 id="biches-day-title" className="project-sr-only">
-          La journée en images
-        </h2>
-        <div className="biches-loop-controls" hidden>
-          <LoopButton action="previous" label="Photo précédente">
-            <path d="M19 12H5m6-6-6 6 6 6" />
-          </LoopButton>
-          <LoopButton action="pause" label="Mettre en pause le défilement">
-            <path className="biches-icon-pause" d="M9 6v12m6-12v12" />
-            <path className="biches-icon-play" d="m8 5 11 7-11 7z" />
-          </LoopButton>
-          <LoopButton action="next" label="Photo suivante">
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-          </LoopButton>
-        </div>
-      </div>
+      <h2 id="biches-day-title" className="project-sr-only">
+        La journée en images
+      </h2>
       <div className="biches-loop-viewport">
         <DayPhotoList />
         <DayPhotoList decorative />

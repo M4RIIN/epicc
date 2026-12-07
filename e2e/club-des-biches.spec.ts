@@ -28,40 +28,17 @@ test('le projet Club des Biches s’ouvre depuis le portfolio', async ({
   );
 });
 
-test('la galerie de la journée défile en boucle et se met en pause', async ({
+test('la galerie de la journée défile en boucle sans boutons de commande', async ({
   page,
 }) => {
   await page.goto(route);
   const gallery = page.getByRole('region', { name: 'La journée en images' });
   await gallery.scrollIntoViewIfNeeded();
   await expect(gallery.getByRole('img')).toHaveCount(7);
+  await expect(gallery.getByRole('button')).toHaveCount(0);
 
   const start = await galleryScroll(page);
   await expect.poll(() => galleryScroll(page)).toBeGreaterThan(start + 10);
-
-  await gallery
-    .getByRole('button', { name: 'Mettre en pause le défilement' })
-    .click();
-  const paused = await galleryScroll(page);
-  await page.waitForTimeout(600);
-  expect(await galleryScroll(page)).toBe(paused);
-
-  const loopWidth = await gallery
-    .locator('.biches-loop-set')
-    .nth(1)
-    .evaluate((set: HTMLElement) => set.offsetLeft);
-  for (let step = 0; step < 9; step++) {
-    await gallery.getByRole('button', { name: 'Photo précédente' }).click();
-    await page.waitForTimeout(550);
-  }
-  const wrapped = await galleryScroll(page);
-  expect(wrapped).toBeGreaterThanOrEqual(0);
-  expect(wrapped).toBeLessThan(loopWidth);
-
-  await gallery
-    .getByRole('button', { name: 'Reprendre le défilement' })
-    .click();
-  await expect.poll(() => galleryScroll(page)).not.toBe(wrapped);
 });
 
 test('la galerie reste immobile avec la préférence de mouvement réduit', async ({
@@ -69,10 +46,6 @@ test('la galerie reste immobile avec la préférence de mouvement réduit', asyn
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(route);
-  const gallery = page.getByRole('region', { name: 'La journée en images' });
-  await expect(
-    gallery.getByRole('button', { name: 'Reprendre le défilement' }),
-  ).toBeVisible();
   await page.waitForTimeout(600);
   expect(await galleryScroll(page)).toBe(0);
 });
