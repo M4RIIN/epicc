@@ -91,6 +91,11 @@ export default function ViandesDesSommets({ homePath }: { homePath: string }) {
             </ul>
             <p>Pour @Arthur.</p>
           </div>
+          <p className="vds-brief">
+            Pour Viandes des Sommets, nous voulions créer une identité moderne
+            pour cette sélection de viandes premium qui touche une cible précise
+            : les restaurants et boucheries sur un positionnement haut de gamme.
+          </p>
         </header>
         <section
           className="vds-feature"
@@ -127,11 +132,6 @@ export default function ViandesDesSommets({ homePath }: { homePath: string }) {
               height={321}
               sizes="(width < 1200px) 55vw, 34vw"
             />
-            <p>
-              Nous voulions créer une identité moderne pour cette sélection de
-              viandes premium qui touche une cible précise, les restaurants et
-              boucheries, sur un positionnement haut de gamme.
-            </p>
           </div>
           <Artwork
             file="viandes-des-sommets/vds-tablier.webp"

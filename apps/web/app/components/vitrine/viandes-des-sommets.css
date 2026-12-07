@@ -1,5 +1,4 @@
 .vds-intro,
-.vds-packaging p,
 .vds-construction p {
   font-family: 'Roboto Mono', monospace;
   font-size: clamp(12px, 0.83cqw, 16px);
@@ -23,6 +22,10 @@
   font-size: clamp(12px, 1.14cqw, 22px);
   font-style: italic;
   line-height: 1.25;
+}
+
+.vds-brief {
+  margin: 0;
 }
 
 .vds-interventions li::before {
@@ -55,11 +58,6 @@
 
 .vds-box {
   grid-column: 3;
-}
-
-.vds-packaging p {
-  grid-column: 1;
-  margin: 0;
 }
 
 .vds-construction {
@@ -183,6 +181,7 @@
   .vds-missions,
   .vds-logo,
   .vds-interventions,
+  .vds-brief,
   .vds-lettering,
   .vds-construction p {
     position: absolute;
@@ -203,6 +202,12 @@
     top: 55.7%;
     left: 65.4%;
     width: 30.05%;
+  }
+
+  .vds-brief {
+    top: 87.6%;
+    left: 14.5%;
+    width: 27.7%;
   }
 
   .vds-packaging {
@@ -257,12 +262,8 @@
     grid-column: 2;
   }
 
-  .vds-packaging .vds-lettering,
-  .vds-packaging p {
-    grid-column: 1 / -1;
-  }
-
   .vds-packaging .vds-lettering {
+    grid-column: 1 / -1;
     z-index: 1;
     width: min(55%, 355px);
     margin: -11% auto 0;
