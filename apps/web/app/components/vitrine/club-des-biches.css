@@ -77,6 +77,14 @@
   content: '/ ';
 }
 
+.biches-directory .biches-interventions {
+  justify-self: stretch;
+}
+
+.biches-interventions-wide {
+  display: none;
+}
+
 .biches-film,
 .biches-day,
 .biches-directory {
@@ -189,6 +197,14 @@
     margin-top: 16px;
     font-size: clamp(11px, 0.72cqw, 14px);
     line-height: 1.4;
+  }
+
+  .biches-interventions-wide {
+    display: grid;
+  }
+
+  .biches-interventions-narrow {
+    display: none;
   }
 
   .biches-interventions {
