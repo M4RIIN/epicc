@@ -212,8 +212,8 @@ export default function Origin({ homePath }: { homePath: string }) {
             </p>
             <p>
               Le poulpe et le hot dog sont devenus des produits phare de la
-              cave. C’est pourquoi quand il a fallu réfléchir au design des
-              t-shirts Origin... le choix a été vite fait.
+              cave. C’est pourquoi nous avons décidé de les dessiner sur les
+              t-shirts en vente bientôt chez Origin !
             </p>
           </div>
           <Artwork
