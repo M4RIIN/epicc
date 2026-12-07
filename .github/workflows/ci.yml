@@ -41,7 +41,7 @@ jobs:
       - name: Générer la vitrine
         run: npm run build
         env:
-          PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || steps.pages.outputs.base_url }}
           VITRINE_FACEBOOK_URL: ${{ vars.VITRINE_FACEBOOK_URL }}
           VITRINE_LINKEDIN_URL: ${{ vars.VITRINE_LINKEDIN_URL }}
       - uses: actions/upload-pages-artifact@v4
