@@ -114,6 +114,9 @@ export default function TroisSoeurs({
             className="soeurs-video-macros"
           />
         </section>
+        <h2 className="soeurs-feed-title">
+          Feed Instagram @lestroisoeurs
+        </h2>
         <section className="soeurs-grids" aria-label="Le feed en images">
           <figure className="soeurs-grid">
             <Artwork
@@ -150,8 +153,7 @@ export default function TroisSoeurs({
             />
           </figure>
         </section>
-        <section className="soeurs-feed" aria-labelledby="soeurs-feed-title">
-          <h2 id="soeurs-feed-title">Feed Instagram @lestroisoeurs</h2>
+        <section className="soeurs-feed" aria-label="Les photos des clientes">
           <figure>
             <Artwork
               file="trois-soeurs/trois-soeurs-brunch.webp"
