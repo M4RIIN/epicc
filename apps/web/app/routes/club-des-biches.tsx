@@ -11,6 +11,16 @@ const interventions = [
   'Social media : community management',
 ] as const;
 
+function Interventions({ className }: { className: string }) {
+  return (
+    <ul className={className} aria-label="Interventions">
+      {interventions.map((intervention) => (
+        <li key={intervention}>{intervention}</li>
+      ))}
+    </ul>
+  );
+}
+
 type DayPhoto = { file: string; width: number; height: number; alt: string };
 
 const dayPhotos: DayPhoto[] = [
@@ -167,11 +177,7 @@ export default function ClubDesBiches({
               Créations graphiques, organisation de la journée et pilotage des
               prestataires, animation du compte Instagram.
             </p>
-            <ul className="biches-interventions" aria-label="Interventions">
-              {interventions.map((intervention) => (
-                <li key={intervention}>{intervention}</li>
-              ))}
-            </ul>
+            <Interventions className="biches-interventions biches-interventions-wide" />
           </div>
         </header>
         <section
@@ -187,6 +193,7 @@ export default function ClubDesBiches({
             sizes="(width < 900px) 88vw, 46vw"
             alt="Douze portraits des membres du club en veste bleu marine"
           />
+          <Interventions className="biches-interventions biches-interventions-narrow" />
         </section>
         <DayGallery />
         <BichenessFilm source={film} />
