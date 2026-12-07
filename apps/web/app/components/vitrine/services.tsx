@@ -4,6 +4,8 @@ import { offers } from '../../content/offers';
 
 const detailReferenceWidth = 1500;
 
+const summaryReferenceWidth = 1100;
+
 const togglesPerRow = 2;
 
 const offerRows = Array.from(
@@ -11,27 +13,44 @@ const offerRows = Array.from(
   (_, row) => offers.slice(row * togglesPerRow, (row + 1) * togglesPerRow),
 );
 
-type OfferDetail = (typeof offers)[number]['detail'];
+type Offer = (typeof offers)[number];
 
-function ServiceDetail({
-  slug,
-  name,
-  description,
-  detail,
-}: {
-  slug: string;
-  name: string;
-  description: string;
-  detail: OfferDetail;
-}) {
+function ServiceSummary({ detail, specialties, description }: Offer) {
+  const totalWidth = detail.lettering.reduce(
+    (sum, { width }) => sum + width,
+    0,
+  );
+  const lettering = Math.min(100, (totalWidth / summaryReferenceWidth) * 100);
   return (
-    <div
-      className="vitrine-service-detail"
-      id={`expertise-${slug}`}
-      role="region"
-      aria-label={name}
-      hidden
-    >
+    <div className="vitrine-service-summary">
+      <div
+        className="vitrine-service-summary-lettering"
+        style={{ width: `${lettering}%` }}
+      >
+        {detail.lettering.map(({ file, width, height }) => (
+          <Artwork
+            key={file}
+            file={`detail-${file}.png`}
+            width={width}
+            height={height}
+            sizes="34vw"
+            style={{ width: `${(width / totalWidth) * 100}%` }}
+          />
+        ))}
+      </div>
+      <ul className="vitrine-service-summary-specialties">
+        {specialties.map((specialty) => (
+          <li key={specialty}>{specialty}</li>
+        ))}
+      </ul>
+      <p className="vitrine-service-summary-description">{description}</p>
+    </div>
+  );
+}
+
+function ServiceCompact({ detail, description }: Offer) {
+  return (
+    <div className="vitrine-service-compact">
       <div className="vitrine-service-detail-lettering">
         {detail.lettering.map(({ file, width, height }) => (
           <Artwork
@@ -57,6 +76,21 @@ function ServiceDetail({
         </ul>
       </div>
       <p className="vitrine-service-description">{description}</p>
+    </div>
+  );
+}
+
+function ServiceDetail(offer: Offer) {
+  return (
+    <div
+      className="vitrine-service-detail"
+      id={`expertise-${offer.slug}`}
+      role="region"
+      aria-label={offer.name}
+      hidden
+    >
+      <ServiceSummary {...offer} />
+      <ServiceCompact {...offer} />
     </div>
   );
 }
@@ -99,14 +133,8 @@ export function Services() {
           ))}
         </div>
       </div>
-      {offers.map(({ slug, name, description, detail }) => (
-        <ServiceDetail
-          key={slug}
-          slug={slug}
-          name={name}
-          description={description}
-          detail={detail}
-        />
+      {offers.map((offer) => (
+        <ServiceDetail key={offer.slug} {...offer} />
       ))}
     </section>
   );
