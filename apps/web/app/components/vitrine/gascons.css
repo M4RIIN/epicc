@@ -106,7 +106,7 @@
 }
 
 .gascons-capsules:hover .gascons-capsules-track,
-.gascons-capsules:focus-within .gascons-capsules-track {
+.gascons-capsules:has(:focus-visible) .gascons-capsules-track {
   animation-play-state: paused;
 }
 
