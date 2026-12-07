@@ -1,7 +1,7 @@
 .biches {
   --biches-edge: clamp(20px, 7.2cqw, 138px);
   --biches-rule: #d9d9d9;
-  font-family: 'Abhaya Libre', serif;
+  font-family: 'Roboto Mono', monospace;
 }
 
 .biches ul {
