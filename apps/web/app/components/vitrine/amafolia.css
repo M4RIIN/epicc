@@ -97,13 +97,11 @@
 .amafolia-film {
   --amafolia-couleurs-height: calc(100cqw * 673 / 1920);
 
-  position: relative;
-  z-index: 2;
   display: block;
   width: calc(var(--amafolia-couleurs-height) * 9 / 16);
   aspect-ratio: 9 / 16;
   height: auto;
-  margin: calc(var(--amafolia-couleurs-height) * -1) auto 0;
+  margin: 0 auto;
   background: #0b0b0b;
   object-fit: cover;
 }
