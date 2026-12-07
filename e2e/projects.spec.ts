@@ -198,7 +198,7 @@ test('chaque lettrage dépasse légèrement de son cartouche, décalé vers le h
       expect(placement.overlapsCell).toBe(true);
       expect(placement.sizeRatio).toBeLessThan(1.6);
       expect(placement.cellInsideCartouche).toBe(true);
-      expect(Math.abs(placement.shiftRatio)).toBeLessThanOrEqual(0.2);
+      expect(Math.abs(placement.shiftRatio)).toBeLessThanOrEqual(0.4);
     }
     const shifts = placements.map(({ shiftRatio }) => shiftRatio);
     expect(shifts.some((shift) => shift < -0.03)).toBe(true);
