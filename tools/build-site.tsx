@@ -263,7 +263,7 @@ async function optimizeImage(
   if (file.endsWith('.svg')) {
     return { image: await writeAsset(name, 'svg', await readFile(source)) };
   }
-  const image = sharp(source);
+  const image = sharp(source, { animated: true });
   const metadata = await image.metadata();
   const maximum = Math.min(
     metadata.width,
