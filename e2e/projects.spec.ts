@@ -167,13 +167,13 @@ test('les colonnes du portfolio conservent le décalage de la maquette sur ordin
   expect(pasta!.x - starter!.x - starter!.width).toBeCloseTo(65, 0);
 });
 
-test('chaque lettrage est centré et dépasse légèrement la case de son cartouche', async ({
+test('chaque lettrage dépasse légèrement de son cartouche, décalé vers le haut ou le bas', async ({
   page,
 }) => {
   for (const width of [1920, 1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#projets');
-    const offsets = await page
+    const placements = await page
       .locator('.vitrine-project-lettering-cell')
       .evaluateAll((cells) =>
         cells.map((cell) => {
@@ -181,28 +181,28 @@ test('chaque lettrage est centré et dépasse légèrement la case de son cartou
           const lettering = cell.firstElementChild!.getBoundingClientRect();
           const cartouche = cell.parentElement!.getBoundingClientRect();
           return {
-            overflowsCell:
-              lettering.top < box.top && lettering.bottom > box.bottom,
-            overflowsSlightly: lettering.height < box.height * 1.6,
+            overlapsCell:
+              lettering.top < box.bottom && lettering.bottom > box.top,
+            sizeRatio: lettering.height / box.height,
             cellInsideCartouche: box.right <= cartouche.right + 0.5,
-            centerGap: Math.abs(
-              lettering.top + lettering.height / 2 - (box.top + box.height / 2),
-            ),
+            shiftRatio:
+              (lettering.top +
+                lettering.height / 2 -
+                (box.top + box.height / 2)) /
+              lettering.height,
           };
         }),
       );
-    expect(offsets).toHaveLength(14);
-    for (const {
-      overflowsCell,
-      overflowsSlightly,
-      cellInsideCartouche,
-      centerGap,
-    } of offsets) {
-      expect(overflowsCell).toBe(true);
-      expect(overflowsSlightly).toBe(true);
-      expect(cellInsideCartouche).toBe(true);
-      expect(centerGap).toBeLessThan(1);
+    expect(placements).toHaveLength(14);
+    for (const placement of placements) {
+      expect(placement.overlapsCell).toBe(true);
+      expect(placement.sizeRatio).toBeLessThan(1.6);
+      expect(placement.cellInsideCartouche).toBe(true);
+      expect(Math.abs(placement.shiftRatio)).toBeLessThanOrEqual(0.2);
     }
+    const shifts = placements.map(({ shiftRatio }) => shiftRatio);
+    expect(shifts.some((shift) => shift < -0.03)).toBe(true);
+    expect(shifts.some((shift) => shift > 0.03)).toBe(true);
   }
 });
 

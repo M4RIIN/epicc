@@ -22,6 +22,7 @@ function ProjectCaption({ caption }: { caption: Caption }) {
           style={
             {
               '--project-lettering-ratio': caption.width / caption.height,
+              '--project-lettering-shift': `${caption.letteringShift}%`,
             } as CSSProperties
           }
         >

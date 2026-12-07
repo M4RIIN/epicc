@@ -625,7 +625,8 @@ body:has(.vitrine) {
   height: var(--project-lettering-height);
   object-fit: contain;
   pointer-events: none;
-  transform: scale(var(--project-lettering-overflow));
+  transform: translateY(var(--project-lettering-shift, 0))
+    scale(var(--project-lettering-overflow));
 }
 .vitrine-project:has(> .vitrine-project-preview) {
   position: relative;
