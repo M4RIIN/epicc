@@ -17,6 +17,7 @@ import Home from '../apps/web/app/routes/home';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
 import LegalNotice from '../apps/web/app/routes/legal-notice';
 import Origin from '../apps/web/app/routes/origin';
+import UnderConstruction from '../apps/web/app/routes/under-construction';
 import TroisSoeurs from '../apps/web/app/routes/trois-soeurs';
 import ViandesDesSommets from '../apps/web/app/routes/viandes-des-sommets';
 import {
@@ -37,6 +38,7 @@ import {
   origin as originProject,
   projectStructuredData,
   troisSoeurs as troisSoeursProject,
+  underConstructionProjects,
   viandesDesSommets,
 } from '../apps/web/app/site';
 
@@ -219,6 +221,10 @@ const clientProjects = [
     supplementaryScript: clubDesBichesScript,
   },
 ];
+const underConstructionPages = underConstructionProjects.map((metadata) => ({
+  metadata,
+  content: <UnderConstruction homePath={homePath} name={metadata.name} />,
+}));
 const [homeCss, projectCss, legalNoticeCss, script, filmScript] =
   await Promise.all([
     stylesheet('accueil', 'vitrine'),
@@ -264,9 +270,11 @@ renderToStaticMarkup(
     }}
   >
     {home}
-    {clientProjects.map(({ metadata, content }) => (
-      <Fragment key={metadata.path}>{content}</Fragment>
-    ))}
+    {[...clientProjects, ...underConstructionPages].map(
+      ({ metadata, content }) => (
+        <Fragment key={metadata.path}>{content}</Fragment>
+      ),
+    )}
   </VitrineMedia>,
 );
 
@@ -328,6 +336,7 @@ type Page = {
   supplementaryScript?: string;
   cover?: { file: string; alt: string };
   structuredData?: object;
+  indexable?: boolean;
   content: ReactNode;
 };
 
@@ -339,6 +348,7 @@ function renderPage({
   supplementaryScript,
   cover,
   structuredData,
+  indexable = true,
   content,
 }: Page) {
   const url = baseUrl && path !== '/404.html' ? baseUrl + path : null;
@@ -383,7 +393,9 @@ function renderPage({
               }}
             />
           )}
-          {path === '/404.html' && <meta name="robots" content="noindex" />}
+          {(path === '/404.html' || !indexable) && (
+            <meta name="robots" content="noindex" />
+          )}
           <link rel="icon" href={icon} type="image/png" sizes="64x64" />
           <link rel="stylesheet" href={css} />
           <script type="module" src={script} />
@@ -440,6 +452,14 @@ for (const { metadata, content, ...pageExtras } of clientProjects) {
         ),
       }),
     }),
+  );
+}
+for (const { metadata, content } of underConstructionPages) {
+  const directory = join(output, metadata.path);
+  await mkdir(directory, { recursive: true });
+  await writeFile(
+    join(directory, 'index.html'),
+    renderPage({ ...metadata, css: projectCss, content, indexable: false }),
   );
 }
 const legalNoticeDirectory = join(output, legalNoticePath);

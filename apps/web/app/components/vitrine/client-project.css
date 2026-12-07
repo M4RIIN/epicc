@@ -110,3 +110,20 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+.under-construction {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  padding: 24px max(24px, 4cqw);
+}
+
+.under-construction .project-nav {
+  position: static;
+}
+
+.under-construction-message {
+  align-self: center;
+  justify-self: center;
+  width: min(80cqw, 433px);
+}

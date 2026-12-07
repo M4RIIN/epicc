@@ -411,3 +411,46 @@ test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans déb
     ).toBe(true);
   }
 });
+
+test.describe('pages en préparation', () => {
+  const pages = [
+    ['Le Conseil', '/clients/le-conseil/'],
+    ['Deux Main', '/clients/deux-main/'],
+    ['Le Carré Vert', '/clients/le-carre-vert/'],
+    ['Allegria', '/clients/allegria/'],
+    ['Fitness by Leslie', '/clients/fitness-by-leslie/'],
+    ['La Grinta', '/clients/la-grinta/'],
+    ['Casamatta', '/clients/casamatta/'],
+    ['L’Écluse Douze', '/clients/l-ecluse-douze/'],
+  ] as const;
+
+  for (const [name, route] of pages) {
+    test(`${name} affiche le message d’attente`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      const message = page.getByRole('img', {
+        name: 'Patiente, EPICC mijote cette page.',
+      });
+      await expect(message).toBeVisible();
+      expect(
+        await message.evaluate(
+          (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+        ),
+      ).toBe(true);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex',
+      );
+    });
+  }
+
+  test('la fiche d’accueil mène à la page en préparation', async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('figure', { name: 'Casamatta', exact: true })
+      .getByRole('link')
+      .first()
+      .click();
+    await expect(page).toHaveURL('/clients/casamatta/');
+  });
+});

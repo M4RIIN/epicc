@@ -135,7 +135,7 @@ function ProjectRow({
           </div>
         ))}
       </div>
-      {page && (
+      {page && 'previewFile' in page && (
         <div className="vitrine-project-preview" aria-hidden="true">
           <span className="vitrine-project-preview-name">{name}</span>
           <p className="vitrine-project-preview-text">{page.presentation}</p>
