@@ -49,7 +49,9 @@ for (const { viewport, text } of [
     for (const { name, [text]: detail } of expertises) {
       await toggleOf(page, name).click();
       await expect(visibleDetails(page)).toHaveCount(1);
-      await expect(visibleDetails(page).getByText(detail)).toBeVisible();
+      await expect(
+        visibleDetails(page).getByText(detail, { exact: true }),
+      ).toBeVisible();
       await expect(toggleOf(page, name)).toHaveAttribute(
         'aria-expanded',
         'true',
