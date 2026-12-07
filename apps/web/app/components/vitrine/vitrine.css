@@ -264,6 +264,9 @@ body:has(.vitrine) {
   line-height: 1.35;
   text-transform: uppercase;
 }
+.vitrine-service-summary {
+  display: none;
+}
 .vitrine-service-detail {
   container-type: inline-size;
   width: min(62cqw, 100%);
@@ -953,6 +956,57 @@ a.vitrine-instagram-follow:hover {
   text-underline-offset: 0.3em;
 }
 
+@media (min-width: 901px) {
+  .vitrine-service-detail {
+    container-type: normal;
+    width: 34cqw;
+    margin-top: 3cqw;
+  }
+  .vitrine-service-compact {
+    display: none;
+  }
+  .vitrine-service-summary {
+    display: grid;
+    gap: 0.6cqw;
+  }
+  .vitrine-service-summary-lettering {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: -0.9cqw;
+    position: relative;
+    z-index: 1;
+  }
+  .vitrine-service-summary-lettering img {
+    height: auto;
+  }
+  .vitrine-service-summary-specialties {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 0.62cqw;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-align: center;
+  }
+  .vitrine-service-summary-specialties li {
+    padding: 0.45em;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .vitrine-service-summary-specialties li + li {
+    border-inline-start: 0;
+  }
+  .vitrine-service-summary-description {
+    margin: 0;
+    font-size: 0.85cqw;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+}
 @media (max-width: 900px) {
   .vitrine-content {
     --vitrine-section-gap: 72px;

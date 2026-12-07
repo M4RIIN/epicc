@@ -1,15 +1,32 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const expertises = [
-  { name: 'Lancement de marque', detail: 'Plateforme de marque' },
+  {
+    name: 'Lancement de marque',
+    desktop: 'Stratégie',
+    mobile: 'Plateforme de marque',
+  },
   {
     name: 'Restructuration d’identité',
-    detail: 'Faire évoluer une marque existante',
+    desktop: 'Benchmark et audit',
+    mobile: 'Faire évoluer une marque existante',
   },
-  { name: 'Réseaux sociaux', detail: 'Google Ads & référencement' },
-  { name: 'Création de contenus visuels', detail: 'Photo & vidéo' },
-  { name: 'Graphisme', detail: 'Cartes de visite' },
-  { name: 'Événementiel & scénographie', detail: 'Conception & coordination' },
+  {
+    name: 'Réseaux sociaux',
+    desktop: 'Community management',
+    mobile: 'Google Ads & référencement',
+  },
+  {
+    name: 'Création de contenus visuels',
+    desktop: 'Drone',
+    mobile: 'Photo & vidéo',
+  },
+  { name: 'Graphisme', desktop: 'Supports prints', mobile: 'Cartes de visite' },
+  {
+    name: 'Événementiel & scénographie',
+    desktop: 'Teams building',
+    mobile: 'Conception & coordination',
+  },
 ];
 
 const visibleDetails = (page: Page) =>
@@ -18,9 +35,9 @@ const visibleDetails = (page: Page) =>
 const toggleOf = (page: Page, name: string) =>
   page.getByRole('button', { name: `Détail : ${name}` });
 
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
+for (const { viewport, text } of [
+  { viewport: { width: 1440, height: 900 }, text: 'desktop' as const },
+  { viewport: { width: 390, height: 844 }, text: 'mobile' as const },
 ]) {
   test(`au clic sur un encart, son détail seul s’affiche (${viewport.width}px)`, async ({
     page,
@@ -29,7 +46,7 @@ for (const viewport of [
     await page.goto('/#prestations');
     await expect(visibleDetails(page)).toHaveCount(0);
 
-    for (const { name, detail } of expertises) {
+    for (const { name, [text]: detail } of expertises) {
       await toggleOf(page, name).click();
       await expect(visibleDetails(page)).toHaveCount(1);
       await expect(visibleDetails(page).getByText(detail)).toBeVisible();
