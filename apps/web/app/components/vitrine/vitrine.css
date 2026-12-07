@@ -750,10 +750,7 @@ body:has(.vitrine) {
   margin-bottom: 12%;
 }
 .vitrine-film.vitrine-contact-film {
-  aspect-ratio: 521 / 121;
-}
-.vitrine-contact-film video {
-  object-position: 50% 35%;
+  aspect-ratio: 16 / 9;
 }
 .vitrine-contact-heading {
   display: flex;
@@ -1308,9 +1305,6 @@ a.vitrine-instagram-follow:hover {
   }
   .vitrine-contact-film {
     margin-bottom: 40px;
-  }
-  .vitrine-film.vitrine-contact-film {
-    aspect-ratio: 16 / 9;
   }
   .vitrine-contact-heading {
     justify-content: space-between;
