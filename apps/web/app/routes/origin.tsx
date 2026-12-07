@@ -145,6 +145,16 @@ export default function Origin({ homePath }: { homePath: string }) {
             </ul>
             <p>Pour @Hugo.</p>
           </div>
+          <div className="origin-testimony">
+            <p>
+              Premier client d’Épicc, j’ai accompagné Hugo et Gabriel dans la
+              construction de la cave dès ses débuts.
+            </p>
+            <p>
+              Nous avons décidé du concept, sélectionné les vignerons, réfléchi
+              à la décoration et à l’aménagement de la cave.
+            </p>
+          </div>
         </header>
         <section className="origin-portraits" aria-label="Gab et la cave">
           <figure className="origin-portrait">
