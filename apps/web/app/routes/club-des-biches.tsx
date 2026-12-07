@@ -21,6 +21,19 @@ function Interventions({ className }: { className: string }) {
   );
 }
 
+function Presentation({ className }: { className: string }) {
+  return (
+    <p className={className}>
+      Association d’hommes tous dirigeants d’entreprise, le Club des
+      Biches est un club de golfeurs passionnés que j’accompagne depuis
+      2 ans pour l’organisation de leur événement annuel : une
+      compétition, suivie d’une soirée qui réunit 400 personnes.
+      Créations graphiques, organisation de la journée et pilotage des
+      prestataires, animation du compte Instagram.
+    </p>
+  );
+}
+
 type DayPhoto = { file: string; width: number; height: number; alt: string };
 
 const dayPhotos: DayPhoto[] = [
@@ -169,15 +182,8 @@ export default function ClubDesBiches({
               />
             </h1>
             <p className="biches-handle">Pour @leclubdesbiches</p>
-            <p className="biches-presentation">
-              Association d’hommes tous dirigeants d’entreprise, le Club des
-              Biches est un club de golfeurs passionnés que j’accompagne depuis
-              2 ans pour l’organisation de leur événement annuel : une
-              compétition, suivie d’une soirée qui réunit 400 personnes.
-              Créations graphiques, organisation de la journée et pilotage des
-              prestataires, animation du compte Instagram.
-            </p>
-            <Interventions className="biches-interventions biches-interventions-wide" />
+            <Presentation className="biches-presentation biches-presentation-wide" />
+            <Interventions className="biches-interventions" />
           </div>
         </header>
         <section
@@ -193,7 +199,7 @@ export default function ClubDesBiches({
             sizes="(width < 900px) 88vw, 46vw"
             alt="Douze portraits des membres du club en veste bleu marine"
           />
-          <Interventions className="biches-interventions biches-interventions-narrow" />
+          <Presentation className="biches-presentation biches-presentation-narrow" />
         </section>
         <DayGallery />
         <BichenessFilm source={film} />
