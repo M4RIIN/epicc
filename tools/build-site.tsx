@@ -14,6 +14,7 @@ import Amafolia from '../apps/web/app/routes/amafolia';
 import ClubDesBiches from '../apps/web/app/routes/club-des-biches';
 import Gascons, { type GasconsCapsules } from '../apps/web/app/routes/gascons';
 import Home from '../apps/web/app/routes/home';
+import { instagramProfileUrl } from '../apps/web/app/content/instagram';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
 import LegalNotice from '../apps/web/app/routes/legal-notice';
 import Origin from '../apps/web/app/routes/origin';
@@ -144,6 +145,11 @@ const socialLinks = {
     publicHttpsUrl(process.env.VITRINE_LINKEDIN_URL, 'La page LinkedIn') ??
     defaultSocialLinks.linkedin,
 };
+const profileUrls = [
+  socialLinks.facebook,
+  instagramProfileUrl,
+  socialLinks.linkedin,
+].filter((url): url is string => Boolean(url));
 const contactFilm = await writeAsset(
   'contact-epicc',
   'mp4',
@@ -375,6 +381,15 @@ function renderPage({
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={description} />
           {url && <link rel="canonical" href={url} />}
+          {url && <link rel="alternate" hrefLang="fr-FR" href={url} />}
+          {url && <link rel="alternate" hrefLang="x-default" href={url} />}
+          {path === '/' && (
+            <>
+              <meta name="geo.region" content="FR-31" />
+              <meta name="geo.placename" content="Toulouse" />
+              <meta name="author" content="Chloé Catala" />
+            </>
+          )}
           {url && <meta property="og:url" content={url} />}
           {image && cover && (
             <>
@@ -394,9 +409,14 @@ function renderPage({
               }}
             />
           )}
-          {(path === '/404.html' || !indexable) && (
-            <meta name="robots" content="noindex" />
-          )}
+          <meta
+            name="robots"
+            content={
+              path === '/404.html' || !indexable
+                ? 'noindex'
+                : 'index, follow, max-image-preview:large'
+            }
+          />
           <link rel="icon" href={icon} type="image/png" sizes="64x64" />
           <link rel="stylesheet" href={css} />
           <script type="module" src={script} />
@@ -432,7 +452,9 @@ await writeFile(
     content: home,
     ...(filmScript && { supplementaryScript: filmScript }),
     cover: homeCover,
-    ...(baseUrl && { structuredData: homeStructuredData(baseUrl) }),
+    ...(baseUrl && {
+      structuredData: homeStructuredData(baseUrl, profileUrls),
+    }),
   }),
 );
 for (const { metadata, content, ...pageExtras } of clientProjects) {

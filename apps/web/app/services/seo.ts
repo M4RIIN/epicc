@@ -1,11 +1,32 @@
 import { offers } from '../content/offers';
 
 export const homeTitle =
-  'Chloé Catala — Communication & identité visuelle à Toulouse | EPICC';
+  'Chloé Catala — Agence de communication culinaire à Toulouse | EPICC';
 export const homeDescription =
-  'Chloé Catala, EPICC : identité visuelle, stratégie de communication, restructuration de restaurants, réseaux sociaux et événementiel à Toulouse et alentour.';
+  'Chloé Catala, EPICC : agence de communication culinaire à Toulouse. Identité visuelle, stratégie, réseaux sociaux et événementiel pour restaurants et producteurs.';
 
-export function homeStructuredData(baseUrl: string) {
+const serviceArea = { '@type': 'City', name: 'Toulouse' };
+
+const expertiseTopics = [
+  'Communication culinaire',
+  'Communication pour restaurants',
+  'Communication agroalimentaire',
+  'Identité visuelle',
+  'Stratégie de marque',
+  'Community management',
+  'Événementiel',
+];
+
+const postalAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: '6 rue Saint-Paul',
+  postalCode: '31500',
+  addressLocality: 'Toulouse',
+  addressRegion: 'Occitanie',
+  addressCountry: 'FR',
+};
+
+export function homeStructuredData(baseUrl: string, profiles: string[]) {
   const url = `${baseUrl}/`;
   const organization = `${url}#organisation`;
   const person = `${url}#chloe-catala`;
@@ -16,17 +37,36 @@ export function homeStructuredData(baseUrl: string) {
         '@type': 'Person',
         '@id': person,
         name: 'Chloé Catala',
+        jobTitle: 'Fondatrice d’EPICC, agence de communication culinaire',
         url: `${url}#a-propos`,
         worksFor: { '@id': organization },
+        knowsAbout: expertiseTopics,
+        workLocation: serviceArea,
       },
       {
-        '@type': 'Organization',
+        '@type': ['Organization', 'ProfessionalService'],
         '@id': organization,
         name: 'EPICC',
+        alternateName: ['EPICC Communication', 'Chloé Catala EPICC'],
+        legalName: 'EPICC',
+        slogan: 'Agence de communication culinaire à Toulouse',
         url,
+        email: 'contact@epiccommunication.fr',
         description: homeDescription,
+        address: postalAddress,
+        areaServed: [
+          serviceArea,
+          { '@type': 'AdministrativeArea', name: 'Occitanie' },
+        ],
+        knowsAbout: expertiseTopics,
+        taxID: '106 682 982',
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'SIRET',
+          value: '10668298200017',
+        },
         founder: { '@id': person },
-        areaServed: { '@type': 'Place', name: 'Toulouse et alentours' },
+        sameAs: profiles,
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Les expertises EPICC',
@@ -38,7 +78,7 @@ export function homeStructuredData(baseUrl: string) {
               description: offer.description,
               url: `${url}#prestations`,
               provider: { '@id': organization },
-              areaServed: { '@type': 'Place', name: 'Toulouse et alentours' },
+              areaServed: serviceArea,
             },
           })),
         },

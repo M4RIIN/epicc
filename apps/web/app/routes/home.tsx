@@ -29,7 +29,7 @@ export default function Home({
     <div className="vitrine">
       <main id="contenu" className="vitrine-content">
         <h1 className="vitrine-sr-only">
-          EPICC — Chloé Catala, communication et identité visuelle à Toulouse
+          EPICC — Chloé Catala, agence de communication culinaire à Toulouse
         </h1>
         <Opening film={films.signature} mobileFilm={films.signatureMobile} />
         <Manifesto />
