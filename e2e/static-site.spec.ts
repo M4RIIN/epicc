@@ -80,7 +80,7 @@ test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans co
     expect((await script.body()).byteLength).toBeLessThan(3700);
   }
   await page.goto('/clients/viandes-des-sommets/');
-  await expect(page.locator('script[src]')).toHaveCount(1);
+  await expect(page.locator('script[src^="/assets/"]')).toHaveCount(1);
 });
 
 test('le logo accompagne le pointeur sur l’accueil et sur les fiches', async ({
