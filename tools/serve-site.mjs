@@ -42,7 +42,7 @@ const server = createServer(async (request, response) => {
 
   // Les noms publiés sont simples et ne nécessitent ni décodage ni réécriture.
   const allowed =
-    /^\/(?:robots\.txt|sitemap\.xml|404\.html|(?:clients\/[a-z-]+|mentions-legales)\/?|(?:assets|fonts)\/[\w.-]+)?$/;
+    /^\/(?:robots\.txt|llms\.txt|sitemap\.xml|404\.html|(?:clients\/[a-z-]+|mentions-legales)\/?|(?:assets|fonts)\/[\w.-]+)?$/;
   let file = allowed.test(path) ? path.slice(1) : '404.html';
   let status = file === '404.html' ? 404 : 200;
   if (!file || /^(?:clients\/|mentions-legales)/.test(file))

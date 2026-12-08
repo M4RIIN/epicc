@@ -30,6 +30,7 @@ import {
   homeDescription,
   homeStructuredData,
   homeTitle,
+  llmsText,
 } from '../apps/web/app/services/seo';
 import {
   amafolia,
@@ -526,6 +527,13 @@ if (baseUrl) {
   const urls = paths
     .map((path) => `<url><loc>${baseUrl}${path}</loc></url>`)
     .join('');
+  await writeFile(
+    join(output, 'llms.txt'),
+    llmsText(
+      baseUrl,
+      clientProjects.map(({ metadata }) => metadata),
+    ),
+  );
   await writeFile(
     join(output, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`,

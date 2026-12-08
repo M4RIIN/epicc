@@ -1,4 +1,5 @@
 import { offers } from '../content/offers';
+import type { ClientProjectMetadata } from '../site';
 
 export const homeTitle =
   'Chloé Catala — Agence de communication culinaire à Toulouse | EPICC';
@@ -93,4 +94,36 @@ export function homeStructuredData(baseUrl: string, profiles: string[]) {
       },
     ],
   };
+}
+
+function llmsSection(title: string, lines: string[]) {
+  return [`## ${title}`, ...lines].join('\n');
+}
+
+export function llmsText(
+  baseUrl: string,
+  projects: Pick<ClientProjectMetadata, 'path' | 'name' | 'description'>[],
+) {
+  return (
+    [
+      '# EPICC — Chloé Catala, agence de communication culinaire à Toulouse',
+      `> ${homeDescription}`,
+      llmsSection('Coordonnées', [
+        '- Adresse : 6 rue Saint-Paul, 31500 Toulouse',
+        '- E-mail : contact@epiccommunication.fr',
+        `- Site : ${baseUrl}/`,
+      ]),
+      llmsSection(
+        'Expertises',
+        offers.map(({ name, description }) => `- ${name} : ${description}`),
+      ),
+      llmsSection(
+        'Projets clients',
+        projects.map(
+          ({ path, name, description }) =>
+            `- [${name}](${baseUrl}${path}) : ${description}`,
+        ),
+      ),
+    ].join('\n\n') + '\n'
+  );
 }

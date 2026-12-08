@@ -11,6 +11,7 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
     'clients',
     'fonts',
     'index.html',
+    'llms.txt',
     'mentions-legales',
     'robots.txt',
     'sitemap.xml',
@@ -44,6 +45,9 @@ test('le build ne publie que les pages et fichiers de la vitrine', async ({
   expect(await robots.text()).toContain(
     'Sitemap: http://127.0.0.1:3190/sitemap.xml',
   );
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain('agence de communication culinaire à Toulouse');
+  expect(llms).toContain('(http://127.0.0.1:3190/clients/gascons/)');
 });
 
 test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans code React', async ({
