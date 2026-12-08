@@ -17,11 +17,20 @@ export function Instagram() {
       </h2>
       <div className="vitrine-instagram-feed">
         <h3>Dernières publications</h3>
-        <script src={elfsightInstagramFeed.platformScript} async />
         <div
-          className={elfsightInstagramFeed.appClassName}
-          data-elfsight-app-lazy=""
-        />
+          className="vitrine-instagram-consent"
+          data-consent-media
+          data-platform-script={elfsightInstagramFeed.platformScript}
+          data-app-class={elfsightInstagramFeed.appClassName}
+        >
+          <p>
+            Le flux des publications est fourni par Elfsight et n’est affiché
+            qu’avec votre accord.
+          </p>
+          <button type="button" data-consent-settings hidden>
+            Choisir mes cookies
+          </button>
+        </div>
       </div>
     </section>
   );

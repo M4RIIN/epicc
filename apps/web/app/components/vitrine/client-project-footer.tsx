@@ -1,3 +1,5 @@
+import { ConsentSettingsButton } from './consent-settings-button';
+
 type ClientProjectFooterProps = {
   homePath: string;
   name: string;
@@ -22,6 +24,7 @@ export function ClientProjectFooter({
       <p>{description}</p>
       <a href={`${homePath}#projets`}>← Tous les projets</a>
       <a href={`${homePath}#contact`}>{contactLabel} ↗</a>
+      <ConsentSettingsButton />
     </footer>
   );
 }

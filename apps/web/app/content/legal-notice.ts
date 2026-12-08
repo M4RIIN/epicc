@@ -6,6 +6,7 @@ export const legalNoticeDescription =
   'Mentions légales du site EPICC : éditeur, hébergement, propriété intellectuelle, données personnelles et contact.';
 
 export type LegalSection = {
+  id?: string;
   title: string;
   paragraphs: readonly string[];
 };
@@ -43,8 +44,17 @@ export const legalSections: readonly LegalSection[] = [
     title: 'Données personnelles',
     paragraphs: [
       'Les informations saisies dans le formulaire de contact (nom, prénom, adresse e-mail et message) servent uniquement à répondre à votre demande. Elles sont transmises par le service Web3Forms et ne sont ni vendues ni cédées.',
-      'Le flux des publications Instagram est fourni par le service Elfsight, qui peut déposer des cookies ou traceurs depuis votre navigateur.',
       'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données : écrivez à contact@epiccommunication.fr.',
+    ],
+  },
+  {
+    id: 'cookies',
+    title: 'Cookies et traceurs',
+    paragraphs: [
+      'Ce site ne dépose aucun cookie ni traceur sans votre accord, hors le stockage local qui mémorise votre choix. Ce choix est conservé 6 mois dans votre navigateur, puis le bandeau vous est de nouveau proposé.',
+      'Mesure d’audience : avec votre accord, Google Analytics, chargé via Google Tag Manager (Google Ireland Limited), mesure la fréquentation du site. Des données peuvent être transférées vers les États-Unis, vers un destinataire certifié au Data Privacy Framework. Les cookies concernés commencent par _ga.',
+      'Publications Instagram : avec votre accord, le service Elfsight affiche le flux des publications et peut déposer des cookies ou traceurs.',
+      'Vous pouvez accepter, refuser ou modifier votre choix à tout moment avec le bouton « Gérer mes cookies », présent en bas de chaque page. Refuser n’empêche pas de consulter le site.',
     ],
   },
   {

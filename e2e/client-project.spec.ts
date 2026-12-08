@@ -364,7 +364,7 @@ test('fiche Gascons : vidéo du logo, visuels chargés et mise en page sans déb
     carouselBox.y + carouselBox.height / 2,
   );
   await page.getByRole('button', { name: 'Fermer' }).click();
-  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.locator('dialog.gascons-capsule-viewer')).toBeHidden();
   await page.mouse.move(0, 0);
   const trackPosition = () =>
     carousel

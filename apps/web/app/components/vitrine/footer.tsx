@@ -2,6 +2,7 @@ import { developerLinkedinUrl } from '../../content/developer';
 import { instagramProfileUrl } from '../../content/instagram';
 import type { SocialLinks } from '../../content/social';
 import { Artwork } from './artwork';
+import { ConsentSettingsButton } from './consent-settings-button';
 import { OptionalLink } from './optional-link';
 
 export function Footer({
@@ -42,6 +43,7 @@ export function Footer({
         </nav>
         <div className="vitrine-footer-credits">
           <a href={legalNoticePath}>Mentions légales</a>
+          <ConsentSettingsButton />
           <p>
             Site par{' '}
             <a

@@ -72,7 +72,7 @@ test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans co
   expect(font.headers()['content-type']).toBe('font/woff2');
   expect((await font.body()).byteLength).toBeLessThan(120_000);
   const scripts = page.locator('script[src^="/assets/"]');
-  await expect(scripts).toHaveCount(2);
+  await expect(scripts).toHaveCount(3);
   for (const path of await scripts.evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('src')!),
   )) {
@@ -80,7 +80,7 @@ test('le mobile charge la vidéo d’accueil avec une couverture WebP et sans co
     expect((await script.body()).byteLength).toBeLessThan(3700);
   }
   await page.goto('/clients/viandes-des-sommets/');
-  await expect(page.locator('script[src^="/assets/"]')).toHaveCount(1);
+  await expect(page.locator('script[src^="/assets/"]')).toHaveCount(2);
 });
 
 test('le logo accompagne le pointeur sur l’accueil et sur les fiches', async ({
