@@ -16,6 +16,7 @@ import Gascons, { type GasconsCapsules } from '../apps/web/app/routes/gascons';
 import Home from '../apps/web/app/routes/home';
 import { instagramProfileUrl } from '../apps/web/app/content/instagram';
 import { defaultSocialLinks } from '../apps/web/app/content/social';
+import { ConsentBanner } from '../apps/web/app/components/vitrine/consent-banner';
 import LegalNotice from '../apps/web/app/routes/legal-notice';
 import Origin from '../apps/web/app/routes/origin';
 import UnderConstruction from '../apps/web/app/routes/under-construction';
@@ -82,7 +83,7 @@ async function bundledVideo(name: string) {
 async function stylesheet(name: string, specific: string) {
   const result = await build({
     stdin: {
-      contents: `@import './styles.css'; @import './components/vitrine/${specific}.css';`,
+      contents: `@import './styles.css'; @import './components/vitrine/consent.css'; @import './components/vitrine/${specific}.css';`,
       loader: 'css',
       resolveDir: join(root, 'apps/web/app'),
     },
@@ -233,12 +234,13 @@ const underConstructionPages = underConstructionProjects.map((metadata) => ({
   metadata,
   content: <UnderConstruction homePath={homePath} name={metadata.name} />,
 }));
-const [homeCss, projectCss, legalNoticeCss, script, filmScript] =
+const [homeCss, projectCss, legalNoticeCss, script, consentScript, filmScript] =
   await Promise.all([
     stylesheet('accueil', 'vitrine'),
     stylesheet('projet', 'client-project'),
     stylesheet('mentions-legales', 'legal-notice'),
     browserScript('vitrine', 'enhancements.ts'),
+    browserScript('consentement', 'consent.ts'),
     films.signature || films.portrait
       ? browserScript('films', 'vitrine-films.ts')
       : undefined,
@@ -336,10 +338,6 @@ function imageFor(file: string) {
   return image;
 }
 
-const googleTagManagerScript = `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`;
-
 type Page = {
   path: string;
   title: string;
@@ -371,13 +369,6 @@ function renderPage({
       <html lang="fr">
         <head>
           <meta charSet="utf-8" />
-          <script
-            async
-            src="https://www.googletagmanager.com/gtm.js?id=GTM-5FX66FJW"
-          />
-          <script
-            dangerouslySetInnerHTML={{ __html: googleTagManagerScript }}
-          />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>{title}</title>
           <meta name="description" content={description} />
@@ -432,6 +423,7 @@ function renderPage({
           <link rel="icon" href={icon} type="image/png" sizes="64x64" />
           <link rel="stylesheet" href={css} />
           <script type="module" src={script} />
+          <script type="module" src={consentScript} />
           {supplementaryScript && (
             <script type="module" src={supplementaryScript} />
           )}
@@ -441,6 +433,7 @@ function renderPage({
             Aller au contenu
           </a>
           <VitrineMedia resolve={imageFor}>{content}</VitrineMedia>
+          <ConsentBanner legalNoticePath={basePath + legalNoticePath} />
           <img
             className="epicc-pointer-logo"
             src={icon}

@@ -31,6 +31,10 @@ Les variables publiques suivantes peuvent être fournies **au moment du build**.
 - `VITRINE_FACEBOOK_URL` et `VITRINE_LINKEDIN_URL` acceptent les URL HTTPS des pages Facebook et LinkedIn. Sans elles, les pages `epicc-communication` par défaut sont utilisées. Le compte Instagram (`epicc.communication`) est défini dans `apps/web/app/content/instagram.ts`.
 - Les dernières publications Instagram s’affichent avec le widget Elfsight (« Instagram Feed ») déclaré dans `apps/web/app/content/instagram.ts`. Sa mise en forme et le compte suivi se règlent dans le tableau de bord Elfsight.
 
+## Cookies et consentement
+
+Aucun service tiers ne se charge avant le choix du visiteur. Le bandeau (`components/vitrine/consent-banner.tsx`, script `consent.ts`) propose « Tout refuser », « Tout accepter » et « Personnaliser » ; le choix est mémorisé 6 mois dans le navigateur (`localStorage`) et modifiable par « Gérer mes cookies » dans le pied de page. Google Tag Manager (`googleTagManagerId` dans `content/consent.ts`) n’est injecté qu’après accord de mesure d’audience, avec Consent Mode v2 (`ad_*` toujours refusés). Le flux Instagram Elfsight n’est chargé qu’après accord. Retirer son accord supprime les cookies `_ga*` et recharge la page. Sans JavaScript, aucun script tiers n’est présent.
+
 ## Formulaire de contact
 
 Le formulaire envoie les demandes à [Web3Forms](https://web3forms.com). La clé d’accès, publique par conception, est définie dans `apps/web/app/components/vitrine/contact.tsx` ; l’adresse de réception se règle dans le tableau de bord Web3Forms. Sans JavaScript, Web3Forms affiche sa propre page de confirmation.
