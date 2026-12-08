@@ -336,6 +336,10 @@ function imageFor(file: string) {
   return image;
 }
 
+const googleTagManagerScript = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 type Page = {
   path: string;
   title: string;
@@ -367,6 +371,13 @@ function renderPage({
       <html lang="fr">
         <head>
           <meta charSet="utf-8" />
+          <script
+            async
+            src="https://www.googletagmanager.com/gtm.js?id=GTM-5FX66FJW"
+          />
+          <script
+            dangerouslySetInnerHTML={{ __html: googleTagManagerScript }}
+          />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>{title}</title>
           <meta name="description" content={description} />
