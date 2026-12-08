@@ -70,6 +70,10 @@ test('le bloc Instagram intègre le widget Elfsight et le pied de page mène aux
   const feed = page.locator('.vitrine-instagram-feed');
   await expect(
     page.locator(`script[src="${elfsightInstagramFeed.platformScript}"]`),
+  ).toHaveCount(0);
+  await page.getByRole('button', { name: 'Tout accepter' }).click();
+  await expect(
+    page.locator(`script[src="${elfsightInstagramFeed.platformScript}"]`),
   ).toHaveCount(1);
   await expect(
     feed.locator(`.${elfsightInstagramFeed.appClassName}`),
@@ -176,12 +180,15 @@ test('le lien Mentions légales du pied de page ouvre la page des mentions léga
   await expect(
     page.getByRole('heading', { level: 1, name: 'Mentions légales' }),
   ).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+  await expect(
+    page.getByRole('main').getByRole('heading', { level: 2 }),
+  ).toHaveText([
     'Éditeur du site',
     'Conception du site',
     'Hébergement',
     'Propriété intellectuelle',
     'Données personnelles',
+    'Cookies et traceurs',
     'Contact',
   ]);
   await page.getByRole('link', { name: '← EPICC' }).click();
